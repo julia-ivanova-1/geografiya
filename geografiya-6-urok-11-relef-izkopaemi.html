@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F5257">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>Урок 11 · Северна Америка: релеф и полезни изкопаеми</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F5257; --teal-2:#1B6F75; --teal-soft:#E3EFEE;
+  --amber:#F2A541; --amber-soft:#FDEFD8; --amber-ink:#8A5300;
+  --paper:#FBF7EF; --card:#FFFFFF; --ink:#1F2A30; --muted:#5B6870; --line:#E6DFD1;
+  --ok:#2E9E5B; --ok-soft:#E3F5EA; --bad:#D64545; --bad-soft:#FBE6E6;
+  --sea:#CFE6EE; --land:#E9D9A6; --land-edge:#A8894A;
+  --r:16px; --shadow:0 2px 0 rgba(15,82,87,.10), 0 6px 18px rgba(31,42,48,.06);
+  --head:"Rubik", system-ui, "Roboto", "Segoe UI", sans-serif;
+  --body:system-ui, "Roboto", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .5em;color:var(--teal)}
+h1{font-size:1.75rem;font-weight:800}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:.5em 0 .8em}
+a{color:var(--teal-2)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--teal);color:#fff;padding:8px 16px 10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.xp .gem{color:var(--amber)}
+.xp.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--amber);border-radius:999px;transition:width .6s}
+.badgecount{font-size:.95rem;white-space:nowrap;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--amber);color:#3A2600;font-family:var(--head);font-weight:700;padding:8px 16px;border-radius:999px;z-index:60;transition:.3s;pointer-events:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{font-family:var(--head);font-weight:700;color:var(--amber-ink);letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.case{background:var(--card);border:2px dashed var(--teal-2);border-radius:var(--r);padding:16px;margin:14px 0;position:relative;box-shadow:var(--shadow)}
+.case h2{display:flex;align-items:center;gap:8px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue{border-radius:12px;padding:10px;font-size:.9rem;line-height:1.4;background:#F1EEE7;color:var(--muted);min-height:74px}
+.clue b{display:block;font-family:var(--head);color:var(--muted);font-size:.8rem;margin-bottom:2px}
+.clue.on{background:var(--amber-soft);color:var(--ink);animation:pop .4s}
+.clue.on b{color:var(--amber-ink)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
+
+/* ---------- Cards / dossiers ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:18px 16px;margin:18px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.dossier-tag{display:inline-block;font-family:var(--head);font-weight:700;font-size:.8rem;color:#fff;background:var(--teal);padding:3px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.05em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-family:var(--head);font-weight:700;font-size:1rem;background:var(--teal);color:#fff;box-shadow:0 4px 0 #0A3A3E;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0A3A3E}
+.btn.ghost{background:var(--teal-soft);color:var(--teal);box-shadow:0 4px 0 #C4DAD8}
+.btn.amber{background:var(--amber);color:#3A2600;box-shadow:0 4px 0 #C98422}
+.btn.done{background:var(--ok);box-shadow:0 4px 0 #1F7040}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.small{min-height:40px;padding:8px 12px;font-size:.9rem}
+.readbtn{margin-top:6px}
+.listen{display:inline-flex;align-items:center;gap:6px}
+.term{background:none;border:0;padding:0 2px;color:var(--teal);font-weight:700;border-bottom:2px dotted var(--amber);font-size:inherit;line-height:inherit}
+.hl{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.fact-num{font-family:var(--head);font-weight:800;color:var(--teal);font-size:1.5rem;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teal-soft);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px;line-height:1.35}
+.lib{background:#EAF3EC;border:1px solid #CFE3D3}
+.lib .dossier-tag{background:#2F6B3F}
+
+/* ---------- Maps ---------- */
+.mapbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B8D6E0}
+.mapbox svg{display:block;width:100%;height:auto}
+.land-outline{fill:none;stroke:#3A2E1A;stroke-width:1.4;stroke-linejoin:round}
+.maplabel{font:600 9px var(--body);fill:#2C5D73;letter-spacing:.12em}
+.mk{cursor:pointer}
+.mk circle.dot{stroke:#fff;stroke-width:1.6}
+.mk .halo{fill:none;stroke-width:2;opacity:0}
+.mk.active .halo{opacity:1;animation:ring 1.2s infinite}
+@keyframes ring{0%{r:6;opacity:1}100%{r:16;opacity:0}}
+.mk.seen circle.dot{stroke:#1F2A30}
+.regionhit{cursor:pointer;opacity:0}
+.rband{transition:opacity .2s}
+.rband.dim{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:0;border-radius:999px;padding:8px 12px;min-height:40px;font-size:.9rem;background:#F1EEE7;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.seen{background:var(--teal-soft)}
+.chip.active{background:var(--teal);color:#fff}
+.infobox{background:var(--amber-soft);border-radius:12px;padding:12px;min-height:84px;margin-top:6px}
+.infobox h3{margin:0 0 4px;color:var(--amber-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.sq{border-radius:3px}
+.legend i.ln{width:16px;height:3px;border-radius:2px}
+
+/* ---------- Did you know ---------- */
+.dyk{display:grid;gap:10px}
+.dyk div{background:#F7F4EC;border-radius:12px;padding:12px 12px 12px 48px;position:relative}
+.dyk div:before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:1.4rem}
+
+/* ---------- Pilot-style stage / quiz ---------- */
+.stage{background:#F7F4EC;border-radius:14px;padding:14px;margin-top:10px}
+.stepdots{display:flex;gap:4px;margin-bottom:10px}
+.stepdots i{flex:1;height:6px;border-radius:3px;background:#E0D8C6}
+.stepdots i.ok{background:var(--ok)}
+.stepdots i.cur{background:var(--amber)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;padding:12px 14px;min-height:52px;text-align:left;font-size:1rem;color:var(--ink)}
+.opt:active{transform:translateY(2px)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{display:block;background:var(--bad-soft);border:2px solid var(--bad)}
+.fb b{font-family:var(--head)}
+.fb.ok b{color:#1F7040}.fb.bad b{color:#A42F2F}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-family:var(--head);font-weight:800;font-size:1.6rem;color:#fff;background:var(--teal);box-shadow:0 6px 0 #0A3A3E;position:relative}
+.node:nth-child(2){margin-left:90px}.node:nth-child(3){margin-right:90px}
+.node[disabled]{background:#C9C3B5;box-shadow:0 6px 0 #A39D8F;cursor:default}
+.node.done{background:var(--amber);box-shadow:0 6px 0 #C98422;color:#3A2600}
+.node span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted);font-weight:700}
+.pathwrap{padding-bottom:26px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.qprog{height:14px;background:#E0D8C6;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.qprog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qtext{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink)}
+
+/* flashcards */
+.flash{perspective:900px;margin:12px 0}
+.flash-in{position:relative;height:190px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--teal);color:#fff;font-family:var(--head);font-weight:800;font-size:1.4rem}
+.back{background:var(--amber-soft);color:var(--ink);transform:rotateY(180deg);font-size:1rem;line-height:1.45}
+
+/* vocab */
+.vocab{display:grid;gap:8px}
+.word{display:flex;align-items:center;gap:10px;background:#F7F4EC;border-radius:12px;padding:10px 12px;min-width:0}
+.word .w{font-family:var(--head);font-weight:700;color:var(--teal);min-width:88px}
+.word .ex{font-size:.92rem;color:var(--muted);line-height:1.4;min-width:0;overflow-wrap:break-word}
+.word button{margin-left:auto;flex:none;border:0;background:var(--teal-soft);border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.hola .word .w{color:#B0452E}
+
+/* self-check open questions */
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+h3+.q,.sc-first{border-top:0}
+.qnum{font-family:var(--head);font-weight:700;color:var(--amber-ink);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+textarea.ans{width:100%;min-height:72px;font:16px/1.45 var(--body);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#FFFDF8;color:var(--ink);resize:vertical;display:block;margin-top:6px}
+textarea.ans:focus{outline:none;border-color:var(--teal-2)}
+textarea.ans[readonly]{background:#F1EEE7;color:var(--muted)}
+.model{background:var(--amber-soft);border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
+.model.show{display:block}
+.model .lbl{font-family:var(--head);font-weight:700;color:var(--amber-ink);font-size:.85rem}
+.model p{margin:.2em 0 .5em}
+.self{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.self button{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;min-height:56px;padding:6px 4px;font-family:var(--head);font-weight:700;font-size:.9rem;line-height:1.2;color:var(--ink)}
+.self button small{display:block;font-family:var(--body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.self button[disabled]{cursor:default;opacity:.45}
+.self button.pick{opacity:1}
+.self button.pick.g1{border-color:var(--ok);background:var(--ok-soft)}
+.self button.pick.g05{border-color:var(--amber);background:#FFF4DF}
+.self button.pick.g0{border-color:var(--bad);background:var(--bad-soft)}
+.selfhint{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* reveal / badges */
+.reveal{text-align:center;position:relative}
+.stamp{display:none;margin:12px auto;width:max-content;max-width:100%;border:4px solid var(--bad);color:var(--bad);font-family:var(--head);font-weight:800;font-size:1.8rem;padding:6px 18px;border-radius:10px;transform:rotate(-8deg);letter-spacing:.08em}
+.stamp.show{display:block;animation:stamp .5s}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(2.2);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.badge{background:#F1EEE7;border-radius:14px;padding:10px 6px;text-align:center;font-size:.8rem;color:var(--muted);filter:grayscale(1);opacity:.6}
+.badge .ic{font-size:2rem;display:block}
+.badge.on{filter:none;opacity:1;background:var(--amber-soft);color:var(--ink);animation:pop .4s}
+.badge b{display:block;font-family:var(--head);font-size:.85rem}
+
+/* summary */
+.sum li{margin-bottom:6px}
+textarea.plain{width:100%;min-height:200px;font:15px/1.5 var(--body);border:1px solid var(--line);border-radius:12px;padding:10px;background:#FFFDF8;color:var(--ink)}
+
+/* glossary sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(31,42,48,.4);z-index:70;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-width:760px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin-bottom:6px}
+
+/* audio panel */
+.audiobar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.audiobar.show{display:block}
+.audiobar-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.audiobar .t{flex:1;font-size:.85rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.audiobar select{font:inherit;font-size:.9rem;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:40px}
+.voicewarn{display:none;margin-top:8px}
+
+details{background:#F7F4EC;border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-family:var(--head);font-weight:700;color:var(--teal);cursor:pointer;min-height:32px}
+.src li{font-size:.88rem;margin-bottom:4px;word-break:break-word}
+.note{font-size:.88rem;color:var(--muted);background:#F1EEE7;border-radius:10px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;gap:14px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E8E2D4;cursor:zoom-in}
+.zoomhint{font-size:.78rem;color:var(--muted)}
+figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:#EFE9DC}
+figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
+figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+/* ---------- Slider ---------- */
+.yearbox{background:#F7F4EC;border-radius:14px;padding:12px 14px;margin-top:10px}
+.yearbox .ytop{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--head);font-weight:800;color:var(--teal)}
+.yearbox .ytop big{font-size:1.7rem}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);margin:6px 0 0}
+
+/* ---------- Games ---------- */
+.gcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;margin:10px 0;font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--teal)}
+.gcard small{display:block;font:400 .9rem var(--body);color:var(--muted);margin-top:4px}
+.gopts{display:grid;gap:10px}
+.gopts.g3{grid-template-columns:1fr 1fr 1fr}
+.gopts .opt{text-align:center;padding:10px 6px;font-weight:700}
+.ladder{display:grid;gap:8px;margin:10px 0}
+.ladder .opt{text-align:left}
+.ladder .opt.picked{border-color:var(--ok);background:var(--ok-soft)}
+.ladder .opt .n{display:inline-block;min-width:1.6em;font-family:var(--head);font-weight:800;color:var(--ok)}
+
+/* ---------- Tables ---------- */
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.cmp th{background:var(--teal-soft);color:var(--teal);font-family:var(--head);font-size:.85rem}
+.cmp{table-layout:fixed;font-size:.88rem}
+.cmp td{overflow-wrap:break-word;width:50%}
+.cmp td.k{font-weight:700;background:#F7F4EC;font-family:var(--head);color:var(--teal)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sbtns button{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;min-height:48px;font-family:var(--head);font-weight:700;font-size:.9rem;color:var(--ink)}
+.sbtns button.act{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.sbtns button.seen{border-color:var(--ok)}
+.keywords b{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.partnav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.partnav a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.imgsrc{font-size:.8rem;color:var(--muted)}
+figure img{min-height:60px}
+.gopts.g2{grid-template-columns:1fr 1fr}
+.cmpl{display:grid;gap:8px;margin-top:10px}
+.crow{border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.crow-h{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:0;background:none;text-align:left;color:var(--ink);font-size:1rem}
+.crow-h b{font-family:var(--head);color:var(--teal);flex:1}
+.crow-h .chev{transition:transform .2s;color:var(--muted)}
+.crow.open .chev{transform:rotate(180deg)}
+.crow-b{display:none;padding:0 12px 12px}
+.crow.open .crow-b{display:block}
+.crow .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem;line-height:1.4}
+.crow .two>div{background:#F7F4EC;border-radius:10px;padding:8px;overflow-wrap:break-word;min-width:0}
+.crow .two small{display:block;font-family:var(--head);font-weight:700;color:var(--teal);margin-bottom:2px}
+.crow .why{font-size:.92rem;margin:8px 0 0}
+.vtag{display:inline-block;border-radius:999px;padding:2px 10px;font-family:var(--head);font-weight:700;font-size:.8rem;white-space:nowrap}
+.vtag.sim{background:var(--ok-soft);color:#1F7040;border:1px solid var(--ok)}
+.vtag.dif{background:#FFE9D2;color:#9A4B00;border:1px solid #F2A541}
+.mk .halo{stroke:#D64545}
+.chip.active{background:var(--teal);color:#fff}
+#mapChips .chip{text-align:left}
+@media (max-width:380px){.crow .two{grid-template-columns:1fr}}
+
+/* ---------- Урок 10: допълнения ---------- */
+.mapbox svg{touch-action:manipulation}
+.mapbox.land10{background:#CFE6EE}
+.mk .halo{stroke:#D64545;animation:none}
+.mk .hit{fill:transparent}
+.mk.w .dot{fill:#2F7FB0}
+.mk.l .dot{fill:#B8691E}
+.mk.o .dot{fill:#1B5E8A}
+.mk .dot{stroke:#fff}
+.mk.seen .dot{stroke:#1F2A30}
+.lnhit{cursor:pointer;fill:none;stroke:transparent}
+.ln10{fill:none;pointer-events:none}
+.sbtns.four{grid-template-columns:1fr 1fr}
+.chip.line i{border-radius:2px;height:4px;width:14px}
+#mapChips .chip{text-align:left}
+.rugrow{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.9rem}
+.rugrow>div{flex:1;background:#F7F4EC;border-radius:12px;padding:8px 10px;min-width:0}
+.rugrow b{font-family:var(--head);color:var(--teal);display:block}
+.rugnum{font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--amber-ink)}
+.rugnum.hide{visibility:hidden}
+.tl{position:relative;margin:12px 0 0;padding-left:0;display:grid;gap:8px}
+.tli{border:2px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;background:#fff;overflow:hidden}
+.tli-h{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:0;background:none;text-align:left;color:var(--ink);font-size:1rem}
+.tli-h .y{font-family:var(--head);font-weight:800;color:var(--amber-ink);min-width:86px}
+.tli-h b{font-family:var(--head);color:var(--teal);flex:1}
+.tli-h .chev{transition:transform .2s;color:var(--muted)}
+.tli.open .chev{transform:rotate(180deg)}
+.tli.seen{background:#FBFEFB;border-left-color:var(--ok)}
+.tli-b{display:none;padding:0 14px 12px;font-size:.98rem;line-height:1.5}
+.tli.open .tli-b{display:block}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.match .col{display:grid;gap:10px;align-content:start}
+.match .opt{padding:10px;font-size:.95rem;line-height:1.3;text-align:center;font-weight:700;overflow-wrap:break-word;min-width:0}
+.match .opt.sel{border-color:var(--amber);background:var(--amber-soft)}
+.match .opt.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match .opt.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match h4{margin:0;font-family:var(--head);font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.kw b{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.land-lbl{font:700 8px Rubik,system-ui,sans-serif;fill:#2C5D73;letter-spacing:.1em;pointer-events:none;paint-order:stroke;stroke:#CFE6EE;stroke-width:2px}
+.land-lbl.dk{fill:#6A5424;stroke:#E9D9A6}
+.line-lbl{font:600 6.4px system-ui,sans-serif;pointer-events:none;paint-order:stroke;stroke:#CFE6EE;stroke-width:2px}
+@media (max-width:380px){.rugrow{flex-direction:column}}
+.sbtns.two{grid-template-columns:1fr 1fr}
+/* ---------- Урок 11: допълнения ---------- */
+.profbox,.scalebox{background:#FFFDF8;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.profbox svg,.scalebox svg{display:block;width:100%;height:auto}
+.profbox .phit:active{fill:rgba(242,165,65,.25)}
+.dmk .gl,.dmk .dot,.pmk .dot{pointer-events:none}
+.mleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mleg .lg{display:flex;align-items:center;gap:8px;min-height:46px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;padding:4px 8px;font-size:.9rem;text-align:left;color:var(--ink);min-width:0;line-height:1.25}
+.mleg .lg.active{border-color:var(--teal);background:var(--teal-soft)}
+.mleg .sw{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .72rem Rubik,system-ui,sans-serif;box-shadow:0 0 0 2px #fff,0 0 0 3px #8a8f93}
+.scalebox{margin-top:10px}
+.ladder .opt .lh{float:right}
+.ladder .opt.no{animation:shake .35s;border-color:var(--bad)}
+.mk.pmk .halo,.mk.dmk .halo{stroke:#D64545}
+@media (max-width:380px){.mleg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="xp" id="xpBox"><span class="gem">◆</span><span id="xp">0</span> XP</div>
+    <div class="prog" aria-label="Напредък"><i id="progBar"></i></div>
+    <div class="badgecount">🏅 <span id="bCount">0</span>/<span id="bTot">12</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kicker">География и икономика · 6. клас · Урок 11 · Северна Америка</div>
+  <h1>Релеф и полезни изкопаеми на Северна Америка</h1>
+</header>
+
+<section class="card" id="intro">
+  <p style="margin-top:0"><b>Ще научиш:</b> да характеризираш релефа и полезните изкопаеми на континента.</p>
+  <div class="partnav" style="margin:10px 0 0"><a class="btn ghost small" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Всички уроци</a></div>
+</section>
+
+<section class="case" id="case">
+  <div class="dossier-tag">🔍 СЛУЧАЯТ НА ДЕНЯ</div>
+  <h2>„Откъде са се взели хилядите езера?“</h2>
+  <p>Погледнеш ли картата на север от Големите равнини, ще видиш <b>безброй езера</b>. Планини наоколо няма, а водата е точно там. <b>Кой е изкопал дупките, в които стои тя?</b></p>
+  <p><b>Твоята задача, детективе:</b> прочети досиетата, разгледай картите и събери 4 улики.</p>
+  <div class="clues" id="clues">
+    <div class="clue" data-clue="1"><b>УЛИКА 1</b>🔒 Досие №4: Средната част</div>
+    <div class="clue" data-clue="2"><b>УЛИКА 2</b>🔒 Плъзгачът „Ледникът“ — докрай</div>
+    <div class="clue" data-clue="3"><b>УЛИКА 3</b>🔒 Картата с трите части: средната част</div>
+    <div class="clue" data-clue="4"><b>УЛИКА 4</b>🔒 „Знаеш ли, че…“</div>
+  </div>
+</section>
+
+<div class="card" style="padding:12px 16px">
+  <div class="row">
+    <span style="flex:1;font-size:.95rem">🔊 Всяко досие има бутон <b>„Чуй“</b>, а думите с <span class="term" style="pointer-events:none">точки отдолу</span> показват обяснение при докосване.</span>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost small" id="resetBtn">↺ Започни урока отначало</button></div>
+  <div class="note voicewarn" id="voiceWarn">
+    Телефонът няма български глас за четене. Можеш да го добавиш от настройките на телефона: <i>Език → Преобразуване на текст в говор → Услуги на Google → Инсталиране на гласови данни → Български</i> (пътят може да е малко различен).
+  </div>
+</div>
+
+<!-- ===== ДОСИЕ 1 ===== -->
+<section class="card" id="s1">
+  <div class="dossier-tag">ДОСИЕ №1 · ГЛАВНИ ЧЕРТИ</div>
+  <h2>Какъв е релефът на континента?</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s1-text">🔊 Чуй</button></div>
+  <div id="s1-text">
+    <p><button class="term" data-t="relef">Релефът</button> на Северна Америка е <b>разнообразен</b>.</p>
+    <p>На <b>запад</b> се издигат <b>високи планини</b>. В тях има <button class="term" data-t="vulkan">вулкани</button> и често стават <button class="term" data-t="zemetresenie">земетресения</button>.</p>
+    <p>На <b>север</b> <button class="term" data-t="kora">земната кора</button> е <b>стабилна</b> и земетресенията са рядкост.</p>
+    <p>В <b>средните части</b> релефът е <b>равнинен</b>. Близо до <b>атлантическото крайбрежие</b> се издигат <b>невисоки планини</b>.</p>
+    <p>По <button class="term" data-t="nadm">средна надморска височина</button> — <b>720 м</b> — Северна Америка е на <b>четвърто място</b> след <b>Антарктида, Азия и Африка</b>.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="fact-num">720 м</span><small>средна надморска височина</small></div>
+    <div class="stat"><span class="fact-num">4-то</span><small>място след Антарктида, Азия и Африка</small></div>
+    <div class="stat"><span class="fact-num">3</span><small>части според релефа: западна, средна и източна</small></div>
+  </div>
+  <button class="btn readbtn" data-done="s1" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ПРОФИЛ ===== -->
+<section class="card" id="prof">
+  <div class="dossier-tag">📈 ФИГ. 1 · ЗАДАЧА 1 ОТ УЧЕБНИКА · ЦЕНТРАЛНО ДОСИЕ</div>
+  <h2>Релефен профил на Северна Америка</h2>
+  <p>Представи си, че <b>разрязваш континента по права линия</b> от Тихия до Атлантическия океан — <b>4224 км</b>. Ето как изглежда срезът отстрани. Докосни участък от профила или чип под него.</p>
+  <div class="profbox"><svg id="svgProf" viewBox="0 0 360 232" role="img" aria-label="Схематичен релефен профил на Северна Америка с надморска височина от 0 до 4000 метра и участъци Кордилери, Скалисти планини, Големи равнини, Мисисипска низина и Апалачи"></svg></div>
+  <div class="chips" id="profChips"></div>
+  <div class="infobox" id="profInfo"><h3>Избери участък</h3><p style="margin:0">Тук ще се появи кратко досие за него.</p></div>
+  <details>
+    <summary>🧭 Как се чете профилът? (задача 1)</summary>
+    <ol style="margin:8px 0 0;padding-left:20px">
+      <li>Вляво е <b>западът</b> (Тихия океан), вдясно — <b>изтокът</b> (Атлантическия).</li>
+      <li>Колкото по-нагоре е линията, толкова по-високо е мястото над морето.</li>
+      <li><b>Високо и назъбено</b> — планини; <b>ниско и почти плоско</b> — равнина или низина.</li>
+      <li>Опиши: на запад — високи планини; в средата — постепенно слизане към равнини и низина; на изток — по-ниска планина, а накрая — брегът.</li>
+    </ol>
+  </details>
+  <p class="note">Профилът е <b>схематичен</b>: нарисуван е по фиг. 1 от учебника, а не по точни измервания.</p>
+</section>
+
+<!-- ===== ДОСИЕ 2 ===== -->
+<section class="card" id="s2">
+  <div class="dossier-tag">ДОСИЕ №2 · ПОДЯЛБА</div>
+  <h2>Три части според релефа</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s2-text">🔊 Чуй</button></div>
+  <div id="s2-text">
+    <p>Както Южна Америка, и Северна Америка се дели според релефа на <b>три части</b>: <b>западна (1)</b>, <b>средна (2)</b> и <b>източна (3)</b>.</p>
+  </div>
+  <div class="mapbox land10" style="margin-top:10px"><svg id="svgParts" viewBox="0 0 392 235" role="img" aria-label="Карта на трите части на Северна Америка според релефа"></svg></div>
+  <div class="sbtns four" id="partZoom"><button data-z="0" class="act">🌎 Целият континент</button><button data-z="1">🔎 Запад</button><button data-z="2">🔎 Среда и изток</button><button data-z="3">🔎 Юг</button></div>
+  <div class="legend"><span><i class="sq" style="background:#E0765F"></i>1 · западна</span><span><i class="sq" style="background:#8DB35E"></i>2 · средна</span><span><i class="sq" style="background:#7D95B8"></i>3 · източна</span></div>
+  <p style="font-size:.95rem;margin-bottom:4px">Докосни част от картата, чип или точка. Разгледай <b>трите части</b> за значка.</p>
+  <div class="sbtns" id="partBtns"><button data-p="w">1 · Западна</button><button data-p="m">2 · Средна</button><button data-p="e">3 · Източна</button></div>
+  <div class="infobox" id="partInfo"><h3>Избери част</h3><p style="margin:0">Тук ще се появи характеристика на частта.</p></div>
+  <div class="chips" id="objChips"></div>
+  <p class="note">Опростена карта за учебни цели (контури: Natural Earth). Границите между частите са приблизителни, по фиг. 2 от учебника. Гренландия е показана в сиво — не влиза в трите части.</p>
+  <button class="btn readbtn" data-done="s2" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 3 ===== -->
+<section class="card" id="s3">
+  <div class="dossier-tag">ДОСИЕ №3 · ЗАПАДНА ЧАСТ</div>
+  <h2>Кордилерите — най-високите планини на континента</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s3-text">🔊 Чуй</button></div>
+  <div id="s3-text">
+    <p>Западната част е заета от <button class="term" data-t="kordileri">Кордилерите</button> — <b>най-големите и най-високите планински вериги</b> в континента. Те се простират от <b>Беринговия проток</b> на север до <b>Панамския провлак</b> на юг, където се свързват с <b>Андите</b>.</p>
+    <p>В северните им части се издига връх <b>Денали (Маккинли)</b> — <b>6190 м</b>, <b>най-високият</b> в континента. Денали и Маккинли са <b>едно и също място</b>.</p>
+    <p>Кордилерите не са една редица, а се <b>разклоняват на отделни вериги</b>. На запад, до <b>тихоокеанския бряг</b>, са <b>Бреговите Кордилери</b>, а на изток — <b>Скалистите планини</b>.</p>
+    <p>Между веригите има <button class="term" data-t="kotlovina">котловини</button> и високи <button class="term" data-t="plato">плата</button>: <b>Големият басейн</b> и <b>Колорадското плато</b>.</p>
+    <p>В Колорадското плато е <button class="term" data-t="kanyon">Гранд каньон</button> — <b>едно от природните чудеса на Земята</b>. Това е <b>дълбока речна долина със стъпаловидни склонове</b>.</p>
+    <p>Съвсем наблизо е <button class="term" data-t="depresia">депресията</button> <b>Долината на смъртта</b> — <b>най-ниското място</b> в континента: <b>−86 м</b>, т.е. <b>под морското равнище</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-skalisti-planini.jpg" alt="Планини край езеро в националния парк Банф">
+      <figcaption>Планини край езеро в националния парк Банф (Канада) — Скалистите планини, източната верига на Кордилерите.<small>Автор: Dietmar Rabich · лиценз: CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Banff_National_Park_(AB,_Canada),_Lake_Minnewanka_--_2022_--_2311.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-denali.jpg" alt="Връх Денали над езеро в Аляска">
+      <figcaption>Връх Денали (Маккинли) над езерото Уондър в Аляска — най-високият връх в континента (6190 м).<small>Автор: Denali National Park and Preserve · лиценз: обществено достояние · <a href="https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-grand-kanyon.jpg" alt="Гранд каньон и река Колорадо">
+      <figcaption>Река Колорадо в Гранд каньон — дълбока речна долина със стъпаловидни склонове.<small>Автор: Akarsh Simha · лиценз: CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:The_Colorado_river_as_viewed_from_the_south_rim_of_the_Grand_Canyon.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-dolina-na-smartta.jpg" alt="Соленото дъно на Бадуотър в Долината на смъртта">
+      <figcaption>Соленото дъно на басейна Бадуотър в Долината на смъртта — най-ниското място в континента (−86 м).<small>Автор: King of Hearts · лиценз: CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Badwater_Basin_Death_Valley_December_2013_001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s3" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 4 ===== -->
+<section class="card" id="s4">
+  <div class="dossier-tag">ДОСИЕ №4 · СРЕДНА ЧАСТ</div>
+  <h2>Равнини, оформени от ледник</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s4-text">🔊 Чуй</button></div>
+  <div id="s4-text">
+    <p>Средната част обхваща <b>равнинни територии</b>. Те се простират от <b>Арктичния океан</b> до <b>Мексиканския залив</b>.</p>
+    <p>На <b>север</b> равнините са оформени от дейността на <button class="term" data-t="lednik">дебел ледник</button>. В миналото той е покривал <b>почти цялата северна половина</b> на континента.</p>
+    <p>Докато се е движел, ледникът е <b>разрушавал и заравнявал неравностите</b> в релефа. След като се е разтопил, водата е запълнила <b>пониженията, издълбани от него</b> — така са се образували <b>съвременните езера</b>.</p>
+    <p>На <b>юг</b> от езерата са <b>Големите равнини</b>, а на <b>изток</b> — <b>най-голямата низина в континента</b>: <button class="term" data-t="nizina">Мисисипската</button>. Тя стига на юг до <b>Мексиканския залив</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-misisipi-delta.jpg" alt="Сателитна снимка на делтата на Мисисипи">
+      <figcaption>Делтата на река Мисисипи при Мексиканския залив — сателитна снимка. Мисисипската низина стига до самото море.<small>Автор: MODIS Land Rapid Response Team, NASA GSFC · лиценз: обществено достояние · <a href="https://commons.wikimedia.org/wiki/File:Mississippi_River_Delta_(MODIS).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s4" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ЛЕДНИК ===== -->
+<section class="card" id="glac">
+  <div class="dossier-tag">🔬 ЕКСПЕРИМЕНТ · ЛЕДНИКЪТ</div>
+  <h2>Преди → след</h2>
+  <p>Плъзни надясно и гледай как се променя релефът: <b>преди ледника</b>, <b>ледникът настъпва</b>, <b>ледникът се топи</b>, <b>след ледника</b>.</p>
+  <div class="mapbox" style="background:#DCEBF2"><svg id="svgGlac" viewBox="0 0 360 190" role="img" aria-label="Разрез на релефа преди, по време и след ледник"></svg></div>
+  <input type="range" id="glacRange" min="0" max="100" value="0" aria-label="Време: от преди ледника до след разтопяването му">
+  <div class="rugrow" style="margin-top:2px"><span style="font-size:.8rem;color:var(--muted)">◀ преди</span><span style="font-size:.8rem;color:var(--muted);text-align:right">след ▶</span></div>
+  <div class="infobox" id="glacInfo" style="min-height:0"><h3>Преди ледника</h3><p style="margin:0">Релефът е неравен: има хълмове и котловини.</p></div>
+  <div class="legend"><span><i class="sq" style="background:#B59B6B"></i>земя</span><span><i class="sq" style="background:#F4FAFD;border:1px solid #9FC4D4"></i>ледник</span><span><i class="sq" style="background:#3F8FC0"></i>езеро</span></div>
+</section>
+
+<!-- ===== ДОСИЕ 5 ===== -->
+<section class="card" id="s5">
+  <div class="dossier-tag">ДОСИЕ №5 · ИЗТОЧНА ЧАСТ</div>
+  <h2>Апалачите и атлантическото крайбрежие</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s5-text">🔊 Чуй</button></div>
+  <div id="s5-text">
+    <p>Източната част е заета от <b>Апалачите</b> — <b>средновисоки планини със заоблени върхове</b>.</p>
+    <p>В тях се намира <b>една от най-големите пещери в света</b> — <b>Мамутовата</b>.</p>
+    <p>На <b>изток</b> от Апалачите, по <b>атлантическото крайбрежие</b>, релефът е <b>низинен</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-apalachi.jpg" alt="Заоблени планински хребети в Апалачите">
+      <figcaption>Апалачите (Блу Ридж, Големите димни планини) — средновисоки планини със заоблени върхове.<small>Автор: James St. John · лиценз: CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Blue_Ridge_(Great_Smoky_Mountains,_Tennessee,_USA)_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s5" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 6 ===== -->
+<section class="card" id="s6">
+  <div class="dossier-tag">ДОСИЕ №6 · ПОЛЕЗНИ ИЗКОПАЕМИ</div>
+  <h2>Богатствата под земята</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s6-text">🔊 Чуй</button></div>
+  <div id="s6-text">
+    <p>Северна Америка е <b>богата на полезни изкопаеми</b>.</p>
+    <p><b>Нефт и природен газ</b> има по <b>тихоокеанското крайбрежие</b>, в <b>Мексиканския залив</b>, в <b>Аляска</b> и в <b>равнините</b> в средните части на континента.</p>
+    <p><b>Въглища</b> има в <b>Кордилерите</b>, в <b>Големите равнини</b> и в <b>Апалачите</b>.</p>
+    <p><button class="term" data-t="zhelezni">Железни руди</button> има предимно в <b>полуостров Лабрадор</b>, в <b>Апалачите</b> и в <b>северните части</b> на континента.</p>
+    <p><button class="term" data-t="cvetni">Руди на цветни метали</button> — <b>медни, оловни и цинкови</b> — има в <b>Кордилерите</b>. <b>Никелови руди</b> има в <b>северните части</b>.</p>
+    <p><b>Боксит</b> има на <b>остров Ямайка</b>. <button class="term" data-t="blag">Злато и сребро</button> има в <b>Кордилерите</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-rudnik-bingham.jpg" alt="Огромен открит рудник за мед">
+      <figcaption>Рудникът Бингам Каньон в Юта (Кордилерите) — един от най-големите открити рудници за медна руда.<small>Автор: David Ratledge · лиценз: CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Bingham_Canyon_Mine_(1)_-_Salt_Lake_County,_Utah_-_May_11,_2012.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s6" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== КАРТА НА ИЗКОПАЕМИТЕ ===== -->
+<section class="card" id="mins">
+  <div class="dossier-tag">⛏️ ФИГ. 5 · ЗАДАЧА 3 ОТ УЧЕБНИКА · КАРТА</div>
+  <h2>Карта на полезните изкопаеми</h2>
+  <p>Избери <b>група</b>, после докосни символ на картата. Отвори поне <b>10 находища</b> за значка. Бутоните 🔎 приближават картата.</p>
+  <div class="sbtns four" id="minCat"><button data-c="all" class="act">Всички</button><button data-c="fuel">⛽ Горива</button><button data-c="fe">🔩 Черни метали</button><button data-c="nf">🟠 Цветни метали</button><button data-c="noble" style="grid-column:1/-1">🥇 Благородни метали</button></div>
+  <div class="sbtns four" id="minZoom" style="margin-top:8px"><button data-z="0" class="act">🌎 Целият континент</button><button data-z="1">🔎 Север и запад</button><button data-z="2">🔎 Север и изток</button><button data-z="3">🔎 Юг и Карибите</button></div>
+  <div class="mapbox land10" style="margin-top:10px"><svg id="svgMin" viewBox="0 0 392 235" role="img" aria-label="Карта на полезните изкопаеми на Северна Америка"></svg></div>
+  <div class="infobox" id="minInfo"><h3>Избери находище</h3><p style="margin:0">Докосни символ на картата.</p></div>
+  <h3 style="margin-top:14px;font-size:1rem">Легенда <small style="font-weight:400;color:var(--muted)">(докосни, за да откроиш)</small></h3>
+  <div class="mleg" id="minLeg"></div>
+  <p class="note">Опростена карта за учебни цели. Находищата са по фиг. 5 от учебника и по общи справки; местата им са приблизителни. Символите са по една точка на район, а не всички находища.</p>
+</section>
+
+<!-- ===== ДОСИЕ 7 ===== -->
+<section class="card lib" id="s7">
+  <div class="dossier-tag">📚 ГЕОГРАФСКА БИБЛИОТЕКА · ДОСИЕ №7</div>
+  <h2>Мамутовата пещера</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s7-text">🔊 Чуй</button></div>
+  <div id="s7-text">
+    <p><b>Мамутовата пещера</b> е <b>най-дългата система от пещери</b> на планетата. Тя е в <button class="term" data-t="unesco">Списъка на световното културно и природно наследство на ЮНЕСКО</button>.</p>
+    <p>Състои се от <b>огромни зали, пропасти и лабиринти</b>, разположени на <b>5 етажа</b>. Общата ѝ дължина е около <b>600 км</b>.</p>
+    <p>Една от най-известните ѝ части е <b>Куполът на мамута</b> — висока вертикална шахта, <b>висока около 58 м</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-mamutova-peshtera.jpg" alt="Вход на пещера в националния парк Мамутова пещера">
+      <figcaption>Входът на пещерата Диксън в националния парк „Мамутова пещера“ в Кентъки. Диксън е друга пещера в същия парк и не е част от системата Мамутова пещера.<small>Автор: James St. John · лиценз: CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Dixon_Cave_(Mammoth_Cave_National_Park,_Kentucky,_USA)_3_(8329375663).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <p class="note">В учебника размерът на Купола на мамута е изписан като 120 км. Това очевидно е печатна грешка — пещерата като цяло е около 600 км, а куполът е само част от нея. Затова тук е написана проверената височина. Подробности — в раздела „За родителя“.</p>
+  <button class="btn readbtn" data-done="s7" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== СКАЛА ===== -->
+<section class="card" id="scale">
+  <div class="dossier-tag">🪜 ИГРА · ВИСОЧИНИ</div>
+  <h2>От −86 м до 6190 м</h2>
+  <p>Докосвай обектите <b>от най-ниско към най-високо</b> (по най-високото им място). След всяко вярно докосване виждаш височината.</p>
+  <div class="ladder" id="ladder"></div>
+  <div class="infobox" id="ladderInfo" style="min-height:0"><p style="margin:0">Започни с най-ниското място на континента.</p></div>
+  <div class="scalebox" id="scaleBox" style="display:none"><svg id="svgScale" viewBox="0 0 360 300" role="img" aria-label="Вертикална скала на височините от минус 86 до 6190 метра"></svg></div>
+  <p class="note">Височините на Мисисипската низина, Големите равнини, Мичъл и Елбърт са ориентировъчни (извън учебника). Числата −86 м и 6190 м са от учебника.</p>
+</section>
+
+<!-- ===== ИГРА ЧАСТ ===== -->
+<section class="card" id="game">
+  <div class="dossier-tag">🎮 ИГРА</div>
+  <h2>В коя част е обектът?</h2>
+  <p>Докосни <b>западна</b>, <b>средна</b> или <b>източна</b> част. Пет верни от първия опит (от 8) дават значка.</p>
+  <div class="stepdots" id="gDots"></div>
+  <div class="gcard" id="gCard"></div>
+  <div class="gopts g3" id="gOpts"><button class="opt" data-a="w">Западна</button><button class="opt" data-a="m">Средна</button><button class="opt" data-a="e">Източна</button></div>
+  <div class="fb" id="gFb"></div>
+</section>
+
+<!-- ===== ТАБЛИЦА ===== -->
+<section class="card" id="compare">
+  <div class="dossier-tag">⚖️ ЗАДАЧА 2 ОТ УЧЕБНИКА</div>
+  <h2>Северна и Южна Америка: сравнение на релефа</h2>
+  <p>Докосни ред, за да го разгънеш. Ще видиш дали е <span class="vtag sim">✓ Прилика</span> или <span class="vtag dif">⇄ Разлика</span>. Разгледай всички редове.</p>
+  <div class="cmpl" id="cmpList"></div>
+</section>
+
+<!-- ===== РОЛЯ ===== -->
+<section class="card" id="role">
+  <div class="dossier-tag">🎭 РОЛЯ</div>
+  <h2>Избери си роля</h2>
+  <p>Напиши кратък текст от <b>3 изречения</b>.</p>
+  <div class="sbtns two" id="roleBtns"><button data-r="geo">⛏️ Геолог, който търси находище</button><button data-r="guide">🥾 Водач в Гранд каньон</button></div>
+  <div id="roleForm" style="display:none">
+    <div class="infobox" id="roleHint" style="margin-top:10px"></div>
+    <textarea class="ans" id="rl1" rows="2" aria-label="Изречение 1"></textarea>
+    <textarea class="ans" id="rl2" rows="2" aria-label="Изречение 2"></textarea>
+    <textarea class="ans" id="rl3" rows="2" aria-label="Изречение 3"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn small" id="roleDone" disabled>Изпрати текста</button></div>
+    <div class="fb" id="roleFb"></div>
+  </div>
+</section>
+
+<!-- ===== ТВОРЧЕСКА ЗАДАЧА ===== -->
+<section class="card" id="draw">
+  <div class="dossier-tag">🎨 ТВОРЧЕСКА ЗАДАЧА · ЗАДАЧА 4 ОТ УЧЕБНИКА</div>
+  <h2>На лист хартия</h2>
+  <p><b>Вариант А — профил по памет:</b> начертай на лист релефен профил от Тихия до Атлантическия океан. Подпиши <b>Кордилери, Скалисти планини, Големи равнини, Мисисипска низина и Апалачи</b> и отбележи височините 0, 1000, 2000, 3000 и 4000 м.</p>
+  <p><b>Вариант Б — контурна карта:</b> нарисувай контура на континента и нанеси <b>Денали, Гранд каньон, Долината на смъртта, Скалистите планини, Големите равнини, Мисисипската низина, Апалачите и Мамутовата пещера</b>. Добави находищата на <b>нефт, въглища, желязо, мед, злато и боксит</b> със <b>собствена легенда</b> — свои символи и цветове. После сравни с картите горе и поправи грешките с различен цвят.</p>
+  <button class="btn ghost readbtn" data-done="draw" data-xp="10">✓ Нарисувах го · +10 XP</button>
+</section>
+
+<!-- ===== ЗНАЕШ ЛИ ===== -->
+<section class="card" id="dyk">
+  <div class="dossier-tag">💡 ЗНАЕШ ЛИ, ЧЕ…</div>
+  <h2>Тайни от архива</h2>
+  <div class="dyk" id="dyk-text">
+    <div data-i="🏔️">Най-високото и най-ниското място на континента са <b>в една и съща част — западната</b>. Денали (<b>6190 м</b>) е в Аляска, а Долината на смъртта (<b>−86 м</b>) е в Калифорния. Разликата между тях е около <b>6,3 км</b>.</div>
+    <div data-i="🧊">Ледникът, който е оформил северните равнини, е покривал в миналото <b>почти цялата северна половина</b> на континента. Когато се е топил, е оставил след себе си <b>езера</b>.</div>
+    <div data-i="⛰️">Денали и Маккинли са <b>две имена на един и същ връх</b>. В учебника ще го срещнеш като „Денали (Маккинли)“.</div>
+    <div data-i="🌋">Вулканите и честите земетресения са в <b>западната част</b> — в Кордилерите. На <b>север</b> земната кора е стабилна и земетресенията са рядкост.</div>
+    <div data-i="🕳️">Мамутовата пещера има <b>5 етажа</b> с огромни зали, пропасти и лабиринти. Толкова е ценна, че е записана в списъка на <b>ЮНЕСКО</b>.</div>
+  </div>
+  <button class="btn readbtn" data-done="dyk" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ENGLISH ===== -->
+<section class="card" id="eng">
+  <div class="dossier-tag">🇬🇧 ENGLISH CORNER</div>
+  <h2>Words of the day</h2>
+  <p style="font-size:.95rem">Докосни 🔊, за да чуеш думата и изречението.</p>
+  <div class="vocab" id="vocabEn"></div>
+  <div class="hola" style="margin-top:18px">
+    <h3 style="color:#B0452E">¡Hola! 🇪🇸 Бонус на испански</h3>
+    <p style="font-size:.95rem;margin-top:0">Тези думи ще чуеш в Мексико — южната част на континента.</p>
+    <div class="vocab" id="vocabEs"></div>
+  </div>
+</section>
+
+<!-- ===== SELF-CHECK ===== -->
+<section class="card" id="selfcheck">
+  <div class="dossier-tag">✍️ ПРОВЕРИ СЕ САМ</div>
+  <h2>Отговори с думи</h2>
+  <p style="font-size:.95rem">Напиши кратък отговор, после натисни „Готово“, за да видиш примерен отговор, и сам се оцени.</p>
+  <div id="scList"></div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="card" id="quiz">
+  <div class="dossier-tag">🎯 ПРОВЕРИ СЕ</div>
+  <h2>Изпитът на детектива</h2>
+  <p>3 нива по 3 въпроса. Всяко ниво отключва следващото. Грешните въпроси се връщат в края на нивото.</p>
+  <div class="pathwrap"><div class="path" id="path">
+    <button class="node" data-lvl="0">1<span>Новобранец</span></button>
+    <button class="node" data-lvl="1" disabled>2<span>Следовател</span></button>
+    <button class="node" data-lvl="2" disabled>3<span>Експерт</span></button>
+  </div></div>
+  <div id="qArea"></div>
+
+  <h3 style="margin-top:18px">🃏 Флашкарти</h3>
+  <p style="font-size:.95rem;margin-top:0">Докосни картата, за да я обърнеш.</p>
+  <div class="flash" id="flash"><div class="flash-in"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
+  <div class="row"><button class="btn ghost small" id="fPrev">← Назад</button><span id="fNum" style="flex:1;text-align:center;color:var(--muted)"></span><button class="btn ghost small" id="fNext">Напред →</button></div>
+</section>
+
+<!-- ===== REVEAL ===== -->
+<section class="card reveal" id="reveal">
+  <div class="dossier-tag">🔓 РАЗКРИВАНЕ</div>
+  <h2>Кой е изкопал дупките на езерата?</h2>
+  <p id="revealLock">Събери 4-те улики, за да отключиш разкриването.</p>
+  <div id="revealBody" style="display:none;text-align:left">
+    <p>Погледни уликите. Откъде са се взели езерата на север?</p>
+    <div class="opts" id="suspects"></div>
+    <div class="fb" id="revealFb"></div>
+  </div>
+  <div class="stamp" id="stamp">РАЗКРИТО</div>
+  <h3 style="margin-top:14px">Твоите значки</h3>
+  <div class="badges" id="badges"></div>
+  <p id="finalXp" style="margin-top:12px;font-family:var(--head);font-weight:700;color:var(--teal)"></p>
+  <div class="partnav"><a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Всички уроци</a></div>
+</section>
+
+<!-- ===== ЗАПОМНИ ===== -->
+<section class="card" id="sum">
+  <div class="dossier-tag">📌 ЗАПОМНИ</div>
+  <h2>Най-важното от урока</h2>
+  <div class="row" style="margin-bottom:8px"><button class="btn ghost small listen" data-read="sumList">🔊 Чуй</button></div>
+  <ol class="sum" id="sumList">
+    <li><b>Главни черти:</b> релефът е <b>разнообразен</b>. На <b>запад</b> — високи планини с вулкани и чести земетресения; на <b>север</b> — стабилна земна кора и рядки земетресения; в <b>средата</b> — равнини; близо до <b>Атлантическия океан</b> — невисоки планини. Средна надморска височина — <b>720 м</b> (4-то място след Антарктида, Азия и Африка).</li>
+    <li><b>Три части:</b> <b>западна</b> (Кордилерите), <b>средна</b> (равнини) и <b>източна</b> (Апалачите) — както при Южна Америка.</li>
+    <li><b>Западна част:</b> <b>Кордилерите</b> — най-големите и най-високите планини в континента, от Беринговия проток до Панамския провлак (където се свързват с Андите). <b>Денали (Маккинли) — 6190 м</b> е най-високият връх. На запад са <b>Бреговите Кордилери</b>, на изток — <b>Скалистите планини</b>. Между тях: <b>Големият басейн</b> и <b>Колорадското плато</b> с <b>Гранд каньон</b>. <b>Долината на смъртта</b> (депресия, <b>−86 м</b>) е най-ниското място.</li>
+    <li><b>Средна част:</b> равнини от <b>Арктичния океан</b> до <b>Мексиканския залив</b>. На север са оформени от <b>дебел ледник</b>, който е заравнявал релефа; след разтопяването му в издълбаните понижения са се образували <b>езерата</b>. На юг от тях — <b>Големите равнини</b>; на изток — <b>Мисисипската низина</b> (най-голямата в континента).</li>
+    <li><b>Източна част:</b> <b>Апалачите</b> — средновисоки планини със заоблени върхове; в тях е <b>Мамутовата пещера</b>. На изток по атлантическото крайбрежие релефът е низинен.</li>
+    <li><b>Горива:</b> нефт и газ — тихоокеанско крайбрежие, Мексикански залив, Аляска, равнините; въглища — Кордилери, Големи равнини, Апалачи.</li>
+    <li><b>Метали:</b> желязо — п-ов Лабрадор, Апалачи, север; мед, олово, цинк — Кордилерите; никел — север; боксит — о. Ямайка; злато и сребро — Кордилерите.</li>
+    <li><b>Мамутовата пещера:</b> най-дългата система от пещери на планетата, в списъка на ЮНЕСКО, 5 етажа, около 600 км.</li>
+  </ol>
+  <details>
+    <summary>📄 Текст за копиране (Google Docs / печат)</summary>
+    <textarea class="plain" id="plain" readonly></textarea>
+    <button class="btn small" id="copyBtn" style="margin-top:8px">📋 Копирай текста</button>
+  </details>
+</section>
+
+<!-- ===== ЗА РОДИТЕЛЯ ===== -->
+<section class="card" id="parent">
+  <details>
+    <summary>👤 За родителя: какво е добавено, проверки и източници</summary>
+        <p style="font-size:.92rem"><b>Извън учебника</b> в този урок са добавени: интерактивният релефен профил (схематичен, по фиг. 1); картата с трите части и 13 точки на обекти; експериментът „Ледникът: преди → след“; интерактивната карта на полезните изкопаеми с филтри и легенда (с калаена и уранова руда, както в легендата на учебника); играта „От −86 м до 6190 м“; играта „В коя част е обектът?“; таблицата за сравнение със Южна Америка (задача 2); ролите „Геолог“ и „Водач в Гранд каньон“; творческата задача (профил по памет или контурна карта със собствена легенда — задача 4); английските и испанските думи; 5-те факта в „Знаеш ли, че…“; случаят на деня; снимките; тестът и флашкартите. Съдържанието на досиетата е по учебника (Анубис, стр. 38–39) и е преразказано със свои думи.</p>
+    <p style="font-size:.88rem"><b>Числата от учебника остават водещи</b> (по тях се пита в клас). Проверка към днес:</p>
+    <ul class="src">
+      <li><b>Куполът на мамута — 120 км в учебника:</b> това не може да е вярно — цялата пещерна система е около 600 км, а куполът е само една вертикална шахта в нея. По Геоложката служба на Кентъки (Kentucky Geological Survey) Mammoth Dome е висок <b>около 192 фута (≈ 58 м)</b>; според Националния парк (NPS) е „над 190 фута“. Не намерих източник за ширина или диаметър. Затова в урока е написана само височината — около 58 м. Не знам откъде идва числото в учебника.</li>
+      <li><b>Дължина на Мамутовата пещера — около 600 км (учебник):</b> според NPS днес е изследвана и нанесена на карта система с дължина около <b>426 мили (≈ 686 км)</b>, а числото расте с новите открития (по-ранни съобщения на парка: 412 и 420 мили). Урокът следва учебника — „около 600 км“.</li>
+      <li><b>Денали — 6190 м:</b> съвпада. Американската геоложка служба (USGS) обяви през 2015 г. официална височина 20 310 фута (6190 м), която заменя по-старата 20 320 фута. И имената „Денали“ и „Маккинли“ са за един и същ връх.</li>
+      <li><b>Долината на смъртта — −86 м:</b> съвпада. Най-ниската точка в Северна Америка е басейнът Бадуотър — 282 фута (86 м) под морското равнище (NPS, Британика). Точното най-ниско място е на няколко мили от езерцето Бадуотър и може леко да се мести с дъждовете и изпарението. Учебникът казва, че е „до Гранд каньон“; в действителност Долината на смъртта е на около 400 км от каньона, в Калифорния, затова в урока пише „в западната част“, без да се твърди колко е близо.</li>
+      <li><b>Средна надморска височина 720 м и 4-то място:</b> <b>не успях да я потвърдя</b> с отделен източник. Таблиците дават различни средни височини за континентите според метода. Например в една справка Африка е около 600 м, т.е. по-ниска от 720 м, и тогава Северна Америка би била трета, а не четвърта. Ранглистата зависи от източника; урокът следва учебника.</li>
+      <li><b>Профилът (4224 км):</b> дължината е от учебника. Не знам по коя точно линия е изчертан профилът в учебника, затова нашият профил е <b>схематичен</b> — нарисуван е като фигура 1 (където са Кордилерите, Скалистите планини, Големите равнини, Мисисипската низина и Апалачите), а не по измервания.</li>
+      <li><b>Скалата „От −86 м до 6190 м“:</b> −86 м и 6190 м са от учебника. Останалите числа са <b>извън учебника и ориентировъчни</b>: връх Мичъл (Апалачите) — 6684 фута = 2037 м (потвърдено); връх Елбърт (Скалистите планини, Колорадо) — 14 440 фута ≈ 4401 м (някои справки дават 14 433 фута ≈ 4399 м); Големите равнини — около 1800 м в западния край и около 450–500 м в източния (справките се различават според мястото на западната граница); Мисисипската низина — „до около 100 м“ е моя приблизителна оценка, не е проверена.</li>
+      <li><b>Мамутовата пещера е в Апалачите (учебник):</b> на картата точката ѝ е в източната част, както в учебника. Границата между частите е приблизителна и е изместена така, че Кентъки да е в източната част. В геоложките справки пещерата е на запад от самите Апалачи (Вътрешните ниски плата); това не проверих отделно, затова урокът следва учебника.</li>
+      <li><b>Картата на полезните изкопаеми:</b> учебникът дава самата карта (фиг. 5), но не списък на находищата. Позициите на символите са мои, по общи познания за районите (Северният склон на Аляска, Алберта, Мексиканският залив, Бингам Каньон в Юта, Съдбъри в Онтарио и др.) и <b>не са сверявани едно по едно</b>. За <b>калаената и урановата руда</b> текстът на учебника не казва къде са — имат ги само в легендата. Затова точките за калай (Аляска, Мексико) и уран (Саскачеван, Колорадско плато, Уайоминг) са приблизителни. Урановата руда е суровина за ядрено гориво (атомни електроцентрали), затова е в групата „Горива“.</li>
+      <li><b>Групите метали:</b> учебникът не ги разделя на „черни“, „цветни“ и „благородни“; този филтър е добавен за по-лесна ориентация. Никелът, калайът и бокситът (алуминий) са отнесени към цветните метали.</li>
+      <li><b>Ледникът:</b> анимацията е схематична, не е мащабна. Идеята („ледникът заравнява релефа, а в издълбаните понижения след топенето се образуват езера“) е от учебника.</li>
+      <li><b>Картата с трите части:</b> контурите са от Natural Earth (обществено достояние), проектирани по метода на Ламберт. Границите между частите са приблизителни, по фиг. 2. Гренландия не влиза в трите части и е в сиво.</li>
+      <li><b>Снимките:</b> Мамутова пещера — използвана е снимка от пещерата Диксън (Dixon Cave), която е в националния парк „Мамутова пещера“, но не е част от системата Мамутова пещера (само е в същия парк). Рудникът Бингам Каньон е в Юта — в района на Кордилерите.</li>
+    </ul>
+    <ul class="src">
+      <li><a href="https://www.nps.gov/maca/learn/news/mammoth-cave-national-park-adds-new-miles-to-cave-length.htm" target="_blank" rel="noopener">NPS: Mammoth Cave — новата дължина на пещерата</a></li>
+      <li><a href="https://www.nps.gov/parkhistory/online_books/geology/publications/state/ky/kgs-sp-7/sec3.htm" target="_blank" rel="noopener">Kentucky Geological Survey, Special Publication 7: Mammoth Dome — 192 фута</a></li>
+      <li><a href="https://nps.gov/maca/learn/nature/how-mammoth-cave-formed.htm" target="_blank" rel="noopener">NPS: How Mammoth Cave Formed</a></li>
+      <li><a href="https://www.britannica.com/place/Denali" target="_blank" rel="noopener">Britannica: Denali</a> · <a href="https://www.usgs.gov/news/new-elevation-nation%E2%80%99s-highest-peak" target="_blank" rel="noopener">USGS: new elevation</a></li>
+      <li><a href="https://nps.gov/places/badwater-basin.htm" target="_blank" rel="noopener">NPS: Badwater Basin</a> · <a href="https://www.britannica.com/place/Death-Valley" target="_blank" rel="noopener">Britannica: Death Valley</a></li>
+      <li><a href="https://www.britannica.com/place/Great-Plains" target="_blank" rel="noopener">Britannica: Great Plains</a> · <a href="https://www.wikipedia.org/wiki/Mount_Elbert" target="_blank" rel="noopener">Wikipedia: Mount Elbert</a> · <a href="https://www.wikipedia.org/wiki/Mt._Mitchell" target="_blank" rel="noopener">Wikipedia: Mount Mitchell</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Geography_of_Africa" target="_blank" rel="noopener">Wikipedia: Geography of Africa</a> (средна височина на континентите)</li>
+      <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> — данни за контурите на сушата (обществено достояние)</li>
+      <li>Снимките са от <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Авторът, лицензът и връзката са под всяка снимка.</li>
+    </ul>
+
+  </details>
+</section>
+
+</main>
+
+<div class="audiobar" id="audiobar">
+  <div class="audiobar-in">
+    <button class="btn small" id="aPause">⏸</button>
+    <button class="btn ghost small" id="aStop">⏹</button>
+    <span class="t" id="aText">Чета…</span>
+    <select id="aRate" aria-label="Скорост"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><h3 id="sheetT"></h3><p id="sheetD" style="margin:0 0 12px"></p><button class="btn ghost small" id="sheetClose">Разбрах</button></div>
+<script>
+(function(){
+"use strict";
+var CFG={};
+CFG.key='geo6-urok11-v1';
+CFG.reads=['s1','s2','s3','s4','s5','s6','s7','dyk','draw'];
+CFG.progBadges=['prof','parts','glac','mins','scale','game','compare','role'];
+CFG.clueFor={s4:1,dyk:4};
+CFG.levelNames=['Новобранец','Следовател','Експерт'];
+CFG.badges=[
+  {id:'detective',ic:'🕵️',n:'Детектив',d:'Прочети всички досиета'},
+  {id:'prof',ic:'📈',n:'Релефист',d:'Разгледай и петте участъка на профила'},
+  {id:'parts',ic:'🗺️',n:'Трите части',d:'Отвори западната, средната и източната част'},
+  {id:'glac',ic:'🧊',n:'Ледникар',d:'Плъзни ледника докрай'},
+  {id:'mins',ic:'⛏️',n:'Геолог',d:'Отвори 10 находища на картата'},
+  {id:'scale',ic:'🪜',n:'Алпинист',d:'Подреди всички височини вярно'},
+  {id:'game',ic:'🎯',n:'Ориентир',d:'Поне 5 от 8 верни от първия опит'},
+  {id:'compare',ic:'⚖️',n:'Сравнител',d:'Разгъни всички редове на таблицата'},
+  {id:'role',ic:'🎭',n:'Артист',d:'Изпрати текста от ролята си'},
+  {id:'polyglot',ic:'💬',n:'Полиглот',d:'Чуй 5 думи'},
+  {id:'chief',ic:'👑',n:'Главен детектив',d:'Поне 8 от 9 верни от първи опит'},
+  {id:'solved',ic:'🔓',n:'Случаят е разкрит',d:'Разреши случая на деня'}
+];
+CFG.clues={
+  1:'Средната част е равнинна, а на север равнините са оформени от дебел ледник, който е покривал почти цялата северна половина на континента.',
+  2:'Ледникът разрушава и заравнява неравностите, а когато се топи, водата се събира в понижения, издълбани от него.',
+  3:'На картата средната част е между Кордилерите и Апалачите, от Арктичния океан до Мексиканския залив. На север от Големите равнини са езерата.',
+  4:'Ледникът, който е оформил северните равнини, е оставил след себе си езера, когато се е топил.'
+};
+CFG.glossary={
+  relef:['Релеф','Съвкупност от неравностите на земната повърхност: планини, равнини, низини, долини, котловини.'],
+  vulkan:['Вулкан','Планина, през която от недрата на Земята излизат лава, пепел и газове.'],
+  zemetresenie:['Земетресение','Трусове на земната кора. Най-често стават там, където земната кора е неспокойна, например в планини с вулкани.'],
+  kora:['Земна кора','Най-горният твърд слой на Земята. Когато е стабилна, там има малко или никакви земетресения.'],
+  nadm:['Надморска височина','Колко високо е едно място над морското равнище. Средната надморска височина на континента е осреднена за цялата му суша.'],
+  kordileri:['Кордилери','Огромна система от планински вериги в западната част на Америка. Продължението им в Южна Америка са Андите.'],
+  kotlovina:['Котловина','Голямо понижение, обградено от по-високи места — планини или възвишения.'],
+  plato:['Плато','Широка висока равнина, обикновено рязко отделена от околността. Може да е прорязана от дълбоки долини.'],
+  kanyon:['Каньон','Много дълбока речна долина с много стръмни, често стъпаловидни склонове.'],
+  depresia:['Депресия','Място, което е по-ниско от морското равнище. В Долината на смъртта височината е −86 м, т.е. 86 м под морето.'],
+  lednik:['Ледник','Огромна маса от лед, която бавно се движи. В миналото такъв ледник е покривал голяма част от Северна Америка.'],
+  nizina:['Низина','Равнина с надморска височина до 200 м. Най-голямата в Северна Америка е Мисисипската.'],
+  zhelezni:['Желязна руда','Скала, от която се добива желязо. От него се прави стомана — за мостове, машини и коли.'],
+  cvetni:['Цветни метали','Метали като мед, олово, цинк и никел. Не са желязо и от тях се правят кабели, тръби и сплави.'],
+  blag:['Благородни метали','Златото и среброто. Не ръждясват и затова са ценени.'],
+  unesco:['ЮНЕСКО','Организация на ООН. В Списъка на световното наследство влизат най-ценните природни и културни места на света.']
+};
+CFG.EN=[['mountain','Планина','Denali is the highest mountain in North America.'],['canyon','Каньон','The Grand Canyon is very deep.'],['plain','Равнина','The Great Plains are a big plain.'],['cave','Пещера','Mammoth Cave is a very long cave.'],['coal','Въглища','There is coal in the Appalachians.'],['gold','Злато','People look for gold in the mountains.'],['copper','Мед','Copper is a red metal.'],['glacier','Ледник','A glacier is a river of ice.']];
+CFG.ES=[['montaña','планина'],['cañón','каньон'],['cueva','пещера'],['oro','злато'],['mina','мина, рудник']];
+CFG.SC=[
+  {q:'По профила (фиг. 1) опиши главните черти на релефа на Северна Америка.',a:'От запад на изток: на **запад** профилът е **висок и назъбен** — това са **Кордилерите** и **Скалистите планини** с върхове над 3000 м. Към **средата** линията **слиза постепенно** през **Големите равнини**, а **Мисисипската низина** е почти на морското равнище. Вдясно има **по-ниска планина** — **Апалачите** (не по-висока от около 1000 м на профила), а накрая брегът слиза до **0 м**.'},
+  {q:'Характеризирай релефа в западната, средната и източната част и го сравни с Южна Америка.',a:'**Западна част:** **Кордилерите** — най-високите планини, с вулкани и земетресения; връх **Денали 6190 м**; плата и котловини (**Колорадско плато** с **Гранд каньон**, **Голям басейн**). **Средна част:** **равнини** — **Големите равнини** и **Мисисипската низина**, а на север — езера след **ледник**. **Източна част:** **Апалачите** — **средновисоки планини** със заоблени върхове, а на изток **низина**. **Сравнение:** и в двата континента **високите планини са на запад** (Кордилери и **Анди**), а **равнините са в средата**. В Южна Америка на изток има **плата** (Гвианско и Бразилско), в Северна — **Апалачите**.'},
+  {q:'По фиг. 5 характеризирай разположението на находищата на полезни изкопаеми.',a:'**Нефт и газ:** тихоокеанско крайбрежие, **Мексикански залив**, **Аляска** и **равнините** в средата. **Въглища:** **Кордилерите**, **Големите равнини** и **Апалачите**. **Желязо:** **п-ов Лабрадор**, **Апалачите** и **северните части**. **Цветни метали** (мед, олово, цинк): **Кордилерите**; **никел:** на **север**. **Боксит:** **о. Ямайка**. **Злато и сребро:** **Кордилерите**. Най-много метали има в **западните планини**, а горивата — в **равнините и по бреговете**.'}
+];
+CFG.LV=[
+ [{q:'Колко е средната надморска височина на Северна Америка според учебника?',o:['720 м','590 м','2000 м'],a:0,e:'Средната надморска височина е 720 м — това е 4-то място след Антарктида, Азия и Африка. 590 м е средната височина на Южна Америка.'},
+  {q:'Кой е най-високият връх в Северна Америка?',o:['Денали (Маккинли)','Аконкагуа','Апалачите'],a:0,e:'Денали (Маккинли) е висок 6190 м и е най-високият в континента. Аконкагуа е в Южна Америка, а Апалачите са планина, не връх.'},
+  {q:'Кое е най-ниското място в континента?',o:['Долината на смъртта (−86 м)','Мисисипската низина','Гранд каньон'],a:0,e:'Долината на смъртта е депресия — на 86 м под морското равнище.'}],
+ [{q:'Коя част от континента е заета от Кордилерите?',o:['Западната','Средната','Източната'],a:0,e:'Кордилерите заемат западната част — от Беринговия проток до Панамския провлак.'},
+  {q:'Къде се намира Гранд каньон?',o:['В Колорадското плато','В Апалачите','В Големите равнини'],a:0,e:'Гранд каньон е дълбока речна долина със стъпаловидни склонове в Колорадското плато.'},
+  {q:'Как са се образували съвременните езера в северната част на континента?',o:['Ледникът е издълбал понижения, които след разтопяването му са се напълнили с вода','Вулканите са изхвърлили вода','Земетресенията са изкопали дупки в планините'],a:0,e:'Ледникът е разрушавал и заравнявал релефа и е издълбал понижения. След като се е разтопил, в тях са се образували езерата.'}],
+ [{q:'Къде е най-голямата низина в континента?',o:['Мисисипската — стига до Мексиканския залив','Големите равнини — до Тихия океан','Бреговата ивица на Аляска'],a:0,e:'Най-голямата низина е Мисисипската. На изток от Големите равнини е и стига на юг до Мексиканския залив.'},
+  {q:'В кои планини е Мамутовата пещера?',o:['Апалачите','Скалистите планини','Бреговите Кордилери'],a:0,e:'Мамутовата пещера е в Апалачите, в източната част на континента.'},
+  {q:'Кои метали има в Кордилерите според учебника?',o:['Медни, оловни и цинкови руди, злато и сребро','Само боксит и никел','Само железни руди'],a:0,e:'В Кордилерите има руди на цветни метали (медни, оловни, цинкови), а също злато и сребро. Бокситът е на остров Ямайка, а никелът е на север.'}]
+];
+CFG.FC=[
+ ['720 м','Средната надморска височина на континента — 4-то място след Антарктида, Азия и Африка.'],
+ ['Денали (Маккинли) — 6190 м','Най-високият връх в континента. Намира се в северните части на Кордилерите.'],
+ ['Долината на смъртта — −86 м','Депресия до Гранд каньон. Най-ниското място в континента.'],
+ ['Кордилери','Най-големите и най-високите планински вериги в континента — в западната част.'],
+ ['Скалисти планини','Източната верига на Кордилерите.'],
+ ['Големият басейн','Котловина между планинските вериги на Кордилерите.'],
+ ['Колорадско плато','Високо плато в Кордилерите. В него е Гранд каньон.'],
+ ['Гранд каньон','Природно чудо — дълбока речна долина със стъпаловидни склонове в Колорадското плато.'],
+ ['Големите равнини','Равнини в средната част, на юг от езерата.'],
+ ['Мисисипска низина','Най-голямата низина в континента. Стига на юг до Мексиканския залив.'],
+ ['Апалачи','Средновисоки планини със заоблени върхове в източната част.'],
+ ['Мамутовата пещера','Една от най-големите пещери в света, в Апалачите. Най-дългата система от пещери, в списъка на ЮНЕСКО.'],
+ ['Ямайка','Остров, на който има боксит.'],
+ ['Лабрадор','Полуостров, на който има железни руди.']
+];
+CFG.SUS=[
+ {t:'Дебел ледник, който е издълбал понижения',ok:1,e:'Точно така! Средната част е равнинна, а на север равнините са оформени от дебел ледник (улика 1). Докато се е движел, ледникът е разрушавал и заравнявал релефа и е издълбал понижения (улика 2). Те са в средната част, на север от Големите равнини (улика 3). След като ледникът се е разтопил, водата ги е запълнила — така са се образували езерата (улика 4).'},
+ {t:'Вулканите в Кордилерите',ok:0,e:'Не. Вулканите и земетресенията са в западната част, а езерата са в северната част на средната. Улика 1 сочи ледник.'},
+ {t:'Земетресенията в Апалачите',ok:0,e:'Не. В Апалачите земетресенията са рядкост, а езерата не са там. Улика 2 показва какво е издълбало понижения.'},
+ {t:'Реката в Гранд каньон',ok:0,e:'Не. Гранд каньон е в Колорадското плато, в западната част. Езерата са на север, в средната (улика 3).'}
+];
+CFG.plainTitle='Урок 11. Релеф и полезни изкопаеми на Северна Америка';
+CFG.plainTerms='релеф, вулкан, земетресение, земна кора, надморска височина, Кордилери, котловина, плато, каньон, депресия, ледник, низина, желязна руда, цветни метали, благородни метали, ЮНЕСКО';
+
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* ================= STATE ================= */
+var S={xp:0,done:{},badges:{},clues:{},quizDone:[false,false,false],quizFirst:0,solved:false,sc:{},x:{}};
+var heard={};
+var LSKEY=CFG.key;
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify({xp:S.xp,done:S.done,badges:S.badges,clues:S.clues,quizDone:S.quizDone,quizFirst:S.quizFirst,solved:S.solved,sc:S.sc,heard:heard,x:S.x}))}catch(e){}}
+function load(){try{var r=localStorage.getItem(LSKEY);return r?JSON.parse(r):null}catch(e){return null}}
+function resetAll(){try{localStorage.removeItem(LSKEY)}catch(e){}location.reload()}
+
+function progress(){
+  var n=0;CFG.reads.forEach(function(k){if(S.done[k])n++});
+  CFG.progBadges.forEach(function(k){if(S.badges[k])n++});
+  S.quizDone.forEach(function(d){if(d)n++}); if(S.solved)n++;
+  var tot=CFG.reads.length+CFG.progBadges.length+3+1;
+  $('#progBar').style.width=Math.min(100,Math.round(n/tot*100))+'%';
+}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function addXP(n,msg){S.xp+=n;$('#xp').textContent=S.xp;save();var b=$('#xpBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');if(msg)toast('+'+n+' XP · '+msg);else toast('+'+n+' XP');progress()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ================= BADGES ================= */
+var BADGES=CFG.badges;
+function renderBadges(){
+  $('#badges').innerHTML=BADGES.map(function(b){return '<div class="badge'+(S.badges[b.id]?' on':'')+'"><span class="ic">'+b.ic+'</span><b>'+b.n+'</b>'+b.d+'</div>'}).join('');
+  $('#bCount').textContent=Object.keys(S.badges).length;
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;save();var b=BADGES.filter(function(x){return x.id===id})[0];renderBadges();setTimeout(function(){toast('🏅 Нова значка: '+b.n)},900);progress()}
+
+/* ================= CLUES ================= */
+var CLUES=CFG.clues;
+function markClue(n){var el=$('.clue[data-clue="'+n+'"]');el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n]}
+function giveClue(n){if(S.clues[n])return;S.clues[n]=true;save();markClue(n);toast('🔎 Нова улика!');checkReveal()}
+
+/* ================= READ BUTTONS ================= */
+$$('[data-done]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-done'); if(S.done[k])return;
+    S.done[k]=true; b.classList.add('done'); b.disabled=true; b.textContent='✓ Готово'; save();
+    addXP(+b.getAttribute('data-xp'));
+    if(CFG.clueFor[k])setTimeout(function(){giveClue(CFG.clueFor[k])},700);
+    if(CFG.reads.every(function(r){return S.done[r]}))award('detective');
+  });
+});
+
+/* ================= GLOSSARY ================= */
+var G=CFG.glossary;
+var sheet=$('#sheet'),sbg=$('#sheetBg');
+function openSheet(k){$('#sheetT').textContent=G[k][0];$('#sheetD').textContent=G[k][1];sbg.style.display='block';requestAnimationFrame(function(){sheet.classList.add('open')})}
+function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sbg.style.display='none'},250)}
+$$('.term[data-t]').forEach(function(t){t.addEventListener('click',function(){openSheet(t.getAttribute('data-t'))})});
+sbg.addEventListener('click',closeSheet);$('#sheetClose').addEventListener('click',closeSheet);
+
+/* ================= SPEECH ================= */
+var synth=window.speechSynthesis, voices=[], queue=[], qi=0, speaking=false, paused=false, curLang='bg-BG', gen=0;
+function loadVoices(){if(!synth)return;voices=synth.getVoices()||[];
+  if(voices.length&&!pickVoice('bg'))$('#voiceWarn').style.display='block'; else $('#voiceWarn').style.display='none';}
+function pickVoice(lang){var l=lang.toLowerCase();var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(l)===0});
+  var g=v.filter(function(x){return /google/i.test(x.name)});return g[0]||v[0]||null}
+if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices;}
+function splitText(t){t=t.replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?…]+[.!?…]*/g)||[t];var out=[];
+  parts.forEach(function(p){p=p.trim();if(!p)return;while(p.length>180){var i=p.lastIndexOf(',',180);if(i<60)i=180;out.push(p.slice(0,i+1));p=p.slice(i+1).trim()}if(p)out.push(p)});return out}
+function speakNext(){
+  if(qi>=queue.length){stopSpeech();return}
+  var my=gen;var u=new SpeechSynthesisUtterance(queue[qi]);var v=pickVoice(curLang.slice(0,2));if(v)u.voice=v;u.lang=curLang;u.rate=+$('#aRate').value;
+  u.onend=u.onerror=function(){if(my!==gen||!speaking||paused)return;qi++;speakNext()};
+  $('#aText').textContent=queue[qi];synth.speak(u);
+}
+function speak(text,lang,showBar){
+  if(!synth){toast('Този браузър не може да чете на глас');return}
+  gen++;synth.cancel();queue=splitText(text);qi=0;speaking=true;paused=false;curLang=lang||'bg-BG';
+  $('#aPause').textContent='⏸';if(showBar!==false)$('#audiobar').classList.add('show');
+  var g0=gen;setTimeout(function(){if(g0===gen)speakNext()},60);
+}
+function stopSpeech(){gen++;speaking=false;paused=false;if(synth)synth.cancel();$('#audiobar').classList.remove('show')}
+$('#aPause').addEventListener('click',function(){
+  if(!speaking)return;
+  if(!paused){paused=true;gen++;synth.cancel();this.textContent='▶'}
+  else{paused=false;gen++;this.textContent='⏸';speakNext()}
+});
+$('#aStop').addEventListener('click',stopSpeech);
+$('#aRate').addEventListener('change',function(){if(speaking&&!paused){gen++;synth.cancel();setTimeout(speakNext,60)}});
+$$('[data-read]').forEach(function(b){b.addEventListener('click',function(){speak($('#'+b.getAttribute('data-read')).innerText,'bg-BG')})});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* ================= GEO ================= */
+var GEO={"land":"M56.3,132.3L57.1,135.9L55.1,135.6L54.7,134.9ZM104.9,51.8L107.0,52.1L106.8,53.6L106.7,53.2ZM121.3,59.8L118.8,60.0L119.4,59.8L119.3,59.1L118.8,59.4L119.3,58.3L120.4,58.3L120.1,59.3L120.9,58.2L121.1,58.7L121.5,58.9L121.9,58.6L122.0,60.2ZM104.0,5.7L105.2,5.9L105.7,6.9L104.8,7.1ZM116.5,42.5L115.7,40.6L116.0,40.0L117.3,41.6ZM122.1,30.9L122.3,34.5L121.3,33.9L121.9,32.1L121.3,31.4ZM133.9,0.8L131.0,0.8L131.0,1.0L131.9,1.4L133.2,1.3L133.8,2.1L133.1,5.9L133.7,6.8L131.2,8.6L131.9,9.8L133.5,8.8L134.8,8.9L134.2,11.4L134.6,13.6L133.7,16.4L132.2,17.9L132.9,17.7L130.7,23.0L128.1,24.5L127.4,25.7L129.4,24.3L129.8,25.0L129.2,25.7L129.8,26.3L129.9,25.7L130.0,27.0L128.8,29.7L127.2,29.6L127.4,28.6L126.8,29.3L126.5,27.5L125.2,28.8L124.3,28.2L123.6,29.3L123.6,28.7L122.9,28.6L123.5,28.3L122.9,28.1L123.4,25.9L124.9,24.0L124.3,22.2L125.5,21.2L126.5,21.3L125.9,21.1L126.3,20.7L125.2,20.4L124.1,21.3L122.0,20.7L121.2,19.9L122.1,17.8L122.0,17.4L121.4,18.3L121.6,17.1L120.7,15.7L121.5,17.1L120.7,17.4L121.4,18.6L120.2,19.3L120.5,19.8L118.5,20.7L116.8,22.7L115.5,22.6L116.2,19.8L115.6,20.2L112.0,16.0L109.0,14.0L107.8,13.9L109.4,12.2L108.8,9.8L107.3,8.8L109.0,8.6L107.3,7.2L107.9,5.6L102.7,3.9L103.0,1.2L106.2,0.9L109.2,3.3L110.3,5.2L113.9,5.3L114.2,6.7L115.0,5.5L114.7,4.2L112.1,4.2L112.4,3.4L109.9,0.9L134.4,0.0ZM137.5,15.3L139.5,15.6L139.9,16.4L139.2,17.9ZM139.4,15.8L138.4,16.1L138.6,16.0ZM146.2,102.1L146.5,104.0L145.9,104.2L143.8,102.2L144.5,101.7L144.7,101.2L143.4,101.5L143.2,100.1L142.3,99.7L143.1,99.3L141.9,97.5L140.9,97.1L141.2,96.3L142.0,96.2L141.0,96.1L140.9,95.3L144.7,98.0L145.0,100.5ZM138.3,85.5L140.0,85.0L138.6,86.7L137.7,86.6L138.2,84.0L139.1,84.7ZM140.7,81.0L140.9,82.2L140.2,83.3L139.5,79.7L140.2,79.7L139.6,79.3L140.3,78.5L141.0,81.5ZM141.7,77.4L140.9,78.5L140.4,78.2L140.7,76.6ZM138.8,78.0L139.2,75.1L138.5,75.4L139.6,74.5L139.8,75.8ZM141.5,74.5L141.2,76.0L140.1,76.3L141.3,73.0L141.4,73.6L141.8,73.9L141.6,75.4ZM140.1,74.0L140.2,75.0L139.7,74.1L139.0,74.4L139.2,72.5L140.2,72.6L140.0,73.3L140.8,73.6ZM174.8,42.8L176.0,45.4L171.5,47.3L170.5,48.9L168.2,49.1L168.1,47.5L167.1,46.2L170.5,42.6L170.5,41.0L172.8,41.4L173.9,43.2ZM178.9,35.9L176.9,38.1L176.9,36.8L175.1,38.6L174.8,37.6L173.6,37.8L176.9,35.3L178.5,35.2ZM208.8,232.9L207.7,231.4L209.2,232.6L209.5,233.8L207.8,233.8ZM192.5,51.3L194.7,55.1L194.0,55.0L194.3,55.5L193.6,56.5L195.9,56.8L195.2,57.3L196.5,59.9L197.0,57.2L198.1,57.9L198.4,60.4L199.7,62.2L200.4,61.3L200.6,58.1L201.3,57.8L200.3,55.2L202.8,55.1L203.4,56.1L204.3,56.0L203.9,56.9L204.7,57.3L203.7,58.1L205.6,60.6L204.1,63.5L202.6,62.2L202.1,62.4L203.7,64.0L200.6,63.8L201.6,64.7L200.6,66.8L197.7,65.7L196.0,65.9L198.7,67.1L200.9,67.2L199.6,70.5L198.0,70.4L198.0,71.5L197.3,71.9L193.8,70.7L194.1,71.4L195.6,71.7L195.4,72.1L196.2,71.8L197.5,73.1L195.7,74.0L196.2,74.5L195.5,74.7L195.6,75.7L194.7,75.2L195.1,75.6L193.1,80.2L193.0,83.9L194.0,84.7L194.0,85.8L194.2,84.7L195.5,84.6L196.7,88.2L196.3,89.2L199.3,88.2L201.9,89.0L204.1,90.7L206.9,91.4L207.6,92.6L209.6,91.6L211.9,91.8L213.2,96.9L214.6,98.2L214.4,98.8L216.5,99.6L217.0,100.4L216.5,101.3L217.6,100.6L219.1,101.6L218.2,100.2L218.7,99.4L219.6,100.3L219.0,98.9L219.5,97.4L217.5,93.3L216.0,91.9L218.3,89.6L219.2,86.4L217.7,83.1L214.9,81.5L215.1,78.6L215.7,78.7L214.4,75.7L213.7,75.9L213.9,73.9L212.6,72.1L213.3,71.3L216.8,71.4L217.5,70.2L220.0,71.7L220.6,71.3L221.4,72.3L223.3,72.4L223.7,71.7L224.5,74.1L223.4,74.7L224.6,74.5L225.7,75.8L226.0,76.9L225.3,77.5L227.5,76.6L228.2,78.0L227.6,79.0L228.2,78.3L228.2,77.0L229.2,78.0L229.9,75.3L230.7,76.0L230.1,73.2L230.7,73.2L229.8,72.5L230.2,70.8L230.2,71.5L230.7,71.1L232.8,72.6L232.3,73.3L233.2,72.8L234.1,73.5L233.8,74.7L234.7,73.7L234.5,75.2L235.2,74.4L236.2,74.6L236.1,75.9L238.1,76.2L238.5,77.0L237.0,77.5L238.8,77.8L239.3,78.6L240.9,78.3L241.5,80.2L242.3,79.0L242.9,79.0L242.9,80.1L243.0,78.8L244.1,79.3L245.1,78.5L246.2,78.7L243.7,83.2L244.3,84.0L246.2,80.3L245.6,80.3L246.8,79.7L247.9,81.2L248.5,79.8L249.9,80.2L251.0,81.7L250.4,82.4L251.3,82.0L251.8,82.7L251.1,85.4L249.3,87.1L248.5,90.7L246.4,92.4L239.3,95.8L238.9,98.4L237.7,99.4L236.5,102.8L234.1,103.0L236.2,103.0L236.4,104.1L235.2,107.2L234.3,107.9L232.9,109.7L232.4,111.2L231.2,112.2L231.9,112.4L230.9,113.7L232.6,112.0L232.8,110.3L234.1,108.3L235.3,107.3L236.2,106.2L238.3,100.8L241.8,97.3L244.1,97.2L244.5,98.4L243.6,100.1L242.4,100.2L241.3,101.2L243.4,101.2L244.8,100.4L244.5,102.3L245.3,102.1L246.7,103.8L250.2,103.7L251.1,102.5L253.3,103.1L249.9,106.7L250.1,107.2L248.9,107.6L248.0,111.0L246.6,110.8L246.0,109.1L247.8,105.9L248.6,106.3L249.5,104.9L247.1,106.2L247.5,104.6L246.8,104.5L245.6,107.3L245.1,106.9L244.8,108.0L243.6,108.3L244.0,109.6L242.8,110.9L242.0,110.9L242.1,111.6L241.5,111.0L241.2,112.7L239.8,113.9L239.5,116.7L240.0,117.0L239.5,118.0L241.1,119.0L241.8,118.6L241.4,118.0L241.7,118.2L242.0,118.9L240.0,120.2L239.8,119.6L239.3,119.6L239.4,120.7L237.0,121.9L235.4,123.9L235.4,123.0L235.1,122.6L235.1,124.6L235.7,124.7L236.0,126.3L235.8,125.8L235.2,128.7L233.4,127.9L233.9,126.4L233.2,127.6L233.9,128.8L234.7,129.5L235.1,130.3L234.2,134.0L234.2,131.8L232.4,130.4L232.7,128.1L231.6,129.1L232.5,131.2L231.8,131.0L232.8,131.9L231.3,131.4L230.8,131.6L231.0,130.6L230.9,130.3L230.7,131.7L233.1,132.4L232.7,133.0L231.6,132.2L231.2,132.2L232.6,133.1L233.2,133.2L233.1,134.0L232.3,133.6L233.6,134.5L233.4,134.7L232.8,134.2L231.5,134.3L233.3,135.0L234.2,134.7L235.9,137.1L234.5,135.3L235.1,136.5L234.3,136.3L233.7,137.2L233.2,136.8L233.4,137.5L234.7,137.0L234.8,137.8L235.4,137.2L234.9,138.6L233.0,138.7L234.2,139.1L233.4,139.9L234.6,140.1L232.7,140.9L232.1,143.2L231.9,142.6L231.9,143.3L230.3,144.2L228.5,147.5L227.1,148.2L227.3,148.8L226.8,148.5L225.9,152.8L227.0,155.3L229.2,158.3L229.7,159.7L228.4,157.7L228.8,158.6L231.1,162.2L231.0,166.1L229.4,166.9L229.7,166.5L227.6,165.1L226.5,162.8L225.9,163.2L224.7,161.8L225.2,160.8L224.2,161.0L224.2,158.3L220.6,155.8L217.9,157.4L217.1,155.9L215.1,155.9L215.5,155.6L213.5,156.3L213.8,155.7L213.3,156.4L211.7,156.9L212.1,156.6L211.5,155.7L211.3,156.6L208.1,157.4L206.6,157.1L206.5,157.9L208.6,157.7L207.9,158.9L209.6,159.7L208.9,160.4L206.9,159.2L206.9,160.3L204.4,160.0L204.4,159.3L202.9,158.8L202.1,159.5L198.5,159.3L198.5,158.7L198.4,159.4L196.4,160.3L196.9,159.9L195.8,159.5L196.1,160.4L195.3,161.4L193.1,162.7L193.6,162.3L192.1,162.1L192.6,162.8L190.3,164.4L190.3,165.7L189.5,165.3L190.2,165.9L190.3,167.8L191.0,168.9L189.3,177.5L190.7,180.2L190.4,180.9L189.6,179.0L191.0,182.3L194.3,186.9L196.2,187.2L198.1,188.4L203.2,186.9L205.5,187.3L206.2,186.8L205.7,186.2L207.4,184.9L208.1,180.7L212.7,178.8L216.2,178.3L216.9,179.6L215.1,183.3L215.8,183.6L215.0,186.8L214.4,185.4L213.7,186.7L214.4,186.9L214.1,190.9L212.8,192.9L214.8,193.2L222.9,191.3L224.8,191.4L226.3,192.7L227.3,192.5L228.0,194.6L227.3,197.3L227.7,199.4L227.4,198.7L227.0,199.3L227.2,202.7L232.5,207.1L233.3,206.9L232.9,206.6L235.3,206.9L239.0,204.2L240.3,204.0L243.9,204.4L246.8,206.5L246.5,204.8L249.5,202.0L249.5,200.1L249.1,200.4L249.6,199.0L250.9,197.4L252.3,197.3L252.2,197.9L252.7,196.4L254.8,195.8L258.4,191.8L259.6,191.6L260.1,192.2L258.2,194.0L259.6,195.9L258.6,198.4L260.3,199.8L261.2,199.2L261.4,197.7L259.7,195.1L263.8,192.4L262.3,191.8L262.9,190.9L264.2,192.2L267.5,191.9L268.5,193.2L273.2,191.0L276.4,191.2L279.6,188.7L278.1,189.0L284.0,186.1L281.6,187.7L282.3,188.7L282.7,188.1L283.5,188.8L284.0,188.1L285.1,188.5L285.3,187.7L287.6,188.1L287.2,188.8L287.0,190.4L286.0,190.9L286.9,190.9L289.6,189.1L293.5,189.5L294.6,190.1L294.8,192.5L295.1,191.1L296.2,190.7L298.5,191.2L299.0,192.6L299.2,191.3L302.1,190.5L302.1,189.8L305.7,187.9L306.5,187.7L306.5,188.9L307.0,187.5L309.5,187.0L312.0,187.4L312.4,188.2L312.7,187.3L313.5,188.4L313.6,187.6L314.5,187.6L317.1,191.5L317.9,191.8L319.2,191.4L319.7,192.5L317.1,197.5L316.2,201.6L315.6,202.0L314.8,202.8L314.6,203.0L316.4,202.1L317.0,201.2L317.8,200.2L318.6,199.0L318.7,199.4L319.6,200.3L319.6,200.4L319.6,200.6L320.5,200.8L322.1,199.5L322.4,199.1L323.0,198.4L322.9,199.1L322.9,199.7L322.8,200.0L322.9,200.6L322.7,201.1L323.1,200.4L323.1,200.0L323.3,198.7L325.2,196.3L324.7,195.7L325.3,194.2L327.2,192.6L332.0,191.3L332.6,191.9L333.0,190.9L334.2,190.8L334.3,192.2L335.2,191.8L334.9,193.8L241.4,234.1L241.4,231.9L241.2,233.1L240.9,232.6L240.2,233.6L238.2,232.9L238.7,232.1L238.1,230.2L239.8,228.8L239.2,228.3L240.3,226.8L240.0,225.4L243.3,223.7L243.3,223.1L242.8,222.8L244.0,222.2L243.8,220.8L245.3,220.1L245.9,219.5L247.6,216.2L246.3,215.7L246.8,214.4L245.8,212.6L246.5,211.8L245.9,210.0L242.6,207.2L243.3,206.2L244.4,206.6L243.3,205.9L242.5,206.4L240.9,205.4L239.6,205.5L237.1,208.0L238.5,209.5L236.3,210.6L235.5,209.1L235.0,209.9L232.2,208.7L230.5,209.6L229.3,208.4L228.8,208.4L229.3,209.0L228.5,209.0L228.3,207.7L224.2,205.7L223.6,205.4L224.7,206.3L224.1,207.0L222.5,206.3L222.0,205.6L222.4,204.4L221.7,204.1L222.1,203.6L216.6,199.9L217.4,199.7L217.0,198.7L213.8,199.3L214.3,199.5L206.5,198.2L199.6,193.6L197.2,192.8L196.7,193.2L197.3,193.3L193.7,194.7L189.6,194.1L181.6,190.9L178.9,188.9L175.0,187.8L171.3,185.0L170.0,183.3L169.6,182.2L170.7,181.8L170.1,181.2L171.0,179.6L169.7,176.6L165.3,171.4L165.9,171.5L164.9,171.0L164.2,169.8L164.8,169.9L162.6,168.5L163.0,167.9L161.8,167.8L162.6,166.5L162.3,165.8L159.9,163.6L159.8,162.0L158.4,161.5L156.4,158.5L155.0,154.0L155.3,152.6L151.5,150.0L151.5,154.9L154.6,159.6L156.3,164.5L156.6,164.8L156.5,164.0L157.0,164.5L158.3,170.8L159.0,171.5L159.3,170.9L161.1,173.4L159.5,174.6L158.8,172.7L155.1,169.0L155.4,167.1L154.9,165.4L153.4,163.2L152.2,163.6L149.4,160.4L151.1,160.4L151.0,160.6L151.5,161.0L151.8,158.6L148.8,155.0L146.7,145.2L145.0,142.8L140.9,140.1L141.2,138.7L139.6,134.9L140.1,133.7L139.2,131.5L139.5,130.9L140.0,132.0L139.9,130.5L141.5,130.9L139.9,130.1L139.4,130.8L138.6,130.1L137.9,127.3L138.4,125.1L137.9,123.3L139.3,120.8L139.6,117.1L141.0,115.2L143.4,109.1L144.6,109.7L143.3,108.9L144.3,107.4L143.8,107.2L144.1,103.4L147.0,105.1L145.8,106.8L147.2,105.7L146.7,107.3L146.3,107.0L145.8,107.4L146.3,107.7L147.1,107.2L147.8,105.7L147.9,103.7L147.2,102.4L147.3,102.1L147.7,102.1L147.9,101.9L147.3,101.8L147.7,101.1L146.9,101.6L146.3,100.8L146.5,100.5L146.6,100.9L147.1,100.8L147.1,99.4L146.3,100.2L145.5,99.3L146.2,97.2L145.6,97.9L144.0,97.3L143.5,96.9L144.5,96.9L143.5,96.6L143.9,95.7L142.9,95.8L142.2,94.7L143.1,93.8L144.3,94.0L143.3,93.6L142.6,94.0L142.6,93.4L143.9,92.0L144.6,93.2L144.3,91.9L144.8,91.5L145.0,91.2L142.3,92.9L143.6,90.3L143.0,90.3L143.2,89.4L142.7,88.1L143.3,87.9L143.1,88.2L144.1,89.5L143.4,88.3L143.9,87.7L143.3,87.5L141.8,88.5L141.3,86.8L142.8,86.1L142.0,85.1L144.3,83.2L143.2,83.9L143.7,83.2L143.9,82.3L144.2,81.9L142.2,84.3L142.0,83.0L142.6,82.8L143.2,80.8L141.9,80.8L141.2,81.3L142.6,80.2L141.5,76.7L141.9,75.5L142.4,76.0L142.3,75.1L142.7,75.2L142.0,74.2L142.8,73.3L142.0,73.8L141.6,72.9L142.3,70.3L141.0,73.1L140.3,72.2L140.9,70.6L140.4,71.2L140.0,70.0L140.2,72.0L139.3,72.1L137.7,67.0L138.6,66.2L138.3,67.1L139.0,66.9L138.8,66.2L137.3,66.1L136.9,64.5L134.0,62.6L133.8,61.3L134.6,60.8L133.6,60.9L133.1,60.2L133.6,60.0L132.9,59.1L133.9,58.6L132.0,57.7L132.7,57.2L131.3,57.3L130.6,57.9L131.2,58.5L129.9,59.1L129.3,58.0L126.3,58.3L125.5,57.7L127.2,57.2L126.5,56.4L128.7,55.1L130.0,55.3L131.0,56.8L130.6,55.4L131.6,55.1L126.5,54.4L126.2,55.3L123.3,55.4L123.1,56.9L116.9,56.9L114.3,56.0L113.9,56.5L111.6,56.0L111.9,55.5L109.6,54.5L110.0,53.9L108.6,54.0L108.3,53.2L106.9,53.0L110.5,53.2L111.4,55.0L112.4,54.1L114.8,55.1L116.1,54.6L117.2,55.1L119.0,53.4L121.1,52.9L118.9,52.4L119.1,51.7L119.7,51.9L119.2,51.1L117.9,52.0L118.1,49.4L116.0,48.2L117.3,48.0L119.3,45.2L120.5,45.1L119.1,45.0L118.6,45.6L117.4,44.7L118.0,41.8L119.1,41.8L118.7,42.7L119.7,43.5L120.0,42.8L119.0,41.5L119.7,40.8L119.2,40.7L120.4,39.2L122.8,39.5L124.6,38.8L124.9,40.1L126.6,40.3L127.3,41.4L128.1,41.2L129.0,39.6L130.1,39.7L129.7,38.8L128.1,38.5L128.5,37.8L128.1,38.2L126.8,35.2L127.8,33.6L128.4,34.2L128.4,31.9L132.3,33.8L132.7,34.4L132.7,34.5L131.5,35.2L133.2,37.3L133.2,36.2L134.2,35.1L133.5,36.4L134.2,37.6L133.9,35.9L134.7,35.5L133.9,33.9L134.8,32.7L135.4,29.5L136.9,29.2L138.2,30.9L142.1,30.5L141.6,30.6L143.5,31.3L142.9,32.0L144.1,31.3L145.1,32.4L147.0,32.5L146.8,33.5L146.0,33.7L147.0,33.8L146.9,34.9L148.0,35.8L147.4,36.9L149.0,38.5L150.6,41.8L152.1,42.7L155.6,49.8L156.2,48.2L157.7,48.0L157.2,49.1L162.0,48.9L158.2,49.8L157.2,50.3L157.8,50.7L159.3,49.8L159.7,50.6L161.0,49.8L162.3,49.8L162.1,50.3L163.6,49.5L163.8,48.7L164.3,52.4L166.0,50.9L165.4,52.8L167.7,52.5L171.1,56.1L172.8,56.5L173.7,58.1L172.5,58.5L172.3,59.3L174.7,60.3L177.2,59.9L178.9,62.1L178.3,62.5L179.3,64.4L179.2,60.7L181.6,59.0L179.5,59.8L178.6,59.4L181.3,58.1L182.6,60.5L183.6,60.4L184.7,61.5L188.1,61.6L188.3,60.8L189.5,61.9L189.7,61.3L188.8,61.1L188.3,60.0L189.5,59.7L190.5,60.1L190.2,60.8L190.9,60.3L190.6,62.2L191.6,63.4L190.6,63.4L191.3,64.5L191.0,63.6L191.6,63.6L191.7,62.8L191.4,60.8L193.3,59.2L192.9,58.3L192.2,58.8L193.1,57.0L190.8,56.3L190.2,55.3L190.8,54.4L190.3,52.6L191.0,52.4L191.2,50.9ZM191.5,58.8L190.3,59.8L187.5,58.3L188.5,56.9L188.9,57.2L189.2,56.2ZM178.6,48.0L178.1,48.9L179.4,48.2L179.3,47.2L180.0,47.7L180.9,51.1L181.4,46.7L183.0,47.8L183.4,52.8L186.3,55.7L186.2,56.6L185.2,56.1L184.7,56.8L184.0,56.5L184.2,57.7L185.2,57.1L185.2,58.3L182.3,58.2L181.0,56.8L180.1,57.8L178.1,58.3L174.8,58.2L174.5,56.2L172.2,55.0L172.1,53.2L177.0,53.8L175.4,52.5L172.2,51.8L172.0,50.6L174.7,50.2L172.4,49.7L172.9,49.2L172.0,48.7L173.2,47.0L176.6,45.7L176.1,47.6L177.5,46.9ZM189.5,46.0L188.6,48.3L190.1,48.9L190.1,51.1L189.3,51.7L188.7,51.1L188.4,52.5L185.3,48.6L185.7,47.9L186.4,48.8L187.3,48.4L187.0,47.6L187.6,47.6L186.3,46.9L187.1,47.0L186.8,46.2L187.4,45.8L188.1,46.3ZM194.3,45.5L193.5,48.7L191.9,48.7L192.5,49.3L192.2,50.5L191.2,50.6L191.1,45.5ZM184.0,46.3L184.0,47.0L183.3,48.1L182.3,46.4ZM190.3,43.2L190.3,41.9L191.3,41.5L192.1,43.8ZM182.5,40.6L183.5,40.1L184.1,40.4L183.5,42.5L181.6,42.3L178.8,43.5L177.7,42.4L179.7,42.1L180.2,41.6L178.4,41.7L178.4,40.7L177.0,41.6L176.0,40.6L177.9,39.9L176.6,39.7L178.1,39.4L177.2,39.0L178.5,38.8L177.9,38.4L178.6,38.0L180.4,40.9L181.7,41.2L181.3,38.9L182.4,37.9ZM189.4,41.7L189.0,43.0L187.4,43.0L187.2,42.0L188.2,41.3L185.8,41.4L186.3,40.8L186.8,41.1L187.0,41.0L186.6,39.4L187.8,40.7L187.2,39.2L188.6,38.9ZM181.7,36.2L180.7,36.2L180.6,34.8L182.6,34.7ZM190.6,35.5L189.2,35.4L188.9,33.5L190.6,34.5ZM187.3,33.0L188.4,35.3L187.9,36.0L187.3,35.0L185.3,34.4L186.2,33.5L185.8,32.8L185.4,33.3L185.3,32.0L186.4,32.1L186.6,33.2ZM190.5,27.0L193.4,29.8L193.6,29.2L194.1,31.1L194.9,30.9L195.3,31.6L194.4,33.4L194.0,32.6L194.0,34.7L193.1,33.7L193.6,34.8L193.0,34.9L190.9,33.0L192.2,31.9L190.4,32.2L190.7,31.1L190.0,31.3L189.5,30.1L190.5,30.3L190.7,29.9L189.7,29.7L189.9,28.6L190.7,29.0L190.0,28.3L190.9,27.6ZM231.3,171.7L234.9,172.7L236.3,172.5L239.1,173.2L239.4,173.0L240.4,173.3L240.2,173.8L244.1,173.7L244.2,174.7L246.3,174.2L248.3,174.9L246.1,176.2L239.8,178.1L241.1,176.3L240.6,175.8L238.4,176.1L236.6,174.4L228.7,174.6L228.1,174.2L229.0,173.8L228.6,173.4L226.4,173.8L223.5,176.2L221.5,176.8L222.8,176.0L223.3,174.4L227.2,172.5ZM206.2,74.2L206.1,72.3L207.8,71.8L207.0,73.9ZM206.4,67.5L207.2,69.1L208.3,68.6L209.1,69.2L208.5,70.2L206.8,70.0L205.8,69.0L203.9,72.1L203.0,70.8L201.4,71.3L202.2,69.8L202.1,65.1L203.1,66.6L203.5,66.1ZM192.8,38.7L194.4,39.4L193.1,39.8L195.0,41.5L195.1,41.0L196.9,41.4L198.0,40.1L200.4,40.0L201.2,40.7L200.8,41.4L201.6,41.5L200.9,41.7L201.2,42.5L199.6,43.1L198.8,42.3L198.5,43.4L195.7,43.9L195.5,43.0L194.9,43.8L193.9,43.3L193.5,43.7L192.0,39.5L190.7,39.8L189.6,38.6L190.4,37.8L191.9,38.5L191.7,39.3ZM244.4,181.9L240.6,183.0L239.0,182.1L242.3,181.2ZM256.1,173.0L260.4,173.0L259.8,173.8L262.2,173.5L263.2,174.1L262.6,175.1L261.1,175.1L256.9,177.0L256.3,178.9L254.5,178.0L250.1,179.9L248.5,179.4L248.9,178.6L253.5,177.4L252.2,176.5L252.2,175.6L250.4,175.6L250.5,175.0L254.2,174.2ZM236.1,166.3L236.2,165.1L237.6,166.7L236.9,167.3ZM209.8,59.6L209.2,57.2L210.6,56.7L211.3,58.8ZM199.8,50.5L198.7,49.9L199.1,49.2L200.0,49.5L198.5,47.9L199.6,47.6L198.5,47.0L199.7,45.4L201.0,44.9L202.6,47.0L202.2,48.3L202.6,47.8L202.7,49.2L203.2,47.7L204.6,48.8L204.1,47.6L205.2,47.8L204.2,47.3L204.5,46.5L206.2,46.4L207.0,47.1L206.8,47.7L206.8,48.5L207.2,47.3L207.8,47.4L207.4,48.3L208.0,49.5L208.4,47.8L208.4,48.8L208.6,48.2L209.3,48.8L209.1,47.8L210.8,48.0L210.2,49.7L211.5,48.5L211.2,50.4L211.7,50.0L211.9,51.0L212.3,48.8L214.0,49.0L213.1,50.7L214.0,49.8L214.3,50.4L214.4,49.3L215.3,49.7L215.8,50.3L215.1,50.6L214.4,51.6L216.1,51.0L216.9,51.4L215.4,52.0L215.1,52.5L216.1,52.1L216.4,52.8L215.1,53.2L217.8,53.1L218.1,54.0L218.4,53.2L218.8,54.4L218.9,53.6L219.9,54.3L219.9,53.2L220.1,53.8L221.4,53.8L220.9,54.7L222.5,54.1L222.5,55.4L223.6,54.1L224.9,54.6L224.1,55.0L224.8,55.6L224.1,55.8L225.1,56.3L224.6,56.7L225.1,57.5L224.0,57.5L225.1,59.6L222.4,58.6L222.5,56.9L221.7,58.3L221.6,57.7L219.8,57.4L220.0,58.2L219.2,58.2L220.3,59.2L218.9,58.9L218.7,59.2L222.3,61.4L222.1,61.0L223.6,61.0L224.4,61.5L224.0,62.1L226.0,62.8L226.3,64.0L225.1,63.1L226.7,64.8L226.2,65.0L226.6,65.7L222.4,64.5L222.9,65.2L221.4,65.1L226.2,67.1L226.4,67.9L223.4,68.3L219.5,67.7L218.4,67.2L218.9,66.5L217.5,66.4L215.9,64.9L215.3,65.6L214.2,64.8L214.5,65.6L212.6,67.0L211.1,66.8L211.0,64.2L212.7,64.2L213.4,65.1L212.7,64.1L214.8,62.8L213.3,61.5L214.3,58.0L210.3,54.6L208.9,56.0L209.1,54.3L205.2,52.0L205.9,53.5L203.4,53.8L204.3,54.6L199.8,54.8L199.1,53.8L197.9,54.5L197.0,54.0L196.2,52.7L198.2,52.5L195.8,51.7L195.4,49.3L195.9,46.7L197.2,45.4L198.5,45.4L197.8,48.0L198.5,50.1L199.8,51.3L198.7,52.5L200.1,52.2ZM205.4,46.0L203.2,46.8L201.5,44.7L204.2,44.5ZM198.7,21.6L199.9,20.5L201.4,21.4L200.4,24.6L201.4,23.5L201.2,26.8L200.5,26.7L201.2,28.6L199.8,28.8L200.6,29.5L199.0,30.1L200.5,30.8L198.6,31.4L200.9,31.5L200.2,32.4L200.9,32.6L200.9,33.5L199.9,34.0L200.0,35.5L198.2,35.5L198.2,36.2L200.5,36.3L200.9,37.3L199.7,38.7L198.3,37.6L198.6,38.2L197.3,38.0L197.0,39.0L196.0,38.5L196.0,39.0L195.4,38.6L194.9,39.1L194.7,38.2L194.8,39.1L194.2,39.0L194.5,37.4L195.5,37.0L194.5,35.6L195.2,35.3L196.6,36.3L197.1,36.1L197.4,34.9L197.0,35.8L196.2,35.9L195.9,33.5L195.7,34.6L195.4,34.0L194.6,34.6L194.7,33.0L196.5,32.7L197.1,32.0L195.8,32.3L194.1,29.4L195.4,29.2L196.7,30.3L197.3,30.3L195.6,28.9L197.8,26.9L196.9,26.9L197.2,25.5L196.2,27.9L194.1,28.6L195.0,26.9L193.3,28.4L192.7,27.8L193.7,27.4L194.2,26.7L192.4,27.6L193.0,26.3L192.0,26.7L192.1,26.2L191.4,26.1L192.6,24.9L193.8,25.0L193.1,24.5L193.5,23.9L195.9,24.8L194.4,23.8L194.6,22.8L195.4,22.8L194.9,22.3L196.5,22.8L195.7,21.8L197.3,22.0L197.1,21.0L198.9,20.7ZM286.2,185.1L286.5,186.5L284.4,187.7L285.3,186.7L284.6,185.9ZM269.2,173.1L266.3,174.3L266.1,173.0L269.8,171.8ZM252.7,102.1L253.2,100.0L254.3,100.4L253.5,102.1L252.2,102.5L251.6,101.3L252.2,98.5L252.9,100.3ZM250.3,101.2L249.7,103.0L249.0,102.3L248.2,103.1L246.4,102.6L246.6,101.4L247.6,102.7ZM252.6,84.8L253.9,89.4L254.1,87.7L255.2,87.3L254.8,88.7L256.2,88.1L256.7,89.2L257.2,87.4L257.5,87.8L258.7,87.0L259.4,89.5L260.5,87.9L260.2,90.1L261.0,90.7L261.5,88.9L261.9,90.5L262.1,89.6L262.6,89.9L263.3,92.4L262.6,92.9L261.9,91.8L261.4,92.9L261.1,91.4L260.0,90.8L260.3,92.1L259.1,94.6L259.5,91.8L258.6,93.0L257.8,93.5L257.7,92.5L256.8,93.9L253.1,96.1L252.6,95.5L253.3,93.2L252.0,93.9L252.6,93.4L252.4,92.0L253.1,91.8L252.3,91.1L252.7,90.5L251.7,86.4L252.9,83.8ZM242.7,95.1L247.6,94.8L245.6,95.5ZM226.1,44.9L226.4,44.5L225.1,44.6L224.4,43.1L227.3,43.2L226.8,44.8ZM335.9,192.4L337.6,190.1L340.5,189.1L346.4,185.0L335.4,193.5L336.0,191.6ZM317.8,198.7L317.7,199.7L316.3,201.7L316.8,199.3ZM324.3,193.6L323.1,198.0L319.8,200.3L318.7,198.2L319.2,196.5ZM390.0,94.4L383.9,97.3L382.5,98.7L382.0,97.9L381.3,98.8L380.0,98.6L380.2,98.2L380.0,97.2L379.8,98.1L379.5,97.1L377.7,97.5L377.1,96.7L375.7,97.9L374.7,97.3L374.1,98.3L373.5,97.7L373.0,98.4L372.7,96.8L371.9,97.5L372.1,96.1L371.4,98.6L371.2,98.3L370.5,99.1L370.3,98.5L369.5,99.4L369.4,98.2L369.0,99.0L367.7,97.4L368.4,96.8L369.2,94.0L368.2,96.7L366.9,96.4L366.9,95.8L364.6,96.6L364.0,92.3L360.9,86.9L358.6,85.2L357.7,85.3L357.6,84.5L356.4,82.9L354.1,82.9L354.3,83.8L352.6,81.5L349.9,75.6L349.1,71.8L346.6,68.4L346.2,65.4L344.2,62.0L344.4,58.2L343.0,53.5L341.8,51.2L338.8,49.6L336.5,46.7L335.1,42.7L392.0,92.4ZM326.5,40.2L323.4,37.8L323.1,38.9L322.6,38.7L322.5,38.1L321.8,37.3L322.4,39.1L317.3,34.7L314.3,33.3L312.3,33.5L311.1,30.4L327.0,38.2ZM290.8,22.4L291.3,25.6L290.9,25.0L290.9,26.0L290.4,24.9L290.4,26.1L289.7,25.1L289.5,25.9L288.6,22.9L288.6,24.7L287.2,22.6L286.4,24.2L285.5,23.1L284.4,23.5L284.6,21.2L283.7,20.2L283.5,21.1L282.3,19.6ZM252.7,19.2L254.2,19.1L254.5,18.2L255.8,18.6L257.1,20.1L258.1,22.8L258.7,25.4L257.8,26.9L256.4,27.4L256.2,29.1L254.6,27.1L253.1,29.2L253.4,26.9L252.9,27.4L252.5,26.4L251.3,28.9L251.2,27.5L250.7,27.9L250.1,27.1L251.1,26.5L249.6,26.4L251.2,25.4L253.2,25.9L251.4,24.3L252.4,23.8L251.6,22.8L252.9,22.6L251.8,22.3L252.5,21.8L251.4,20.0L252.3,19.6L252.1,18.5ZM237.9,25.9L237.0,25.1L237.6,23.4L238.6,24.5L238.2,24.7ZM206.4,13.1L206.7,11.1L208.5,10.5L209.1,11.2L209.0,13.5L209.7,12.1L210.6,12.1L210.0,10.8L213.1,12.4L211.3,10.5L212.1,9.9L211.2,8.6L212.3,7.7L214.3,10.1L215.2,10.2L214.9,11.4L215.5,11.9L217.8,12.0L218.9,13.3L221.3,14.4L220.9,13.8L221.6,13.3L221.7,14.0L223.0,13.1L224.2,13.5L223.5,14.4L223.8,15.7L225.7,14.7L227.7,15.0L228.3,15.4L227.7,15.8L227.9,17.0L228.3,16.3L229.4,16.6L228.7,15.7L230.6,15.9L230.7,17.2L229.4,17.3L230.6,18.0L231.5,16.9L232.5,17.5L232.6,18.8L230.4,20.3L231.4,20.2L231.7,21.3L230.9,21.8L231.6,21.6L231.6,22.4L231.8,22.3L231.8,19.8L233.6,18.9L235.6,19.9L234.1,20.7L232.6,20.5L232.9,22.3L232.9,20.8L234.2,21.6L236.6,20.0L237.4,20.7L237.3,20.1L239.8,20.9L239.7,21.6L238.7,21.2L239.7,21.9L239.5,22.3L237.2,22.4L235.9,23.0L235.4,23.8L236.2,23.1L236.9,23.3L236.5,25.5L237.3,25.6L237.6,26.7L238.4,24.8L239.3,26.0L239.1,24.1L240.8,22.0L242.8,26.9L242.5,31.3L241.0,31.9L242.1,32.4L244.1,36.0L244.5,37.4L243.7,37.7L244.5,37.9L244.7,39.1L244.2,38.9L244.2,40.7L243.2,39.0L242.5,39.6L243.9,40.8L243.0,42.6L243.8,42.5L244.0,43.1L243.3,44.1L245.2,44.5L245.3,45.4L244.6,45.9L245.6,45.4L246.5,46.1L247.2,48.0L246.4,48.4L247.2,48.3L247.5,49.0L246.8,49.9L247.7,49.5L249.1,50.8L251.0,54.0L250.1,54.7L251.8,55.0L251.1,55.8L251.6,56.1L250.9,56.4L250.4,55.6L250.6,56.4L249.6,56.7L249.2,55.3L249.1,56.3L248.2,56.5L247.3,55.2L247.1,56.9L246.0,58.0L246.0,57.2L245.4,57.7L243.6,57.3L243.1,56.0L242.6,56.8L241.1,56.3L240.6,54.8L240.5,55.7L237.4,54.2L238.1,52.8L236.9,53.9L237.0,52.2L237.9,52.2L237.4,51.7L235.8,51.3L236.7,52.0L236.7,54.0L234.3,52.1L234.7,50.3L234.1,51.9L232.4,51.2L232.6,48.2L232.1,51.1L231.4,50.0L231.8,48.9L230.2,49.3L230.0,47.3L231.9,46.5L231.2,46.2L230.1,47.0L229.6,48.4L228.9,46.7L230.3,45.9L229.9,45.1L228.6,46.7L228.4,45.4L229.6,44.4L227.6,41.5L226.3,42.5L223.7,42.4L224.7,41.4L226.6,41.1L224.9,40.4L225.4,40.0L223.8,40.7L223.7,39.1L222.8,40.1L222.6,39.5L221.3,38.7L222.7,40.6L221.5,41.2L219.8,38.2L219.0,38.3L216.8,36.3L216.3,36.7L216.1,35.5L213.0,34.0L209.5,34.2L207.7,35.6L208.2,36.0L207.2,36.2L206.1,35.8L206.5,34.9L204.4,34.8L205.6,33.3L206.6,33.0L205.9,32.2L204.9,33.4L202.3,32.4L202.4,31.2L204.3,28.7L203.7,26.3L202.7,27.0L202.2,26.3L202.2,24.5L202.9,24.4L202.5,23.7L203.1,23.5L202.2,21.9L204.3,22.0L202.4,21.3L203.1,19.6L204.7,20.7L203.6,19.4L205.3,19.3L204.0,18.4L206.7,18.2L205.6,17.2L204.5,16.9L205.3,15.9L204.1,16.8L203.7,16.5L203.9,15.5L204.6,15.3L204.2,14.8L205.4,14.7L204.3,13.9L205.0,12.1L206.4,11.1L206.1,13.0Z","greenland":"M206.4,13.1L206.7,11.1L208.5,10.5L209.1,11.2L209.0,13.5L209.7,12.1L210.6,12.1L210.0,10.8L213.1,12.4L211.3,10.5L212.1,9.9L211.2,8.6L212.3,7.7L214.3,10.1L215.2,10.2L214.9,11.4L215.5,11.9L217.8,12.0L218.9,13.3L221.3,14.4L220.9,13.8L221.6,13.3L221.7,14.0L223.0,13.1L224.2,13.5L223.5,14.4L223.8,15.7L225.7,14.7L227.7,15.0L228.3,15.4L227.7,15.8L227.9,17.0L228.3,16.3L229.4,16.6L228.7,15.7L230.6,15.9L230.7,17.2L229.4,17.3L230.6,18.0L231.5,16.9L232.5,17.5L232.6,18.8L230.4,20.3L231.4,20.2L231.7,21.3L230.9,21.8L231.6,21.6L231.6,22.4L231.8,22.3L231.8,19.8L233.6,18.9L235.6,19.9L234.1,20.7L232.6,20.5L232.9,22.3L232.9,20.8L234.2,21.6L236.6,20.0L237.4,20.7L237.3,20.1L239.8,20.9L239.7,21.6L238.7,21.2L239.7,21.9L239.5,22.3L237.2,22.4L235.9,23.0L235.4,23.8L236.2,23.1L236.9,23.3L236.5,25.5L237.3,25.6L237.6,26.7L238.4,24.8L239.3,26.0L239.1,24.1L240.8,22.0L242.8,26.9L242.5,31.3L241.0,31.9L242.1,32.4L244.1,36.0L244.5,37.4L243.7,37.7L244.5,37.9L244.7,39.1L244.2,38.9L244.2,40.7L243.2,39.0L242.5,39.6L243.9,40.8L243.0,42.6L243.8,42.5L244.0,43.1L243.3,44.1L245.2,44.5L245.3,45.4L244.6,45.9L245.6,45.4L246.5,46.1L247.2,48.0L246.4,48.4L247.2,48.3L247.5,49.0L246.8,49.9L247.7,49.5L249.1,50.8L251.0,54.0L250.1,54.7L251.8,55.0L251.1,55.8L251.6,56.1L250.9,56.4L250.4,55.6L250.6,56.4L249.6,56.7L249.2,55.3L249.1,56.3L248.2,56.5L247.3,55.2L247.1,56.9L246.0,58.0L246.0,57.2L245.4,57.7L243.6,57.3L243.1,56.0L242.6,56.8L241.1,56.3L240.6,54.8L240.5,55.7L237.4,54.2L238.1,52.8L236.9,53.9L237.0,52.2L237.9,52.2L237.4,51.7L235.8,51.3L236.7,52.0L236.7,54.0L234.3,52.1L234.7,50.3L234.1,51.9L232.4,51.2L232.6,48.2L232.1,51.1L231.4,50.0L231.8,48.9L230.2,49.3L230.0,47.3L231.9,46.5L231.2,46.2L230.1,47.0L229.6,48.4L228.9,46.7L230.3,45.9L229.9,45.1L228.6,46.7L228.4,45.4L229.6,44.4L227.6,41.5L226.3,42.5L223.7,42.4L224.7,41.4L226.6,41.1L224.9,40.4L225.4,40.0L223.8,40.7L223.7,39.1L222.8,40.1L222.6,39.5L221.3,38.7L222.7,40.6L221.5,41.2L219.8,38.2L219.0,38.3L216.8,36.3L216.3,36.7L216.1,35.5L213.0,34.0L209.5,34.2L207.7,35.6L208.2,36.0L207.2,36.2L206.1,35.8L206.5,34.9L204.4,34.8L205.6,33.3L206.6,33.0L205.9,32.2L204.9,33.4L202.3,32.4L202.4,31.2L204.3,28.7L203.7,26.3L202.7,27.0L202.2,26.3L202.2,24.5L202.9,24.4L202.5,23.7L203.1,23.5L202.2,21.9L204.3,22.0L202.4,21.3L203.1,19.6L204.7,20.7L203.6,19.4L205.3,19.3L204.0,18.4L206.7,18.2L205.6,17.2L204.5,16.9L205.3,15.9L204.1,16.8L203.7,16.5L203.9,15.5L204.6,15.3L204.2,14.8L205.4,14.7L204.3,13.9L205.0,12.1L206.4,11.1L206.1,13.0Z","west":"M183.4,17.0L181.7,20.9L179.9,24.8L177.9,28.7L175.9,32.5L173.8,36.3L171.6,40.0L170.1,41.8L168.7,43.5L167.1,45.2L165.6,46.9L164.0,48.5L162.3,50.1L162.2,52.0L162.1,53.9L162.1,55.8L162.1,57.7L162.2,59.7L162.3,61.6L162.0,64.3L161.7,67.0L161.5,69.7L161.4,72.4L161.3,75.2L161.3,77.9L161.3,80.7L161.4,83.4L161.5,86.2L161.7,89.0L162.0,91.8L162.3,94.6L162.8,96.9L163.3,99.3L163.9,101.7L164.5,104.0L165.1,106.4L165.8,108.8L166.5,111.1L167.3,113.5L168.1,115.8L169.0,118.2L169.9,120.5L170.8,122.8L171.8,124.7L172.9,126.6L174.0,128.4L175.1,130.3L176.3,132.1L177.5,134.0L177.1,136.1L176.8,138.2L176.4,140.4L176.1,142.5L175.7,144.6L175.3,146.7L175.7,148.5L176.1,150.2L176.5,152.0L177.0,153.7L177.4,155.5L177.8,157.2L178.3,158.5L178.8,159.8L179.3,161.1L179.8,162.4L180.3,163.7L180.8,165.0L181.3,166.8L181.8,168.5L182.4,170.2L182.9,171.9L183.4,173.6L184.0,175.3L185.1,177.4L186.3,179.5L187.5,181.6L188.7,183.7L189.9,185.8L191.2,187.8L194.7,187.8L198.1,187.7L201.6,187.5L205.1,187.3L208.5,187.0L212.0,186.6L213.6,185.2L215.3,183.9L216.9,182.5L218.5,181.1L220.1,179.7L221.6,178.2L223.4,180.8L225.1,183.4L226.9,185.9L228.7,188.4L230.6,190.9L232.4,193.3L235.1,195.3L237.8,197.2L240.6,199.0L243.3,200.8L246.1,202.6L248.9,204.3L248.9,204.3L249.1,206.1L249.4,207.9L249.6,209.7L249.8,211.5L250.0,213.3L250.2,215.1L250.4,216.8L250.5,218.6L250.7,220.4L250.9,222.1L251.0,223.9L251.2,225.6L238.4,228.6L225.6,230.8L212.6,232.4L199.6,233.2L186.5,233.4L173.5,232.9L160.4,231.7L147.5,229.8L134.7,227.3L122.1,224.1L109.6,220.2L97.3,215.6L79.4,207.5L62.1,197.9L45.7,186.8L30.3,174.3L16.1,160.3L3.2,145.0L-8.3,128.3L-18.1,110.2L-26.0,90.9L-31.8,70.4L-35.3,48.8L-36.2,26.2L-29.3,19.5L-22.1,13.3L-14.7,7.7L-7.0,2.5L0.9,-2.1L8.9,-6.2L17.1,-9.8L25.4,-13.0L33.9,-15.7L42.4,-17.9L51.1,-19.7L59.8,-21.1L69.3,-21.2L78.9,-20.9L88.5,-20.3L98.2,-19.3L107.9,-18.0L117.6,-16.3L127.3,-14.3L136.9,-12.0L146.6,-9.4L156.2,-6.5L165.8,-3.3L175.3,0.1L174.6,1.8L174.3,3.4L174.1,5.2L174.3,6.9L174.7,8.6L175.3,10.2L176.2,11.7L177.3,13.1L178.6,14.4L180.1,15.4L181.7,16.3L183.4,17.0Z","east":"M230.6,71.7L231.9,75.0L233.1,78.4L234.3,81.8L235.5,85.2L236.5,88.6L237.6,92.0L237.0,94.7L236.4,97.4L235.7,100.2L235.0,102.9L234.1,105.6L233.2,108.3L232.3,110.0L231.3,111.8L230.2,113.6L229.1,115.3L228.0,117.0L226.8,118.7L226.0,119.9L225.1,121.0L224.3,122.2L223.4,123.3L222.5,124.4L221.5,125.5L220.8,126.8L220.1,128.1L219.3,129.4L218.5,130.6L217.7,131.9L216.9,133.2L216.2,134.4L215.5,135.6L214.8,136.8L214.1,138.1L213.4,139.3L212.7,140.5L212.6,141.8L212.5,143.1L212.4,144.4L212.3,145.7L212.2,147.1L212.0,148.4L212.0,149.7L211.9,151.0L211.8,152.3L211.7,153.6L211.6,154.9L211.5,156.2L211.5,156.2L211.8,157.7L212.2,159.1L212.6,160.6L213.0,162.0L213.4,163.4L213.8,164.9L214.2,166.3L214.6,167.8L214.9,169.2L215.3,170.6L215.7,172.1L216.1,173.5L222.2,175.5L228.3,177.3L234.5,178.9L240.8,180.4L247.1,181.6L253.6,182.6L260.0,183.4L266.5,184.0L273.0,184.3L279.5,184.5L286.1,184.4L292.6,184.2L295.8,175.4L298.6,166.5L301.0,157.6L302.8,148.6L304.2,139.6L305.1,130.6L305.5,121.7L305.4,112.8L304.8,104.1L303.6,95.5L302.0,87.0L299.9,78.8L296.6,77.9L293.3,76.9L290.0,75.9L286.7,74.8L283.4,73.7L280.2,72.5L276.9,71.3L273.7,70.0L270.5,68.7L267.3,67.3L264.1,65.9L260.9,64.4L258.6,65.3L256.2,66.1L253.9,66.9L251.5,67.6L249.2,68.2L246.8,68.7L244.5,69.2L242.1,69.6L239.8,69.9L237.5,70.1L235.1,70.3L232.8,70.4L232.6,70.5L232.5,70.7L232.3,70.8L232.1,70.9L231.9,71.0L231.7,71.1L231.5,71.2L231.3,71.3L231.2,71.4L231.0,71.5L230.8,71.6L230.6,71.7Z","mid":"M183.4,17.0L181.7,20.9L179.9,24.8L177.9,28.7L175.9,32.5L173.8,36.3L171.6,40.0L170.1,41.8L168.7,43.5L167.1,45.2L165.6,46.9L164.0,48.5L162.3,50.1L162.2,52.0L162.1,53.9L162.1,55.8L162.1,57.7L162.2,59.7L162.3,61.6L162.0,64.3L161.7,67.0L161.5,69.7L161.4,72.4L161.3,75.2L161.3,77.9L161.3,80.7L161.4,83.4L161.5,86.2L161.7,89.0L162.0,91.8L162.3,94.6L162.8,96.9L163.3,99.3L163.9,101.7L164.5,104.0L165.1,106.4L165.8,108.8L166.5,111.1L167.3,113.5L168.1,115.8L169.0,118.2L169.9,120.5L170.8,122.8L171.8,124.7L172.9,126.6L174.0,128.4L175.1,130.3L176.3,132.1L177.5,134.0L177.1,136.1L176.8,138.2L176.4,140.4L176.1,142.5L175.7,144.6L175.3,146.7L175.7,148.5L176.1,150.2L176.5,152.0L177.0,153.7L177.4,155.5L177.8,157.2L178.3,158.5L178.8,159.8L179.3,161.1L179.8,162.4L180.3,163.7L180.8,165.0L181.3,166.8L181.8,168.5L182.4,170.2L182.9,171.9L183.4,173.6L184.0,175.3L185.1,177.4L186.3,179.5L187.5,181.6L188.7,183.7L189.9,185.8L191.2,187.8L212.0,186.6L212.7,171.4L211.5,156.2L211.6,154.9L211.7,153.6L211.8,152.3L211.9,151.0L212.0,149.7L212.0,148.4L212.2,147.1L212.3,145.7L212.4,144.4L212.5,143.1L212.6,141.8L212.7,140.5L213.4,139.3L214.1,138.1L214.8,136.8L215.5,135.6L216.2,134.4L216.9,133.2L217.7,131.9L218.5,130.6L219.3,129.4L220.1,128.1L220.8,126.8L221.5,125.5L222.5,124.4L223.4,123.3L224.3,122.2L225.1,121.0L226.0,119.9L226.8,118.7L228.0,117.0L229.1,115.3L230.2,113.6L231.3,111.8L232.3,110.0L233.2,108.3L234.1,105.6L235.0,102.9L235.7,100.2L236.4,97.4L237.0,94.7L237.6,92.0L236.5,88.6L235.5,85.2L234.3,81.8L233.1,78.4L231.9,75.0L230.6,71.7L230.6,71.7L228.7,70.2L226.9,68.7L225.0,67.2L223.2,65.6L221.5,64.0L219.8,62.4L218.1,60.7L216.4,59.1L214.8,57.4L213.2,55.7L211.7,53.9L210.2,52.2L207.2,49.8L204.5,47.3L201.9,44.6L199.5,41.9L197.3,39.1L195.3,36.2L193.6,33.3L192.0,30.2L190.7,27.2L189.5,24.1L188.7,20.9L188.0,17.8L187.6,17.8L187.2,17.7L186.8,17.7L186.4,17.7L186.1,17.6L185.7,17.6L185.3,17.5L184.9,17.4L184.5,17.3L184.1,17.2L183.8,17.1L183.4,17.0Z","wline":"M171.6,40.0L162.3,50.1L162.3,61.6L161.3,77.9L162.3,94.6L165.8,108.8L170.8,122.8L177.5,134.0L175.3,146.7L177.8,157.2L180.8,165.0L184.0,175.3L191.2,187.8L212.0,186.6L221.6,178.2L232.4,193.3L248.9,204.3","eline":"M230.6,71.7L237.6,92.0L233.2,108.3L226.8,118.7L221.5,125.5L216.9,133.2L212.7,140.5L212.0,148.4L211.5,156.2","obj":{"denali":[134.1,52.2],"coastr":[142.0,78.1],"rockies":[163.9,109.7],"basin":[154.3,131.5],"colplat":[165.9,139.1],"canyon":[161.6,142.0],"dvalley":[151.7,139.1],"plains":[185.8,126.6],"lakes":[213.2,116.7],"misis":[206.0,150.4],"apal":[227.6,134.7],"mammoth":[216.5,139.3],"atlcoast":[237.1,142.7]},"dep":{"oil":[["Северният склон на Аляска",147.9,39.9],["Алберта",170.5,92.4],["Тексас и Оклахома",187.1,153.8],["Мексиканския залив",210.5,164.0],["Калифорния",146.0,140.6],["Мексико — крайбрежие на залива",193.1,184.1]],"gas":[["Аляска",136.6,51.2],["Алберта",162.6,85.2],["Скалистите планини — Уайоминг",171.1,128.1],["Мексиканския залив — Луизиана",204.4,160.8],["Северно Мексико",189.1,169.1]],"coal":[["Аляска",141.0,49.8],["Скалистите планини — Британска Колумбия",157.9,96.1],["Големите равнини — Северна Дакота",184.4,115.4],["Кордилерите — Уайоминг",175.6,122.6],["Колорадско плато — Юта",166.2,134.4],["Апалачите — Западна Вирджиния",226.1,135.7],["Северно Мексико — Коауила",183.7,165.2]],"iron":[["Полуостров Лабрадор",236.8,85.0],["Северна Канада — о. Бафин",205.9,50.9],["Минесота — до Горно езеро",201.2,114.9],["Апалачите — Алабама",216.3,149.0]],"copper":[["Британска Колумбия",155.0,97.4],["Юта",163.5,130.8],["Аризона",162.3,149.5],["Мексико — Сонора",163.4,156.1]],"lead":[["Айдахо и Монтана",160.2,111.6],["Юкон",151.8,65.4],["Мексико — Сакатекас",180.2,175.1]],"zinc":[["Аляска — Ред Дог",136.3,34.0],["Британска Колумбия",159.3,103.2],["Мексико — Сакатекас",180.8,178.2]],"nickel":[["Манитоба — Томпсън",191.1,93.5],["Онтарио — Съдбъри",221.7,113.4],["Лабрадор — Войзис Бей",240.1,77.5]],"gold":[["Аляска и Юкон",140.8,53.2],["Невада",154.4,128.3],["Калифорния",145.0,133.0],["Мексико — Чихуахуа",169.0,164.1]],"silver":[["Невада",151.7,133.5],["Айдахо",159.6,111.1],["Мексико — Сакатекас",179.6,177.6],["Мексико — Сонора",165.6,162.4]],"tin":[["Аляска — п-ов Сюард",128.8,34.6],["Мексико — Дурандо",174.9,174.0]],"uran":[["Саскачеван — Атабаска",182.1,86.0],["Колорадско плато",167.9,137.1],["Уайоминг",173.9,125.8],["Северно Мексико",172.7,162.7]],"bauxite":[["Ямайка",244.7,182.4]]},"lbl":{"w":[147.5,86.7],"m":[188.2,95.4],"e":[228.7,139.8],"sa":[336,222]}};
+
+/* ================= СТРАНИЧНИ ДАННИ ================= */
+var PROFSEG=[
+ ['cord','Кордилери',0.05,0.28,'Западната част на профила е <b>висока и назъбена</b>. Това са <b>Кордилерите</b> — най-големите и най-високите планини в континента. Тук са <b>Бреговите Кордилери</b>, а между веригите — <b>Големият басейн</b> и <b>Колорадското плато</b>. Тук има <b>вулкани и чести земетресения</b>.'],
+ ['rock','Скалисти планини',0.28,0.41,'<b>Най-високият</b> участък на профила — <b>Скалистите планини</b>, източната верига на Кордилерите. След тях релефът започва да <b>слиза на изток</b>.'],
+ ['plains','Големи равнини',0.41,0.62,'Профилът <b>слиза постепенно</b> и става <b>равнинен</b>. Това са <b>Големите равнини</b> — на юг от езерата, в средната част на континента.'],
+ ['miss','Мисисипска низина',0.62,0.82,'<b>Най-ниският</b> участък на средната част: <b>Мисисипската низина</b> — <b>най-голямата низина</b> в континента. Стига на юг до <b>Мексиканския залив</b>.'],
+ ['appal','Апалачи',0.84,0.95,'Малко възвишение вдясно — <b>Апалачите</b>: <b>средновисоки планини със заоблени върхове</b>. На профила са много по-ниски от Кордилерите. На изток от тях релефът е <b>низинен</b> до океана.']
+];
+var PART={
+ w:['1 · Западна част','<b>Кордилерите</b> — най-големите и най-високите планини в континента, от Беринговия проток до Панамския провлак. Тук са <b>Денали (6190 м)</b>, <b>Бреговите Кордилери</b>, <b>Скалистите планини</b>, <b>Големият басейн</b>, <b>Колорадското плато</b> с <b>Гранд каньон</b> и <b>Долината на смъртта (−86 м)</b>. Земната кора е неспокойна: вулкани и чести земетресения.'],
+ m:['2 · Средна част','<b>Равнини</b> от Арктичния океан до Мексиканския залив. На север са оформени от <b>дебел ледник</b> и в тях има <b>езера</b>. На юг от езерата са <b>Големите равнини</b>, а на изток — <b>Мисисипската низина</b>, най-голямата низина в континента.'],
+ e:['3 · Източна част','<b>Апалачите</b> — средновисоки планини със заоблени върхове. В тях е <b>Мамутовата пещера</b>. На изток по атлантическото крайбрежие релефът е <b>низинен</b>.']
+};
+var OBJ=[
+ ['denali','Денали (Маккинли)','w','Най-високият връх в континента — <b>6190 м</b>. Издига се в северните части на Кордилерите, в Аляска.'],
+ ['coastr','Брегови Кордилери','w','Планински вериги на <b>запад</b>, до тихоокеанския бряг.'],
+ ['rockies','Скалисти планини','w','Веригата на Кордилерите на <b>изток</b>, по-навътре от Бреговите.'],
+ ['basin','Голям басейн','w','Котловина между планинските вериги на Кордилерите.'],
+ ['colplat','Колорадско плато','w','Високо плато между планинските вериги. В него е <b>Гранд каньон</b>.'],
+ ['canyon','Гранд каньон','w','Природно чудо на Земята: <b>дълбока речна долина със стъпаловидни склонове</b>, в Колорадското плато.'],
+ ['dvalley','Долината на смъртта','w','<b>Депресия</b> (под морското равнище) — най-ниското място в континента: <b>−86 м</b>.'],
+ ['plains','Големи равнини','m','Равнини на <b>юг от езерата</b>, в средната част на континента.'],
+ ['lakes','Езерата','m','Съвременните езера в северната част на средната част. Образували са се в понижения, издълбани от <b>ледника</b>.'],
+ ['misis','Мисисипска низина','m','<b>Най-голямата низина</b> в континента. Стига на юг до <b>Мексиканския залив</b>.'],
+ ['apal','Апалачи','e','<b>Средновисоки планини</b> със заоблени върхове.'],
+ ['mammoth','Мамутова пещера','e','Една от най-големите пещери в света — в Апалачите.'],
+ ['atlcoast','Атлантическо крайбрежие','e','На изток от Апалачите релефът е <b>низинен</b>.']
+];
+var PCOL={w:'#E0765F',m:'#8DB35E',e:'#7D95B8'};
+var GAME=[
+ ['canyon','Гранд каньон','w','Гранд каньон е в Колорадското плато — в Кордилерите, в западната част.'],
+ ['basin','Големият басейн','w','Големият басейн е котловина между планинските вериги на Кордилерите — в западната част.'],
+ ['mammoth','Мамутовата пещера','e','Мамутовата пещера е в Апалачите — в източната част (по учебника).'],
+ ['misis','Мисисипската низина','m','Мисисипската низина е най-голямата низина — в средната част.'],
+ ['denali','Връх Денали','w','Денали (Маккинли) е в северните части на Кордилерите — в западната част.'],
+ ['colplat','Колорадското плато','w','Колорадското плато е между планинските вериги на Кордилерите — в западната част.'],
+ ['plains','Големите равнини','m','Големите равнини са на юг от езерата — в средната част.'],
+ ['apal','Апалачите','e','Апалачите са средновисоки планини със заоблени върхове — в източната част.']
+];
+var MK={ // kind: [name,cat,color,glyph,textColor,use]
+ oil:['Нефт','fuel','#2B2B2B','Н','#fff','гориво и суровина за пластмаси'],
+ gas:['Природен газ','fuel','#2F8FD0','Г','#fff','отопление и енергия'],
+ coal:['Въглища','fuel','#6B4430','В','#fff','централи и топене на стомана'],
+ uran:['Уранова руда','fuel','#5CA23A','У','#fff','гориво за атомни електроцентрали'],
+ iron:['Железна руда','fe','#B0412B','Ж','#fff','от нея се прави стомана'],
+ copper:['Медна руда','nf','#E08A2E','М','#3A2600','кабели и електрически уреди'],
+ lead:['Оловна руда','nf','#6C7A89','О','#fff','акумулатори'],
+ zinc:['Цинкова руда','nf','#9DB4C4','Ц','#1F2A30','защита на желязото от ръжда'],
+ nickel:['Никелова руда','nf','#2F8F83','Ни','#fff','сплави и неръждаема стомана'],
+ tin:['Калаена руда','nf','#9A86B4','Кл','#fff','калайдисване и консерви'],
+ bauxite:['Боксит','nf','#8E4F9B','Б','#fff','от него се получава алуминий'],
+ gold:['Злато','noble','#F2C230','Зл','#3A2600','бижута и ценен резерв'],
+ silver:['Сребро','noble','#C9CED3','Ср','#1F2A30','бижута, монети и електроника']
+};
+var MCATS={fuel:['oil','gas','coal','uran'],fe:['iron'],nf:['copper','lead','zinc','nickel','tin','bauxite'],noble:['gold','silver']};
+var LADDER=[
+ ['dv','Долината на смъртта',-86,'най-ниското място в континента: <b>−86 м</b>'],
+ ['mis','Мисисипската низина',100,'до около <b>100 м</b> (ориентировъчно) — ниска низина'],
+ ['gp','Големите равнини',1800,'до около <b>1800 м</b> в западния им край (ориентировъчно)'],
+ ['app','Апалачите',2037,'най-високият връх — <b>Мичъл, 2037 м</b>'],
+ ['rock','Скалистите планини',4401,'най-високият връх — <b>Елбърт, 4401 м</b>'],
+ ['den','Връх Денали',6190,'най-високият връх в континента: <b>6190 м</b>']
+];
+var CMP=[
+ ['Високи планини','На запад — Кордилерите (Брегови Кордилери и Скалисти планини)','На запад — Андите','sim','И в двата континента най-високите планини са на запад, близо до Тихия океан. Кордилерите и Андите се свързват при Панамския провлак.'],
+ ['Равнини','В средната част — от Арктичния океан до Мексиканския залив (Големи равнини, Мисисипска низина)','В средната част — низините на Ориноко, Амазонка и Лаплатската','sim','Равнините са в средата на двата континента. В Северна Америка част от тях са оформени от ледник.'],
+ ['Най-висок връх','Денали (Маккинли) — 6190 м','Аконкагуа — 6961 м','dif','Най-високият връх на Южна Америка е по-висок с около 770 м.'],
+ ['Най-ниска точка','Долината на смъртта — −86 м','Полуостров Валдес — −40 м','dif','И в двата континента най-ниското място е под морското равнище, но в Северна Америка е по-ниско.'],
+ ['Източна част','Апалачи — средновисоки планини със заоблени върхове','Гвианска и Бразилска планинска земя — плата с отвесни склонове','dif','На изток в Южна Америка преобладават платата, а в Северна — планините Апалачи.'],
+ ['Вулкани и земетресения','На запад — в Кордилерите; на север земната кора е стабилна','На запад — в Андите, където земната кора е неспокойна','sim','И в двата континента вулканите и земетресенията са на запад, при най-високите планини.'],
+ ['Средна височина','720 м · 4-то място сред континентите','590 м · 5-то място сред континентите','dif','Северна Америка е средно с 130 м по-висока.']
+];
+var ROLES={
+ geo:'Ти си <b>геолог, който търси находище на медна руда</b>. Напиши: 1) в коя част на континента и в кои планини ще търсиш; 2) какви още метали може да откриеш там; 3) защо не би търсил боксит там, а къде е той.',
+ guide:'Ти си <b>водач в Гранд каньон</b>. Напиши: 1) къде е каньонът (в кое плато и в коя част на континента); 2) какъв е — как изглеждат склоновете му; 3) какво още интересно от същата част би показал на туристите.'
+};
+
+/* ================= HELPERS ================= */
+function svgEl(tag,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+var ZOOMS=[[0,0,392,235],[60,0,200,120],[192,0,200,120],[140,115,200,120]];
+function ppu(svg,zi){var w=svg.getBoundingClientRect().width||358;return w/ZOOMS[zi][2]}
+function baseLand(svg){
+  var defs=svgEl('defs',{});var cp=svgEl('clipPath',{id:svg.id+'Clip'});cp.appendChild(svgEl('path',{d:GEO.land}));defs.appendChild(cp);svg.appendChild(defs);
+  svg.appendChild(svgEl('path',{d:GEO.land,fill:'#E9D9A6',stroke:'#3A2E1A','stroke-width':'.5','stroke-linejoin':'round'}));
+}
+function setZoom(svg,zi){svg.setAttribute('viewBox',ZOOMS[zi].join(' '))}
+function setSbtn(box,attr,val){$$('button',box).forEach(function(b){b.classList.toggle('act',b.getAttribute(attr)===String(val))})}
+
+/* ================= ПРОФИЛ ================= */
+var PROF_BASE=[[0,40],[0.03,120],[0.05,900],[0.08,1500],[0.14,1500],[0.2,1400],[0.26,1500],[0.28,1800],[0.31,2300],[0.36,2500],[0.41,1900],[0.44,1400],[0.52,900],[0.6,450],[0.66,250],[0.74,150],[0.82,110],[0.86,250],[0.9,520],[0.93,380],[0.96,90],[1,0]];
+var PROF_AMP=[[0,120],[0.05,420],[0.28,560],[0.41,520],[0.46,120],[0.62,70],[0.82,40],[0.86,140],[0.95,130],[1,10]];
+function interp(tab,f){for(var i=1;i<tab.length;i++){if(f<=tab[i][0]){var a=tab[i-1],b=tab[i],t=(f-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}return tab[tab.length-1][1]}
+function elev(f,i){var n=(Math.sin(i*2.3)+Math.sin(i*5.1+1.3)*.7+Math.sin(i*11.7+2.1)*.4+Math.sin(i*23.3)*.25)/2.35;var e=interp(PROF_BASE,f)+interp(PROF_AMP,f)*n;return Math.max(0,Math.min(3950,e))}
+function initProf(){
+  var svg=$('#svgProf'),X0=44,X1=350,Y0=186,Y4=24,PX=function(f){return X0+(X1-X0)*f},PY=function(m){return Y0-(Y0-Y4)*m/4000};
+  var h='';
+  [0,1000,2000,3000,4000].forEach(function(m){h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+PY(m)+'" y2="'+PY(m)+'" stroke="'+(m?'#C9A89A':'#8A6D5B')+'" stroke-width=".8"/><text x="'+(X0-4)+'" y="'+(PY(m)+3)+'" text-anchor="end" font-size="8.5" fill="#5B6870">'+m+' м</text>'});
+  var pts=[],N=260;for(var i=0;i<=N;i++){var f=i/N;pts.push([PX(f),PY(elev(f,i))])}
+  var d='M'+PX(0)+','+PY(0)+pts.map(function(p){return 'L'+p[0].toFixed(1)+','+p[1].toFixed(1)}).join('')+'L'+PX(1)+','+PY(0)+'Z';
+  h+='<g id="profBands"></g><path d="'+d+'" fill="#E3CDA3" stroke="#6A4B2A" stroke-width="1.1" stroke-linejoin="round"/>';
+  h+='<g id="profHot">'+PROFSEG.map(function(s){return '<rect class="phit" data-s="'+s[0]+'" x="'+PX(s[2]).toFixed(1)+'" y="14" width="'+(PX(s[3])-PX(s[2])).toFixed(1)+'" height="'+(Y0-14)+'" fill="transparent" style="cursor:pointer"/>'}).join('')+'</g>';
+  var lab={cord:['Кордилери',''],rock:['Скалисти','планини'],plains:['Големи','равнини'],miss:['Мисисипска','низина'],appal:['Апалачи','']};
+  PROFSEG.forEach(function(s){var cx=PX((s[2]+s[3])/2),l=lab[s[0]];
+    h+='<line x1="'+cx+'" x2="'+cx+'" y1="26" y2="'+(Y0-2)+'" stroke="#2C5D73" stroke-width=".6" stroke-dasharray="2 2" opacity=".7"/>';
+    h+='<text x="'+cx+'" y="10" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0F5257" class="plab">'+l[0]+'</text>'+(l[1]?'<text x="'+cx+'" y="19" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0F5257">'+l[1]+'</text>':'')});
+  h+='<line x1="'+X0+'" x2="'+X1+'" y1="206" y2="206" stroke="#1F2A30" stroke-width="1"/><line x1="'+X0+'" x2="'+X0+'" y1="202" y2="210" stroke="#1F2A30"/><line x1="'+X1+'" x2="'+X1+'" y1="202" y2="210" stroke="#1F2A30"/>';
+  h+='<rect x="162" y="199" width="68" height="14" fill="#fff"/><text x="196" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#1F2A30">4224 км</text>';
+  h+='<text x="'+X0+'" y="224" font-size="8" fill="#5B6870">Тих океан (З)</text><text x="'+X1+'" y="224" text-anchor="end" font-size="8" fill="#5B6870">Атлантически океан (И)</text>';
+  svg.innerHTML=h;
+  $('#profChips').innerHTML=PROFSEG.map(function(s){return '<button class="chip" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('');
+  function pick(id){
+    var s=PROFSEG.filter(function(x){return x[0]===id})[0];if(!s)return;
+    $('#profInfo').innerHTML='<h3>'+s[1]+'</h3><p style="margin:0">'+s[4]+'</p>';
+    var b=$('#profBands');b.innerHTML='<rect x="'+PX(s[2]).toFixed(1)+'" y="14" width="'+(PX(s[3])-PX(s[2])).toFixed(1)+'" height="'+(Y0-14)+'" fill="#F2A541" opacity=".35"/>';
+    $$('#profChips .chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-s')===id)});
+    S.x.prof=S.x.prof||{};
+    if(!S.x.prof[id]){S.x.prof[id]=1;save();markProf();addXP(3);if(Object.keys(S.x.prof).length>=PROFSEG.length){addXP(10,'Профилът е изследван');award('prof')}}
+  }
+  $$('#svgProf .phit').forEach(function(r){r.addEventListener('click',function(){pick(r.getAttribute('data-s'))})});
+  $$('#profChips .chip').forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-s'))})});
+}
+function markProf(){var s=S.x.prof||{};$$('#profChips .chip').forEach(function(c){c.classList.toggle('seen',!!s[c.getAttribute('data-s')])})}
+
+/* ================= КАРТА С ТРИТЕ ЧАСТИ ================= */
+var pZoom=0,pSel=null,oSel=null;
+function drawParts(){
+  var svg=$('#svgParts');svg.innerHTML='';baseLand(svg);
+  var g=svgEl('g',{'clip-path':'url(#svgPartsClip)'});svg.appendChild(g);
+  [['w','west'],['m','mid'],['e','east']].forEach(function(r){var p=svgEl('path',{d:GEO[r[1]],fill:PCOL[r[0]],opacity:'.78','data-p':r[0],class:'preg',style:'cursor:pointer'});g.appendChild(p)});
+  svg.appendChild(svgEl('path',{d:GEO.greenland,fill:'#D5D0C2',stroke:'#3A2E1A','stroke-width':'.4','pointer-events':'none'}));
+  svg.appendChild(svgEl('path',{d:GEO.wline,fill:'none',stroke:'#fff','stroke-width':'1.1','stroke-dasharray':'3 2','pointer-events':'none'}));
+  svg.appendChild(svgEl('path',{d:GEO.eline,fill:'none',stroke:'#fff','stroke-width':'1.1','stroke-dasharray':'3 2','pointer-events':'none'}));
+  [['1',GEO.lbl.w],['2',GEO.lbl.m],['3',GEO.lbl.e]].forEach(function(l){var t=svgEl('text',{x:l[1][0],y:l[1][1]+5,'text-anchor':'middle','font-size':'15','font-weight':'800','font-family':'Rubik,system-ui,sans-serif',fill:'#fff',stroke:'rgba(0,0,0,.45)','stroke-width':'.6','pointer-events':'none'});t.textContent=l[0];svg.appendChild(t)});
+  var t=svgEl('text',{x:GEO.lbl.sa[0],y:GEO.lbl.sa[1],'font-size':'8','font-weight':'700',fill:'#8C7239','text-anchor':'middle','pointer-events':'none',opacity:'.8'});t.textContent='ЮЖНА АМЕРИКА';svg.appendChild(t);
+  var mg=svgEl('g',{id:'partMk'});svg.appendChild(mg);
+  OBJ.forEach(function(o){
+    var xy=GEO.obj[o[0]];var gg=svgEl('g',{class:'mk pmk','data-id':o[0],transform:'translate('+xy[0]+','+xy[1]+')',role:'button',tabindex:'0','aria-label':o[1]});
+    gg.appendChild(svgEl('circle',{class:'hit',r:'7'}));gg.appendChild(svgEl('circle',{class:'halo',r:'7'}));gg.appendChild(svgEl('circle',{class:'dot',r:'3.2',fill:'#fff',stroke:'#1F2A30'}));
+    mg.appendChild(gg);
+  });
+  $$('.preg',svg).forEach(function(p){p.addEventListener('click',function(){showPart(p.getAttribute('data-p'))})});
+  $$('.pmk',svg).forEach(function(m){var f=function(){showObj(m.getAttribute('data-id'))};m.addEventListener('click',function(e){e.stopPropagation();f()});m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  applyPartZoom();
+}
+function mZoomP(){return pZoom!==0}
+function applyPartZoom(){
+  var svg=$('#svgParts');setZoom(svg,pZoom);var u=ppu(svg,pZoom);
+  $$('.pmk',svg).forEach(function(m){var d=$('.dot',m),hl=$('.halo',m),ht=$('.hit',m);d.setAttribute('r',((mZoomP()?6:3.8)/u).toFixed(2));d.style.strokeWidth=(1.4/u).toFixed(2);d.setAttribute('fill',PCOL[(OBJ.filter(function(x){return x[0]===m.getAttribute('data-id')})[0]||[0,0,'w'])[2]]);ht.setAttribute('r',(13/u).toFixed(2));hl.setAttribute('r',(9/u).toFixed(2));hl.style.strokeWidth=(2/u).toFixed(2);m.classList.toggle('active',m.getAttribute('data-id')===oSel);m.classList.toggle('seen',!!(S.x.obj||{})[m.getAttribute('data-id')])});
+  setSbtn($('#partZoom'),'data-z',pZoom);
+}
+function markPartSeen(){var s=S.x.part||{};$$('#partBtns button').forEach(function(b){b.classList.toggle('seen',!!s[b.getAttribute('data-p')])})}
+function partSeen(p){
+  S.x.part=S.x.part||{};
+  if(!S.x.part[p]){S.x.part[p]=1;save();markPartSeen();addXP(3);
+    if(p==='m')setTimeout(function(){giveClue(3)},700);
+    if(['w','m','e'].every(function(k){return S.x.part[k]})){addXP(10,'Трите части са разгледани');award('parts')}}
+}
+function showPart(p){
+  var info=PART[p];oSel=null;pSel=p;
+  var list=OBJ.filter(function(o){return o[2]===p}).map(function(o){return o[1]}).join(', ');
+  $('#partInfo').innerHTML='<h3>'+info[0]+'</h3><p style="margin:0">'+info[1]+'</p>';
+  $$('#svgParts .preg').forEach(function(r){r.setAttribute('opacity',r.getAttribute('data-p')===p?'.95':'.4')});
+  $$('#partBtns button').forEach(function(b){b.classList.toggle('act',b.getAttribute('data-p')===p)});
+  applyPartZoom();partSeen(p);
+}
+function showObj(id){
+  var o=OBJ.filter(function(x){return x[0]===id})[0];if(!o)return;
+  oSel=id;
+  $('#partInfo').innerHTML='<h3>'+o[1]+' <small style="font-weight:400;color:var(--muted)">· '+PART[o[2]][0]+'</small></h3><p style="margin:0">'+o[3]+'</p>';
+  $$('#objChips .chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-id')===id)});
+  S.x.obj=S.x.obj||{};if(!S.x.obj[id]){S.x.obj[id]=1;save();addXP(2);markObjSeen()}
+  applyPartZoom();
+  partSeen(o[2]);
+}
+function markObjSeen(){var s=S.x.obj||{};$$('#objChips .chip').forEach(function(c){c.classList.toggle('seen',!!s[c.getAttribute('data-id')])});applyPartZoom()}
+function initParts(){
+  drawParts();
+  $('#objChips').innerHTML=OBJ.map(function(o){return '<button class="chip" data-id="'+o[0]+'"><i style="background:'+PCOL[o[2]]+'"></i>'+o[1]+'</button>'}).join('');
+  $$('#objChips .chip').forEach(function(c){c.addEventListener('click',function(){
+    var id=c.getAttribute('data-id'),o=OBJ.filter(function(x){return x[0]===id})[0];
+    var zi=o[2]==='w'?1:(o[2]==='m'?2:2);if(id==='lakes'||id==='plains'||id==='apal'||id==='mammoth'||id==='misis'||id==='atlcoast')zi=2;
+    if(pZoom!==0&&pZoom!==zi){pZoom=zi}
+    showObj(id)})});
+  $$('#partZoom button').forEach(function(b){b.addEventListener('click',function(){pZoom=+b.getAttribute('data-z');applyPartZoom()})});
+  $$('#partBtns button').forEach(function(b){b.addEventListener('click',function(){showPart(b.getAttribute('data-p'))})});
+  window.addEventListener('resize',applyPartZoom);
+}
+
+/* ================= ЛЕДНИК ================= */
+function sstep(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
+function glacH0(x){return 78+22*Math.sin(x/21)+14*Math.sin(x/8.5+1)+10*Math.sin(x/37+2)}
+function glacH1(x){return 74-40*Math.exp(-Math.pow((x-92)/24,2))-46*Math.exp(-Math.pow((x-252)/30,2))}
+var GL=[[0,'Преди ледника','Релефът е <b>неравен</b>: има хълмове и котловини.'],[14,'Ледникът настъпва','<b>Дебелият ледник</b> се движи, <b>разрушава и заравнява</b> неравностите. Пониженията стават по-дълбоки.'],[48,'Ледникът се топи','Водата от разтопения лед се събира в <b>пониженията, издълбани от ледника</b>.'],[78,'След ледника','Релефът е <b>равнинен</b>, а в пониженията има <b>езера</b> — съвременните езера на север от Големите равнини.']];
+function drawGlac(t){
+  var svg=$('#svgGlac'),Hb=178,Y=function(h){return Hb-h},xs=[];for(var x=0;x<=360;x+=4)xs.push(x);
+  var a=sstep(8,50,t),k=sstep(4,30,t)*(1-sstep(48,76,t)),w=sstep(56,92,t),Ws=24+30*w;
+  var gp=xs.map(function(x){return [x,(1-a)*glacH0(x)+a*glacH1(x)]});
+  var ground='M0,'+Hb+gp.map(function(p){return 'L'+p[0]+','+Y(p[1]).toFixed(1)}).join('')+'L360,'+Hb+'Z';
+  var h='<rect x="0" y="0" width="360" height="'+Hb+'" fill="#DCEBF2"/>';
+  if(w>0.001)h+='<rect x="0" y="'+Y(Ws).toFixed(1)+'" width="360" height="'+(Hb-Y(Ws)+2).toFixed(1)+'" fill="#3F8FC0"/>';
+  h+='<path d="'+ground+'" fill="#B59B6B" stroke="#6A4B2A" stroke-width="1"/>';
+  if(k>0.02){var ice='M0,'+Y(gp[0][1]).toFixed(1)+gp.map(function(p){return 'L'+p[0]+','+Y(p[1]).toFixed(1)}).join('')+gp.slice().reverse().map(function(p){return 'L'+p[0]+','+Y(p[1]+58*k+Math.sin(p[0]/9)*3*k).toFixed(1)}).join('')+'Z';
+    h+='<path d="'+ice+'" fill="#F4FAFD" stroke="#9FC4D4" stroke-width="1" opacity=".96"/>';
+    if(k>0.5)h+='<text x="180" y="'+Y(gp[45][1]+30*k).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#4A7F99">ЛЕДНИК → →</text>'}
+  if(w>0.6)h+='<text x="92" y="'+(Y(Ws)+(Hb-Y(Ws))/2+2).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">езеро</text><text x="252" y="'+(Y(Ws)+(Hb-Y(Ws))/2+2).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">езеро</text>';
+  svg.innerHTML=h;
+  var st=GL[0];GL.forEach(function(g){if(t>=g[0])st=g});
+  $('#glacInfo').innerHTML='<h3>'+st[1]+'</h3><p style="margin:0">'+st[2]+'</p>';
+}
+function initGlac(){
+  var rg=$('#glacRange');drawGlac(0);
+  rg.addEventListener('input',function(){
+    var t=+rg.value;drawGlac(t);
+    if(t>=96&&!S.x.glac){S.x.glac=1;save();addXP(10,'Ледникът е изследван');award('glac');setTimeout(function(){giveClue(2)},700)}
+  });
+}
+
+/* ================= КАРТА НА ИЗКОПАЕМИТЕ ================= */
+var mZoom=0,mCat='all',mKind=null,mSel=null;
+function inCat(kind){return mCat==='all'||MCATS[mCat].indexOf(kind)>-1}
+function drawMins(){
+  var svg=$('#svgMin');svg.innerHTML='';baseLand(svg);
+  svg.appendChild(svgEl('path',{d:GEO.greenland,fill:'#D5D0C2',stroke:'#3A2E1A','stroke-width':'.4','pointer-events':'none'}));
+  var mg=svgEl('g',{});svg.appendChild(mg);
+  Object.keys(GEO.dep).forEach(function(kind){GEO.dep[kind].forEach(function(d,i){
+    var m=MK[kind];
+    var g=svgEl('g',{class:'mk dmk','data-k':kind,'data-i':i,transform:'translate('+d[1]+','+d[2]+')',role:'button',tabindex:'0','aria-label':m[0]+' — '+d[0]});
+    g.appendChild(svgEl('circle',{class:'hit',r:'7'}));g.appendChild(svgEl('circle',{class:'halo',r:'7'}));
+    g.appendChild(svgEl('circle',{class:'dot',r:'5',fill:m[2],stroke:'#fff'}));
+    var t=svgEl('text',{class:'gl','text-anchor':'middle',fill:m[4],'font-weight':'800','font-family':'Rubik,system-ui,sans-serif','pointer-events':'none'});t.textContent=m[3];g.appendChild(t);
+    mg.appendChild(g);
+  })});
+  $$('.dmk',svg).forEach(function(m){var f=function(){showDep(m.getAttribute('data-k'),+m.getAttribute('data-i'))};m.addEventListener('click',f);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  applyMinView();
+}
+function applyMinView(){
+  var svg=$('#svgMin');setZoom(svg,mZoom);var u=ppu(svg,mZoom),RP=mZoom===0?5.5:9,R=RP/u;
+  $$('.dmk',svg).forEach(function(m){
+    var k=m.getAttribute('data-k'),i=+m.getAttribute('data-i'),vis=inCat(k);
+    m.style.display=vis?'':'none';
+    m.style.opacity=(mKind&&mKind!==k)?'.18':'1';
+    var d=$('.dot',m),hl=$('.halo',m),ht=$('.hit',m),gl=$('.gl',m),len=MK[k][3].length;
+    d.setAttribute('r',R.toFixed(2));d.style.strokeWidth=(1.4/u).toFixed(2);ht.setAttribute('r',(13/u).toFixed(2));hl.setAttribute('r',(R+3/u).toFixed(2));hl.setAttribute('stroke-width',(2/u).toFixed(2));
+    var fs=RP*(len>1?0.82:1.0);gl.setAttribute('font-size',(fs/u).toFixed(2));gl.setAttribute('y',(fs*0.36/u).toFixed(2));gl.style.display=(mZoom===0&&len>1)?'none':'';
+    m.classList.toggle('active',mSel&&mSel[0]===k&&mSel[1]===i);
+    m.classList.toggle('seen',!!(S.x.min||{})[k+i]);
+  });
+  setSbtn($('#minZoom'),'data-z',mZoom);setSbtn($('#minCat'),'data-c',mCat);
+  $$('#minLeg .lg').forEach(function(l){var k=l.getAttribute('data-k');l.style.display=inCat(k)?'':'none';l.classList.toggle('active',mKind===k)});
+}
+function showDep(kind,i){
+  var d=GEO.dep[kind][i],m=MK[kind];mSel=[kind,i];
+  $('#minInfo').innerHTML='<h3>'+m[0]+' · '+d[0]+'</h3><p style="margin:0">Използва се за: '+m[5]+'.</p>';
+  S.x.min=S.x.min||{};
+  if(!S.x.min[kind+i]){S.x.min[kind+i]=1;save();addXP(3);if(Object.keys(S.x.min).length>=10&&!S.badges.mins){addXP(10,'Геолог!');award('mins')}}
+  applyMinView();
+}
+function initMins(){
+  $('#minLeg').innerHTML=Object.keys(MK).map(function(k){var m=MK[k];return '<button class="lg" data-k="'+k+'"><span class="sw" style="background:'+m[2]+';color:'+m[4]+'">'+m[3]+'</span>'+m[0]+'</button>'}).join('');
+  drawMins();
+  $$('#minLeg .lg').forEach(function(l){l.addEventListener('click',function(){var k=l.getAttribute('data-k');mKind=(mKind===k)?null:k;
+    if(mKind){$('#minInfo').innerHTML='<h3>'+MK[k][0]+'</h3><p style="margin:0">Има на <b>'+GEO.dep[k].length+'</b> места на картата: '+GEO.dep[k].map(function(d){return d[0]}).join('; ')+'.</p>'}
+    applyMinView()})});
+  $$('#minCat button').forEach(function(b){b.addEventListener('click',function(){mCat=b.getAttribute('data-c');if(mKind&&!inCat(mKind))mKind=null;applyMinView()})});
+  $$('#minZoom button').forEach(function(b){b.addEventListener('click',function(){mZoom=+b.getAttribute('data-z');applyMinView()})});
+  window.addEventListener('resize',applyMinView);
+}
+
+/* ================= СКАЛА НА ВИСОЧИНИТЕ ================= */
+var lPos=0;
+function initScale(){
+  var box=$('#ladder'),order=shuffle(LADDER.map(function(_,i){return i}));
+  box.innerHTML=order.map(function(i){return '<button class="opt" data-i="'+i+'">'+LADDER[i][1]+'<span class="lh"></span></button>'}).join('');
+  $$('#ladder .opt').forEach(function(b){b.addEventListener('click',function(){
+    if(b.disabled||S.x.scale)return;var i=+b.getAttribute('data-i');
+    if(i===lPos){lockLadder(b,i,true);lPos++;addXP(2);
+      if(lPos>=LADDER.length){S.x.scale=1;save();addXP(10,'Скалата е подредена');award('scale');showScale();$('#ladderInfo').innerHTML='<b>Браво!</b> Виж скалата отдолу — от −86 м до 6190 м.'}
+      else $('#ladderInfo').innerHTML='Вярно! '+LADDER[i][1]+': '+LADDER[i][3]+'. Кое е <b>следващото по-високо</b>?'}
+    else{b.classList.add('no');setTimeout(function(){b.classList.remove('no')},400);$('#ladderInfo').innerHTML='Не съвсем. Помисли: има ли по-ниско място от това, което още не си докоснал?'}
+  })});
+}
+function lockLadder(b,i,fresh){b.disabled=true;b.classList.add('picked');$('.lh',b).innerHTML=' <b style="color:var(--ok)">'+(LADDER[i][2]<0?'−'+Math.abs(LADDER[i][2]):LADDER[i][2])+' м</b>'}
+function showScale(){
+  $('#scaleBox').style.display='block';
+  var svg=$('#svgScale'),T=10,B=290,lo=-86,hi=6190,Y=function(m){return B-(m-lo)/(hi-lo)*(B-T)};
+  var h='<line x1="56" x2="56" y1="'+T+'" y2="'+B+'" stroke="#1F2A30" stroke-width="2"/>';
+  [0,1000,2000,3000,4000,5000,6000].forEach(function(m){h+='<line x1="52" x2="60" y1="'+Y(m)+'" y2="'+Y(m)+'" stroke="#1F2A30"/><text x="48" y="'+(Y(m)+3)+'" text-anchor="end" font-size="8.5" fill="#5B6870">'+m+'</text>'});
+  h+='<line x1="56" x2="350" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#2F7FB0" stroke-width="1.2" stroke-dasharray="4 3"/><text x="350" y="'+(Y(0)-3)+'" text-anchor="end" font-size="8.5" fill="#2F7FB0" font-weight="700">морско равнище (0 м)</text>';
+  var prev=-99;
+  LADDER.forEach(function(l){var y=Y(l[2]);var ly=Math.min(y,prev-14);ly=Math.min(ly,B+2);prev=ly;
+    h+='<circle cx="56" cy="'+y.toFixed(1)+'" r="4.5" fill="#F2A541" stroke="#1F2A30"/><line x1="60" x2="82" y1="'+y.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#8A8F93" stroke-width=".8"/>'+
+    '<text x="86" y="'+(ly+3).toFixed(1)+'" font-size="10" font-weight="700" fill="#0F5257">'+l[1]+' <tspan fill="#8A5300">'+(l[2]<0?'−'+Math.abs(l[2]):l[2])+' м</tspan></text>'});
+  svg.innerHTML=h;
+}
+
+/* ================= ИГРА: В КОЯ ЧАСТ Е ОБЕКТЪТ? ================= */
+var gOrder=[],gI=0,gOk=0,gMissed=false;
+var GN={w:'западна',m:'средна',e:'източна'};
+function renderGame(){
+  var dots=$('#gDots');dots.innerHTML=GAME.map(function(_,i){return '<i class="'+(i<gI?'ok':(i===gI?'cur':''))+'"></i>'}).join('');
+  var fb=$('#gFb');fb.className='fb';fb.innerHTML='';
+  if(gI>=GAME.length){
+    $('#gCard').innerHTML='Готово! <small>От първи опит: '+gOk+' от '+GAME.length+'</small>';
+    $$('#gOpts .opt').forEach(function(b){b.disabled=true;b.className='opt'});
+    if(!S.x.game){S.x.game={ok:gOk};save();addXP(10,'Играта е завършена');if(gOk>=5)award('game')}
+    return;
+  }
+  var g=GAME[gOrder[gI]];gMissed=false;
+  $('#gCard').innerHTML=g[1]+'<small>В коя част от континента е?</small>';
+  $$('#gOpts .opt').forEach(function(b){b.disabled=false;b.className='opt'});
+}
+function initGame(){
+  gOrder=shuffle(GAME.map(function(_,i){return i}));gI=0;gOk=0;
+  if(S.x.game){gI=GAME.length;gOk=S.x.game.ok||0}
+  $$('#gOpts .opt').forEach(function(b){b.addEventListener('click',function(){
+    if(gI>=GAME.length)return;var g=GAME[gOrder[gI]],a=b.getAttribute('data-a'),fb=$('#gFb');
+    if(a===g[2]){
+      b.classList.add('right');$$('#gOpts .opt').forEach(function(x){x.disabled=true});
+      if(!gMissed){gOk++;addXP(3)}
+      fb.className='fb ok';fb.innerHTML='<b>Вярно!</b> '+g[3]+'<div style="margin-top:10px"><button class="btn small done" id="gNext">'+(gI+1>=GAME.length?'Резултат →':'Следващ →')+'</button></div>';
+      $('#gNext').addEventListener('click',function(){gI++;renderGame()});
+    }else{
+      gMissed=true;b.classList.add('wrong');b.disabled=true;
+      fb.className='fb bad';fb.innerHTML='<b>Не е '+GN[a]+'.</b> Опитай пак.';
+    }
+  })});
+  renderGame();
+}
+
+/* ================= ТАБЛИЦА ================= */
+
+function initCmp(){
+  $('#cmpList').innerHTML=CMP.map(function(r,i){return '<div class="crow" data-i="'+i+'"><button class="crow-h" aria-expanded="false"><b>'+r[0]+'</b><span class="vtag-slot"></span><span class="chev">▾</span></button><div class="crow-b"><div class="two"><div><small>Северна Америка</small>'+r[1]+'</div><div><small>Южна Америка</small>'+r[2]+'</div></div><p class="why"><span class="vtag '+r[3]+'">'+(r[3]==='sim'?'✓ Прилика':'⇄ Разлика')+'</span> '+r[4]+'</p></div></div>'}).join('');
+  $$('.crow-h').forEach(function(h){h.addEventListener('click',function(){
+    var box=h.parentNode,i=+box.getAttribute('data-i'),open=box.classList.toggle('open');h.setAttribute('aria-expanded',open?'true':'false');
+    if(open){S.x.cmp=S.x.cmp||{};if(!S.x.cmp[i]){S.x.cmp[i]=1;save();markCmp(i);addXP(2);if(Object.keys(S.x.cmp).length>=CMP.length){addXP(10,'Таблицата е изследвана');award('compare')}}}
+  })});
+}
+function markCmp(i){var box=$('.crow[data-i="'+i+'"]');if(!box)return;box.classList.add('seen');var t=CMP[i][3];$('.vtag-slot',box).innerHTML='<span class="vtag '+t+'">'+(t==='sim'?'✓':'⇄')+'</span>'}
+
+var rRole=null;
+function lockRole(){
+  var r=S.x.role;if(!r)return;
+  $('#roleForm').style.display='block';$('#roleHint').innerHTML=ROLES[r.r];
+  ['rl1','rl2','rl3'].forEach(function(id,i){var t=$('#'+id);t.value=r.t[i]||'';t.readOnly=true});
+  $('#roleDone').disabled=true;$('#roleDone').textContent='✓ Изпратено';$('#roleDone').classList.add('done');
+  $$('#roleBtns button').forEach(function(b){b.classList.toggle('act',b.getAttribute('data-r')===r.r);b.disabled=true});
+  var fb=$('#roleFb');fb.className='fb ok';fb.innerHTML='<b>Браво!</b> Текстът ти е готов. Прочети го на глас на някой от семейството.';
+}
+function initRole(){
+  $$('#roleBtns button').forEach(function(b){b.addEventListener('click',function(){
+    if(S.x.role)return;rRole=b.getAttribute('data-r');
+    $$('#roleBtns button').forEach(function(x){x.classList.toggle('act',x===b)});
+    $('#roleForm').style.display='block';$('#roleHint').innerHTML=ROLES[rRole];
+  })});
+  function chk(){$('#roleDone').disabled=!(['rl1','rl2','rl3'].every(function(id){return $('#'+id).value.trim().length>2})&&rRole)}
+  ['rl1','rl2','rl3'].forEach(function(id){$('#'+id).addEventListener('input',chk)});
+  $('#roleDone').addEventListener('click',function(){
+    if(S.x.role||!rRole)return;
+    S.x.role={r:rRole,t:['rl1','rl2','rl3'].map(function(id){return $('#'+id).value})};save();lockRole();addXP(10,'Ролята е изпълнена');award('role');
+  });
+}
+
+
+CFG.init=function(){initProf();initParts();initGlac();initMins();initScale();initGame();initCmp();initRole()};
+CFG.render=function(){
+  if(S.x.prof)markProf();
+  if(S.x.part)markPartSeen();
+  if(S.x.obj)markObjSeen();
+  if(S.x.min)applyMinView();
+  if(S.x.cmp)Object.keys(S.x.cmp).forEach(function(i){markCmp(+i)});
+  if(S.x.role)lockRole();
+  if(S.x.glac){var r=$('#glacRange');r.value=100;drawGlac(100)}
+  if(S.x.scale){lPos=LADDER.length;$$('#ladder .opt').forEach(function(b){lockLadder(b,+b.getAttribute('data-i'),false)});showScale();$('#ladderInfo').innerHTML='<b>Браво!</b> Подредил си всички височини.'}
+  if(S.x.game){gI=GAME.length;gOk=S.x.game.ok||0;renderGame()}
+};
+/* ================= COPY ================= */
+function copyText(ta,text){
+  function ok(){toast('Текстът е копиран ✓')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,function(){ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')})}
+  else{ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')}
+}
+
+/* ================= VOCAB ================= */
+var EN=CFG.EN, ES=CFG.ES;
+$('#vocabEn').innerHTML=EN.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1].replace(/\.$/,'')+'<br><i>'+w[2]+'</i></span><button data-en="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+$('#vocabEs').innerHTML=ES.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'</span><button data-es="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+function heardOne(k){if(heard[k])return;heard[k]=1;save();addXP(1);if(Object.keys(heard).length>=5)award('polyglot')}
+$$('[data-en]').forEach(function(b){b.addEventListener('click',function(){var w=EN[+b.getAttribute('data-en')];speak(w[0]+'. '+w[2],'en-US',false);heardOne('en'+b.getAttribute('data-en'))})});
+$$('[data-es]').forEach(function(b){b.addEventListener('click',function(){var w=ES[+b.getAttribute('data-es')];speak(w[0],'es-ES',false);heardOne('es'+b.getAttribute('data-es'))})});
+
+/* ================= SELF-CHECK (open questions) ================= */
+var SC=CFG.SC;
+function marks(s){return s.replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>')}
+var GR={'1':{c:'g1',t:'✓ Вярно'},'0.5':{c:'g05',t:'≈ Частично'},'0':{c:'g0',t:'✗ Грешно'}};
+$('#scList').innerHTML=SC.map(function(q,i){return '<div class="q'+(i===0?' sc-first':'')+'" data-sc="'+i+'"><div class="qnum">Въпрос '+(i+1)+'</div><p class="qtext">'+q.q+'</p>'+
+  '<textarea class="ans" rows="2" placeholder="Напиши отговора си тук…" aria-label="Отговор"></textarea>'+
+  '<div class="row" style="margin-top:8px"><button class="btn small scdone" disabled>Готово</button></div>'+
+  '<div class="model"><div class="lbl">ПРИМЕРЕН ОТГОВОР</div><p>'+marks(q.a)+'</p>'+
+  '<div class="lbl">Как се справи? Сравни ключовите думи.</div>'+
+  '<div class="self"><button data-g="1">✓ Вярно<small>1 т.</small></button><button data-g="0.5">≈ Частично<small>0,5 т.</small></button><button data-g="0">✗ Грешно<small>0 т.</small></button></div>'+
+  '<p class="selfhint"></p></div></div>'}).join('');
+$$('[data-sc]').forEach(function(box){
+  var idx=box.getAttribute('data-sc'),ta=$('textarea',box),db=$('.scdone',box);
+  ta.addEventListener('input',function(){db.disabled=!ta.value.trim()});
+  db.addEventListener('click',function(){
+    if(!ta.value.trim())return;
+    ta.readOnly=true;db.disabled=true;db.textContent='✓ Изпратено';db.classList.add('done');
+    $('.model',box).classList.add('show');
+    S.sc[idx]={a:ta.value};save();
+    $('.model',box).scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  $$('.self button',box).forEach(function(b){b.addEventListener('click',function(){
+    var g=+b.getAttribute('data-g');
+    $$('.self button',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-g')===g)x.classList.add('pick',GR[String(g)].c)});
+    $('.selfhint',box).textContent='Оценката е записана: '+GR[String(g)].t+'.';
+    if(S.sc[idx])S.sc[idx].g=g;save();
+    if(g===1)addXP(10);else if(g===0.5)addXP(5);
+  })});
+});
+
+/* ================= QUIZ ================= */
+var LV=CFG.LV;
+var FB_OK=['Браво!','Точно!','Отлично, детективе!','Вярно!'],FB_BAD=['Почти…','Не съвсем.','Опа!'];
+var qState=null;
+function startLevel(l){
+  qState={l:l,queue:[0,1,2],pos:0,firstOk:0,missed:{},total:3};
+  $('#qArea').scrollIntoView({behavior:'smooth',block:'start'});renderQ();
+}
+function renderQ(){
+  var st=qState,area=$('#qArea');
+  if(!st.queue.length){finishLevel();return}
+  var qi=st.queue[0],Q=LV[st.l][qi],order=shuffle([0,1,2]);
+  area.innerHTML='<div class="stage"><div class="qhead"><span>Ниво '+(st.l+1)+'</span><button class="btn ghost small" id="qQuit" aria-label="Затвори">✕</button></div>'+
+   '<div class="qprog"><i style="width:'+Math.round((3-st.queue.length)/3*100)+'%"></i></div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="qfb"></div></div>';
+  $('#qQuit').addEventListener('click',function(){qState=null;area.innerHTML=''});
+  $$('.opt',area).forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#qfb');$$('.opt',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>'+FB_OK[Math.floor(Math.random()*FB_OK.length)]+'</b> '+Q.e;
+      if(!st.missed[qi]){st.firstOk++;addXP(10)}st.queue.shift();}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>'+FB_BAD[Math.floor(Math.random()*FB_BAD.length)]+'</b> '+Q.e+' <i>Въпросът ще се върне по-късно.</i>';
+      st.missed[qi]=true;st.queue.push(st.queue.shift());}
+    fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small '+(i===Q.a?'done':'')+'" id="qNext">Продължи →</button></div>');
+    $('#qNext').addEventListener('click',renderQ);
+  })});
+}
+function finishLevel(){
+  var st=qState,l=st.l,area=$('#qArea');
+  if(!S.quizDone[l]){S.quizDone[l]=true;S.quizFirst+=st.firstOk;save();}
+  var nodes=$$('.node');nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false;
+  area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.4rem">⭐</div><p class="qtext">Ниво „'+CFG.levelNames[l]+'“ е преминато!</p><p>От първи опит: <b>'+st.firstOk+' от 3</b></p>'+
+   (l<2?'<button class="btn amber" id="qNextLvl">Към ниво '+(l+2)+' →</button>':'<p>Всички нива са готови! Сега отиди към <b>Разкриването</b> ↓</p>')+'</div>';
+  if(l<2)$('#qNextLvl').addEventListener('click',function(){startLevel(l+1)});
+  progress();
+  if(S.quizDone.every(Boolean)){if(S.quizFirst>=8)award('chief');checkReveal();}
+  qState=null;
+}
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(!n.disabled)startLevel(+n.getAttribute('data-lvl'))})});
+
+/* flashcards */
+var FC=CFG.FC;
+var fI=0,flash=$('#flash');
+function renderFC(){flash.classList.remove('flip');setTimeout(function(){$('#fFront').textContent=FC[fI][0];$('#fBack').textContent=FC[fI][1];$('#fNum').textContent=(fI+1)+' / '+FC.length},150)}
+flash.addEventListener('click',function(){flash.classList.toggle('flip')});
+$('#fPrev').addEventListener('click',function(){fI=(fI-1+FC.length)%FC.length;renderFC()});
+$('#fNext').addEventListener('click',function(){fI=(fI+1)%FC.length;renderFC()});
+renderFC();
+
+/* ================= REVEAL ================= */
+function checkReveal(){
+  var n=Object.keys(S.clues).length;
+  if(n===4){$('#revealLock').textContent=S.quizDone.every(Boolean)?'Уликите са събрани, изпитът е издържан. Време е да разкриеш тайната!':'Всички 4 улики са събрани! Можеш да разкриеш случая (а после да минеш и изпита).';$('#revealBody').style.display='block';}
+  else $('#revealLock').textContent='Събрани улики: '+n+' от 4. Прочети досие №4, плъзни ледника докрай, отвори средната част на картата с трите части и прочети „Знаеш ли, че…“.';
+}
+var SUS=CFG.SUS;
+$('#suspects').innerHTML=shuffle(SUS.map(function(_,i){return i})).map(function(i){return '<button class="opt" data-s="'+i+'">'+SUS[i].t+'</button>'}).join('');
+function finalLine(){$('#finalXp').textContent='Общо събра '+S.xp+' XP и '+Object.keys(S.badges).length+' от '+BADGES.length+' значки.'}
+$$('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+  var s=SUS[+b.getAttribute('data-s')],fb=$('#revealFb');
+  if(s.ok){b.classList.add('right');$$('[data-s]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+s.e;
+    $('#stamp').classList.add('show');if(!S.solved){S.solved=true;save();addXP(20,'Случаят е разкрит!');award('solved');progress()}
+    finalLine();}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e;}
+})});
+
+/* ================= SUMMARY TEXT ================= */
+var plain=CFG.plainTitle+'\n\nЗАПОМНИ:\n'+
+ $$('#sumList li').map(function(li,i){return (i+1)+'. '+li.innerText}).join('\n')+
+ '\n\nПонятия: '+CFG.plainTerms+'.';
+$('#plain').value=plain;
+$('#copyBtn').addEventListener('click',function(){copyText($('#plain'),plain)});
+
+/* ================= IMAGES ================= */
+$$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.getAttribute('data-full')||img.src,'_blank','noopener')});
+  var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
+  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката не се зареди.';img.replaceWith(d)})});
+
+/* ================= PAGE-SPECIFIC ================= */
+CFG.init();
+
+/* ================= RESTORE ================= */
+$('#resetBtn').addEventListener('click',function(){
+  if(confirm('Всичко в този урок ще започне отначало: XP, значките и решените нива. Продължаваме ли?'))resetAll();
+});
+(function restore(){
+  var d=load();if(!d){CFG.render();return}
+  S.xp=d.xp||0;S.done=d.done||{};S.badges=d.badges||{};S.clues=d.clues||{};
+  S.quizDone=d.quizDone||[false,false,false];S.quizFirst=d.quizFirst||0;S.solved=!!d.solved;S.sc=d.sc||{};S.x=d.x||{};
+  heard=d.heard||{};
+  $('#xp').textContent=S.xp;
+  $$('[data-done]').forEach(function(b){if(S.done[b.getAttribute('data-done')]){b.classList.add('done');b.disabled=true;b.textContent='✓ Готово'}});
+  Object.keys(S.clues).forEach(function(n){markClue(n)});
+  var nodes=$$('.node');S.quizDone.forEach(function(done,l){if(done){nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false}});
+  Object.keys(S.sc).forEach(function(idx){
+    var rec=S.sc[idx],box=$('[data-sc="'+idx+'"]');if(!box)return;
+    var ta=$('textarea',box),db=$('.scdone',box);
+    ta.value=rec.a||'';ta.readOnly=true;db.disabled=true;db.textContent='✓ Изпратено';db.classList.add('done');
+    $('.model',box).classList.add('show');
+    if(rec.g!==undefined){
+      $$('.self button',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-g')===rec.g)x.classList.add('pick',GR[String(rec.g)].c)});
+      $('.selfhint',box).textContent='Оценката е записана: '+GR[String(rec.g)].t+'.';
+    }
+  });
+  CFG.render();
+  if(S.solved){
+    $$('[data-s]').forEach(function(x){x.disabled=true;if(SUS[+x.getAttribute('data-s')].ok)x.classList.add('right')});
+    var fb=$('#revealFb');fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+SUS.filter(function(x){return x.ok})[0].e;
+    $('#stamp').classList.add('show');finalLine();
+  }
+  checkReveal();
+  toast('Напредъкът ти е запазен: '+S.xp+' XP');
+})();
+renderBadges();progress();
+
+$('#bTot').textContent=BADGES.length;
+})();
+</script>
+</body>
+</html>
