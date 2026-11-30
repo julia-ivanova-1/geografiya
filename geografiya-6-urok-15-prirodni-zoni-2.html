@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F5257">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>Урок 14–15 · Природни зони, част 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F5257; --teal-2:#1B6F75; --teal-soft:#E3EFEE;
+  --amber:#F2A541; --amber-soft:#FDEFD8; --amber-ink:#8A5300;
+  --paper:#FBF7EF; --card:#FFFFFF; --ink:#1F2A30; --muted:#5B6870; --line:#E6DFD1;
+  --ok:#2E9E5B; --ok-soft:#E3F5EA; --bad:#D64545; --bad-soft:#FBE6E6;
+  --sea:#CFE6EE; --land:#E9D9A6; --land-edge:#A8894A;
+  --r:16px; --shadow:0 2px 0 rgba(15,82,87,.10), 0 6px 18px rgba(31,42,48,.06);
+  --head:"Rubik", system-ui, "Roboto", "Segoe UI", sans-serif;
+  --body:system-ui, "Roboto", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .5em;color:var(--teal)}
+h1{font-size:1.75rem;font-weight:800}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:.5em 0 .8em}
+a{color:var(--teal-2)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--teal);color:#fff;padding:8px 16px 10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.xp .gem{color:var(--amber)}
+.xp.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--amber);border-radius:999px;transition:width .6s}
+.badgecount{font-size:.95rem;white-space:nowrap;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--amber);color:#3A2600;font-family:var(--head);font-weight:700;padding:8px 16px;border-radius:999px;z-index:60;transition:.3s;pointer-events:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{font-family:var(--head);font-weight:700;color:var(--amber-ink);letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.case{background:var(--card);border:2px dashed var(--teal-2);border-radius:var(--r);padding:16px;margin:14px 0;position:relative;box-shadow:var(--shadow)}
+.case h2{display:flex;align-items:center;gap:8px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue{border-radius:12px;padding:10px;font-size:.9rem;line-height:1.4;background:#F1EEE7;color:var(--muted);min-height:74px}
+.clue b{display:block;font-family:var(--head);color:var(--muted);font-size:.8rem;margin-bottom:2px}
+.clue.on{background:var(--amber-soft);color:var(--ink);animation:pop .4s}
+.clue.on b{color:var(--amber-ink)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
+
+/* ---------- Cards / dossiers ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:18px 16px;margin:18px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.dossier-tag{display:inline-block;font-family:var(--head);font-weight:700;font-size:.8rem;color:#fff;background:var(--teal);padding:3px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.05em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-family:var(--head);font-weight:700;font-size:1rem;background:var(--teal);color:#fff;box-shadow:0 4px 0 #0A3A3E;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0A3A3E}
+.btn.ghost{background:var(--teal-soft);color:var(--teal);box-shadow:0 4px 0 #C4DAD8}
+.btn.amber{background:var(--amber);color:#3A2600;box-shadow:0 4px 0 #C98422}
+.btn.done{background:var(--ok);box-shadow:0 4px 0 #1F7040}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.small{min-height:40px;padding:8px 12px;font-size:.9rem}
+.readbtn{margin-top:6px}
+.listen{display:inline-flex;align-items:center;gap:6px}
+.term{background:none;border:0;padding:0 2px;color:var(--teal);font-weight:700;border-bottom:2px dotted var(--amber);font-size:inherit;line-height:inherit}
+.hl{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.fact-num{font-family:var(--head);font-weight:800;color:var(--teal);font-size:1.5rem;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teal-soft);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px;line-height:1.35}
+.lib{background:#EAF3EC;border:1px solid #CFE3D3}
+.lib .dossier-tag{background:#2F6B3F}
+
+/* ---------- Maps ---------- */
+.mapbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B8D6E0}
+.mapbox svg{display:block;width:100%;height:auto}
+.land-outline{fill:none;stroke:#3A2E1A;stroke-width:1.4;stroke-linejoin:round}
+.maplabel{font:600 9px var(--body);fill:#2C5D73;letter-spacing:.12em}
+.mk{cursor:pointer}
+.mk circle.dot{stroke:#fff;stroke-width:1.6}
+.mk .halo{fill:none;stroke-width:2;opacity:0}
+.mk.active .halo{opacity:1;animation:ring 1.2s infinite}
+@keyframes ring{0%{r:6;opacity:1}100%{r:16;opacity:0}}
+.mk.seen circle.dot{stroke:#1F2A30}
+.regionhit{cursor:pointer;opacity:0}
+.rband{transition:opacity .2s}
+.rband.dim{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:0;border-radius:999px;padding:8px 12px;min-height:40px;font-size:.9rem;background:#F1EEE7;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.seen{background:var(--teal-soft)}
+.chip.active{background:var(--teal);color:#fff}
+.infobox{background:var(--amber-soft);border-radius:12px;padding:12px;min-height:84px;margin-top:6px}
+.infobox h3{margin:0 0 4px;color:var(--amber-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.sq{border-radius:3px}
+.legend i.ln{width:16px;height:3px;border-radius:2px}
+
+/* ---------- Did you know ---------- */
+.dyk{display:grid;gap:10px}
+.dyk div{background:#F7F4EC;border-radius:12px;padding:12px 12px 12px 48px;position:relative}
+.dyk div:before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:1.4rem}
+
+/* ---------- Pilot-style stage / quiz ---------- */
+.stage{background:#F7F4EC;border-radius:14px;padding:14px;margin-top:10px}
+.stepdots{display:flex;gap:4px;margin-bottom:10px}
+.stepdots i{flex:1;height:6px;border-radius:3px;background:#E0D8C6}
+.stepdots i.ok{background:var(--ok)}
+.stepdots i.cur{background:var(--amber)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;padding:12px 14px;min-height:52px;text-align:left;font-size:1rem;color:var(--ink)}
+.opt:active{transform:translateY(2px)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{display:block;background:var(--bad-soft);border:2px solid var(--bad)}
+.fb b{font-family:var(--head)}
+.fb.ok b{color:#1F7040}.fb.bad b{color:#A42F2F}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-family:var(--head);font-weight:800;font-size:1.6rem;color:#fff;background:var(--teal);box-shadow:0 6px 0 #0A3A3E;position:relative}
+.node:nth-child(2){margin-left:90px}.node:nth-child(3){margin-right:90px}
+.node[disabled]{background:#C9C3B5;box-shadow:0 6px 0 #A39D8F;cursor:default}
+.node.done{background:var(--amber);box-shadow:0 6px 0 #C98422;color:#3A2600}
+.node span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted);font-weight:700}
+.pathwrap{padding-bottom:26px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.qprog{height:14px;background:#E0D8C6;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.qprog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qtext{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink)}
+
+/* flashcards */
+.flash{perspective:900px;margin:12px 0}
+.flash-in{position:relative;height:190px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--teal);color:#fff;font-family:var(--head);font-weight:800;font-size:1.4rem}
+.back{background:var(--amber-soft);color:var(--ink);transform:rotateY(180deg);font-size:1rem;line-height:1.45}
+
+/* vocab */
+.vocab{display:grid;gap:8px}
+.word{display:flex;align-items:center;gap:10px;background:#F7F4EC;border-radius:12px;padding:10px 12px;min-width:0}
+.word .w{font-family:var(--head);font-weight:700;color:var(--teal);min-width:88px}
+.word .ex{font-size:.92rem;color:var(--muted);line-height:1.4;min-width:0;overflow-wrap:break-word}
+.word button{margin-left:auto;flex:none;border:0;background:var(--teal-soft);border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.hola .word .w{color:#B0452E}
+
+/* self-check open questions */
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+h3+.q,.sc-first{border-top:0}
+.qnum{font-family:var(--head);font-weight:700;color:var(--amber-ink);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+textarea.ans{width:100%;min-height:72px;font:16px/1.45 var(--body);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#FFFDF8;color:var(--ink);resize:vertical;display:block;margin-top:6px}
+textarea.ans:focus{outline:none;border-color:var(--teal-2)}
+textarea.ans[readonly]{background:#F1EEE7;color:var(--muted)}
+.model{background:var(--amber-soft);border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
+.model.show{display:block}
+.model .lbl{font-family:var(--head);font-weight:700;color:var(--amber-ink);font-size:.85rem}
+.model p{margin:.2em 0 .5em}
+.self{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.self button{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;min-height:56px;padding:6px 4px;font-family:var(--head);font-weight:700;font-size:.9rem;line-height:1.2;color:var(--ink)}
+.self button small{display:block;font-family:var(--body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.self button[disabled]{cursor:default;opacity:.45}
+.self button.pick{opacity:1}
+.self button.pick.g1{border-color:var(--ok);background:var(--ok-soft)}
+.self button.pick.g05{border-color:var(--amber);background:#FFF4DF}
+.self button.pick.g0{border-color:var(--bad);background:var(--bad-soft)}
+.selfhint{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* reveal / badges */
+.reveal{text-align:center;position:relative}
+.stamp{display:none;margin:12px auto;width:max-content;max-width:100%;border:4px solid var(--bad);color:var(--bad);font-family:var(--head);font-weight:800;font-size:1.8rem;padding:6px 18px;border-radius:10px;transform:rotate(-8deg);letter-spacing:.08em}
+.stamp.show{display:block;animation:stamp .5s}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(2.2);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.badge{background:#F1EEE7;border-radius:14px;padding:10px 6px;text-align:center;font-size:.8rem;color:var(--muted);filter:grayscale(1);opacity:.6}
+.badge .ic{font-size:2rem;display:block}
+.badge.on{filter:none;opacity:1;background:var(--amber-soft);color:var(--ink);animation:pop .4s}
+.badge b{display:block;font-family:var(--head);font-size:.85rem}
+
+/* summary */
+.sum li{margin-bottom:6px}
+textarea.plain{width:100%;min-height:200px;font:15px/1.5 var(--body);border:1px solid var(--line);border-radius:12px;padding:10px;background:#FFFDF8;color:var(--ink)}
+
+/* glossary sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(31,42,48,.4);z-index:70;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-width:760px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin-bottom:6px}
+
+/* audio panel */
+.audiobar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.audiobar.show{display:block}
+.audiobar-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.audiobar .t{flex:1;font-size:.85rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.audiobar select{font:inherit;font-size:.9rem;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:40px}
+.voicewarn{display:none;margin-top:8px}
+
+details{background:#F7F4EC;border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-family:var(--head);font-weight:700;color:var(--teal);cursor:pointer;min-height:32px}
+.src li{font-size:.88rem;margin-bottom:4px;word-break:break-word}
+.note{font-size:.88rem;color:var(--muted);background:#F1EEE7;border-radius:10px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;gap:14px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E8E2D4;cursor:zoom-in}
+.zoomhint{font-size:.78rem;color:var(--muted)}
+figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:#EFE9DC}
+figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
+figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+/* ---------- Slider ---------- */
+.yearbox{background:#F7F4EC;border-radius:14px;padding:12px 14px;margin-top:10px}
+.yearbox .ytop{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--head);font-weight:800;color:var(--teal)}
+.yearbox .ytop big{font-size:1.7rem}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);margin:6px 0 0}
+
+/* ---------- Games ---------- */
+.gcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;margin:10px 0;font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--teal)}
+.gcard small{display:block;font:400 .9rem var(--body);color:var(--muted);margin-top:4px}
+.gopts{display:grid;gap:10px}
+.gopts.g3{grid-template-columns:1fr 1fr 1fr}
+.gopts .opt{text-align:center;padding:10px 6px;font-weight:700}
+.ladder{display:grid;gap:8px;margin:10px 0}
+.ladder .opt{text-align:left}
+.ladder .opt.picked{border-color:var(--ok);background:var(--ok-soft)}
+.ladder .opt .n{display:inline-block;min-width:1.6em;font-family:var(--head);font-weight:800;color:var(--ok)}
+
+/* ---------- Tables ---------- */
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.cmp th{background:var(--teal-soft);color:var(--teal);font-family:var(--head);font-size:.85rem}
+.cmp{table-layout:fixed;font-size:.88rem}
+.cmp td{overflow-wrap:break-word;width:50%}
+.cmp td.k{font-weight:700;background:#F7F4EC;font-family:var(--head);color:var(--teal)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sbtns button{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;min-height:48px;font-family:var(--head);font-weight:700;font-size:.9rem;color:var(--ink)}
+.sbtns button.act{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.sbtns button.seen{border-color:var(--ok)}
+.keywords b{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.partnav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.partnav a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.imgsrc{font-size:.8rem;color:var(--muted)}
+figure img{min-height:60px}
+.gopts.g2{grid-template-columns:1fr 1fr}
+.cmpl{display:grid;gap:8px;margin-top:10px}
+.crow{border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.crow-h{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:0;background:none;text-align:left;color:var(--ink);font-size:1rem}
+.crow-h b{font-family:var(--head);color:var(--teal);flex:1}
+.crow-h .chev{transition:transform .2s;color:var(--muted)}
+.crow.open .chev{transform:rotate(180deg)}
+.crow-b{display:none;padding:0 12px 12px}
+.crow.open .crow-b{display:block}
+.crow .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem;line-height:1.4}
+.crow .two>div{background:#F7F4EC;border-radius:10px;padding:8px;overflow-wrap:break-word;min-width:0}
+.crow .two small{display:block;font-family:var(--head);font-weight:700;color:var(--teal);margin-bottom:2px}
+.crow .why{font-size:.92rem;margin:8px 0 0}
+.vtag{display:inline-block;border-radius:999px;padding:2px 10px;font-family:var(--head);font-weight:700;font-size:.8rem;white-space:nowrap}
+.vtag.sim{background:var(--ok-soft);color:#1F7040;border:1px solid var(--ok)}
+.vtag.dif{background:#FFE9D2;color:#9A4B00;border:1px solid #F2A541}
+.mk .halo{stroke:#D64545}
+.chip.active{background:var(--teal);color:#fff}
+#mapChips .chip{text-align:left}
+@media (max-width:380px){.crow .two{grid-template-columns:1fr}}
+
+/* ---------- Урок 10: допълнения ---------- */
+.mapbox svg{touch-action:manipulation}
+.mapbox.land10{background:#CFE6EE}
+.mk .halo{stroke:#D64545;animation:none}
+.mk .hit{fill:transparent}
+.mk.w .dot{fill:#2F7FB0}
+.mk.l .dot{fill:#B8691E}
+.mk.o .dot{fill:#1B5E8A}
+.mk .dot{stroke:#fff}
+.mk.seen .dot{stroke:#1F2A30}
+.lnhit{cursor:pointer;fill:none;stroke:transparent}
+.ln10{fill:none;pointer-events:none}
+.sbtns.four{grid-template-columns:1fr 1fr}
+.chip.line i{border-radius:2px;height:4px;width:14px}
+#mapChips .chip{text-align:left}
+.rugrow{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.9rem}
+.rugrow>div{flex:1;background:#F7F4EC;border-radius:12px;padding:8px 10px;min-width:0}
+.rugrow b{font-family:var(--head);color:var(--teal);display:block}
+.rugnum{font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--amber-ink)}
+.rugnum.hide{visibility:hidden}
+.tl{position:relative;margin:12px 0 0;padding-left:0;display:grid;gap:8px}
+.tli{border:2px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;background:#fff;overflow:hidden}
+.tli-h{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:0;background:none;text-align:left;color:var(--ink);font-size:1rem}
+.tli-h .y{font-family:var(--head);font-weight:800;color:var(--amber-ink);min-width:86px}
+.tli-h b{font-family:var(--head);color:var(--teal);flex:1}
+.tli-h .chev{transition:transform .2s;color:var(--muted)}
+.tli.open .chev{transform:rotate(180deg)}
+.tli.seen{background:#FBFEFB;border-left-color:var(--ok)}
+.tli-b{display:none;padding:0 14px 12px;font-size:.98rem;line-height:1.5}
+.tli.open .tli-b{display:block}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.match .col{display:grid;gap:10px;align-content:start}
+.match .opt{padding:10px;font-size:.95rem;line-height:1.3;text-align:center;font-weight:700;overflow-wrap:break-word;min-width:0}
+.match .opt.sel{border-color:var(--amber);background:var(--amber-soft)}
+.match .opt.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match .opt.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match h4{margin:0;font-family:var(--head);font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.kw b{background:var(--amber-soft);padding:0 4px;border-radius:4px}
+.land-lbl{font:700 8px Rubik,system-ui,sans-serif;fill:#2C5D73;letter-spacing:.1em;pointer-events:none;paint-order:stroke;stroke:#CFE6EE;stroke-width:2px}
+.land-lbl.dk{fill:#6A5424;stroke:#E9D9A6}
+.line-lbl{font:600 6.4px system-ui,sans-serif;pointer-events:none;paint-order:stroke;stroke:#CFE6EE;stroke-width:2px}
+@media (max-width:380px){.rugrow{flex-direction:column}}
+.sbtns.two{grid-template-columns:1fr 1fr}
+/* ---------- Урок 11: допълнения ---------- */
+.profbox,.scalebox{background:#FFFDF8;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.profbox svg,.scalebox svg{display:block;width:100%;height:auto}
+.profbox .phit:active{fill:rgba(242,165,65,.25)}
+.dmk .gl,.dmk .dot,.pmk .dot{pointer-events:none}
+.mleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mleg .lg{display:flex;align-items:center;gap:8px;min-height:46px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;padding:4px 8px;font-size:.9rem;text-align:left;color:var(--ink);min-width:0;line-height:1.25}
+.mleg .lg.active{border-color:var(--teal);background:var(--teal-soft)}
+.mleg .sw{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 .72rem Rubik,system-ui,sans-serif;box-shadow:0 0 0 2px #fff,0 0 0 3px #8a8f93}
+.scalebox{margin-top:10px}
+.ladder .opt .lh{float:right}
+.ladder .opt.no{animation:shake .35s;border-color:var(--bad)}
+.mk.pmk .halo,.mk.dmk .halo{stroke:#D64545}
+@media (max-width:380px){.mleg{grid-template-columns:1fr}}
+/* ---------- Урок 12: допълнения ---------- */
+.mleg .lg.seen{border-color:var(--ok)}
+.cgbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px}
+.cgbox svg{display:block;width:100%;height:auto}
+.cgco{font-size:.95rem;margin:10px 0 0}
+.rainbars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.rbar{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:#fff;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);min-height:52px;min-width:0}
+.rbar.act{border-color:var(--teal);background:var(--teal-soft)}
+.rb-n{font-family:var(--head);font-weight:800;color:var(--teal);font-size:1.1rem;text-align:center}
+.rb-col{display:flex;align-items:flex-end;height:150px;width:56px}
+.rb-col i{display:block;width:100%;border-radius:8px 8px 0 0}
+.rbar small{color:var(--muted);font-size:.78rem}
+.torbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.torbox svg{display:block;width:100%;height:auto}
+.funnel ellipse{transform-box:fill-box;transform-origin:center;animation:torsway 1.5s ease-in-out infinite alternate}
+.funnel .fb2{animation-delay:-.25s}.funnel .fb3{animation-delay:-.5s}.funnel .fb4{animation-delay:-.75s}.funnel .fb5{animation-delay:-1s}.funnel .fb6{animation-delay:-1.25s}
+@keyframes torsway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.dust{transform-box:fill-box;transform-origin:center;animation:torsand 1.1s ease-in-out infinite alternate}
+@keyframes torsand{from{transform:scaleX(.8)}to{transform:scaleX(1.2)}}
+.fl,.zl{pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:1.6px;stroke-linejoin:round}
+#cgTable{table-layout:auto;font-size:.82rem}
+#cgTable td,#cgTable th{width:auto;padding:6px}
+.mapbox svg .fe,.mapbox svg .zg,.mapbox svg .zs{-webkit-tap-highlight-color:transparent}
+#zoneLeg .lg{font-size:.84rem}#zoneLeg .lg span:last-child{overflow-wrap:anywhere;min-width:0}
+
+/* ---------- Урок 13: допълнения ---------- */
+.sbtns button.seen::after{content:" ✓";color:var(--ok)}
+.scalebox svg text{font-family:var(--body)}
+#hgInfo,#niaInfo,#lakeInfo,#basInfo,#wInfo{min-height:72px}
+#svgLakes,#svgBas,#svgW{touch-action:manipulation}
+.bz{-webkit-tap-highlight-color:transparent}
+.wk .vis{transition:filter .2s}
+#riverTbl td,#riverTbl th{width:auto;font-size:.84rem;padding:6px}
+#riverTbl{table-layout:auto}
+figure img{background:#E8E2D4}
+
+/* ---------- Урок 14–15: допълнения ---------- */
+.whygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whygrid .mapbox svg{touch-action:manipulation}
+.wk .hot{fill:none;stroke:#F2A541;stroke-width:2;stroke-dasharray:4 3;pointer-events:none}
+.wk.seen .hot{stroke:#2E9E5B;stroke-dasharray:none}
+.zg.sel path{stroke:#1F2A30;stroke-width:1.1}
+#svgZ,#svgWhyN,#svgWhyS,#svgCact,#svgCd,#svgPf{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#whyInfo,#zInfo,#cactInfo,#pfInfo,#cdInfo{min-height:72px}
+.sbtns button.seen::after{content:" ✓";color:var(--ok)}
+.chip.active i{outline:2px solid #fff}
+#posterChips .chip{text-align:left}
+#tripArea .gcard a{color:var(--teal-2)}
+textarea.plain#tripLog{min-height:170px}
+.crow-h .vtag{margin-left:auto}
+.crow-h b{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:380px){.whygrid{gap:6px}}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="xp" id="xpBox"><span class="gem">◆</span><span id="xp">0</span> XP</div>
+    <div class="prog" aria-label="Напредък"><i id="progBar"></i></div>
+    <div class="badgecount">🏅 <span id="bCount">0</span>/<span id="bTot">13</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kicker">География и икономика · 6. клас · Урок 14–15 · част 2 · Северна Америка</div>
+  <h1>Природни зони: тайга, тундра и ледени пустини</h1>
+</header>
+
+<section class="card" id="intro">
+  <p style="margin-top:0"><b>Ще научиш:</b> да характеризираш природните зони и планинската област в Северна Америка. В тази част: <b>горите в умерения пояс, тайгата, тундрата, ледените пустини и планинската област</b>.</p>
+  <p>В Северна Америка са формирани <b>разнообразни природни зони</b> — от <b>влажните тропични гори</b> на юг до <b>ледените пустини</b> на север. Причината е <b>разнообразният климат</b>. На север зоните са <b>ивици по паралелите</b> (равнинен релеф).</p>
+  <div class="partnav" style="margin:10px 0 0"><a class="btn amber small" href="geografiya-6-urok-14-prirodni-zoni-1.html" style="text-decoration:none;display:inline-flex;align-items:center">← Към част 1</a><a class="btn ghost small" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Всички уроци</a></div>
+</section>
+
+<section class="case" id="case">
+  <div class="dossier-tag">🔍 СЛУЧАЯТ НА ДЕНЯ</div>
+  <h2>„Зелена земя“ от лед</h2>
+  <p>Най-големият остров на континента е покрит с <b>вечен лед</b>, а името му означава <b>„зелена земя“</b>. <b>Защо остров, покрит с лед, се казва „зелена земя“?</b></p>
+  <p><b>Твоята задача, детективе:</b> събери 4 улики.</p>
+  <div class="clues" id="clues">
+    <div class="clue" data-clue="1"><b>УЛИКА 1</b>🔒 Досие №3: Ледени пустини</div>
+    <div class="clue" data-clue="2"><b>УЛИКА 2</b>🔒 Картата: докосни ледените пустини</div>
+    <div class="clue" data-clue="3"><b>УЛИКА 3</b>🔒 Пътешествието: първата спирка</div>
+    <div class="clue" data-clue="4"><b>УЛИКА 4</b>🔒 „Знаеш ли, че…“</div>
+  </div>
+</section>
+
+<div class="card" style="padding:12px 16px">
+  <div class="row">
+    <span style="flex:1;font-size:.95rem">🔊 Всяко досие има бутон <b>„Чуй“</b>, а думите с <span class="term" style="pointer-events:none">точки отдолу</span> показват обяснение при докосване.</span>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost small" id="resetBtn">↺ Започни урока отначало</button></div>
+  <div class="note voicewarn" id="voiceWarn">
+    Телефонът няма български глас за четене. Можеш да го добавиш от настройките на телефона: <i>Език → Преобразуване на текст в говор → Услуги на Google → Инсталиране на гласови данни → Български</i> (пътят може да е малко различен).
+  </div>
+</div>
+
+<!-- ===== КАРТА ===== -->
+<section class="card" id="zmap">
+  <div class="dossier-tag">🗺️ КАРТА · ПРИРОДНИ ЗОНИ</div>
+  <h2>Къде са северните зони?</h2>
+  <p>Докосни оцветена зона или чип. <b>Активни са 5 области</b> от тази част; бледите са в <a href="geografiya-6-urok-14-prirodni-zoni-1.html">част 1</a>. Разгледай и петте за значка.</p>
+  <div class="mapbox land10"><svg id="svgZ" viewBox="72 0 226 232" role="img" aria-label="Карта на природните зони на Северна Америка; активни са горите в умерения пояс, тайгата, тундрата, ледените пустини и планинската област"></svg></div>
+  <div class="chips" id="zChips"></div>
+  <div class="infobox" id="zInfo"><h3>Избери зона</h3><p style="margin:0">Тук ще се появи обяснение.</p></div>
+  <p class="note">Границите на зоните са опростени и приблизителни — картата не заменя картата от учебника. Щрихованите области са планини.</p>
+</section>
+
+<!-- ===== ДОСИЕ 1 ===== -->
+<section class="card" id="s1">
+  <div class="dossier-tag">ДОСИЕ №1 · ГОРИТЕ</div>
+  <h2>Зона на горите в умерения пояс и тайгата</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s1-text">🔊 Чуй</button></div>
+  <div id="s1-text">
+    <p>Зоната обхваща около <b>1/3 от площта</b> на континента. Климатът се отличава с <b>мразовита зима</b> и <b>горещо лято</b>.</p>
+    <h3>🍁 Широколистни и смесени гори</h3>
+    <p>Тъй като зимата е <b>по-топла в източната част</b>, там са разпространени <b>широколистни и смесени гори</b> — около <b>Големите езера</b>, <b>Апалачите</b> и <b>атлантическото крайбрежие</b>. Характерен дървесен вид е <b>кленът</b>, а също <b>кестен</b>, <b>бук</b>, <b>дъб</b> и <b>топола</b>. Растат на плодородни <button class="term" data-t="kafyavi">кафяви горски почви</button>.</p>
+    <p>Животинският свят е разнообразен: <b>елен</b>, <b>сива лисица</b>, <b>норка</b>, <b>миеща се мечка (енот)</b>. Интересен вид е <b>скунксът</b> — дребен хищник, който при заплаха отделя <b>неприятна миризма</b>.</p>
+    <h3>🌲 Тайга</h3>
+    <p>На север от Големите езера се простират обширни иглолистни гори, наречени <button class="term" data-t="tayga">тайга</button>. Те формират <b>почти непрекъснат пояс</b> от <b>Тихия до Атлантическия океан</b>. Тайгата е в <b>северната част на умерения пояс</b>, затова лятото е <b>прохладно</b>, а зимата — <b>студена и снежна</b>.</p>
+    <p>Дърветата — <b>смърч</b>, <b>бор</b>, <b>дъгласка ела</b> — са приспособени към суровия климат: растат през лятото и <b>не страдат от недостиг на вода</b>, защото <b>изпарението е малко</b>. Иглолистните гори по тихоокеанското крайбрежие растат при <b>обилни валежи</b> и затова се наричат <button class="term" data-t="dyzhdovni">дъждовни иглолистни гори</button>.</p>
+    <p>Животни: <b>американски лос</b>, <b>елен</b>, <b>кафява и черна американска мечка</b>, <b>пума (кугуар)</b>, <b>бобър</b>, <b>видра</b>. Тук се среща и мечката <button class="term" data-t="grizli">гризли</button> — най-едрият хищник в горите на континента. Горите в тайгата са <b>ценен източник на дървесина</b>, а местното население е заето предимно с <b>дърводобив и дървообработване</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-maple.jpg" alt="Захарен клен с оранжеви и жълти листа">
+      <figcaption>Захарен клен с есенни багри — характерно дърво на широколистните и смесените гори.<small>Автор: James St. John · лиценз: CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Acer_saccharum_(22211646508).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-moose.jpg" alt="Лос с малко пред иглолистна гора">
+      <figcaption>Лос с малкото си на езеро сред иглолистната гора (тайга).<small>Автор: Trougnouf · лиценз: CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Moose_in_Bowron_Lake_Provincial_Park,_BC_(DSCF3983).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-grizzly.jpg" alt="Мечка гризли на склон с есенна растителност">
+      <figcaption>Мечка гризли в Аляска (национален парк „Денали“).<small>Автор: Diego Delso · лиценз: CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Oso_gris_(Ursus_arctos_horribilis),_Parque_nacional_y_reserva_Denali,_Alaska,_Estados_Unidos,_2017-08-30,_DD_77.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-beaver.jpg" alt="Американски бобър">
+      <figcaption>Бобър — строи язовири по реките в горите.<small>Автор: Steve from Washington, DC, USA · лиценз: CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:American_Beaver.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s1" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 2 ===== -->
+<section class="card" id="s2">
+  <div class="dossier-tag">ДОСИЕ №2 · ДАЛЕЧНИЯТ СЕВЕР</div>
+  <h2>Зона на тундрата</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s2-text">🔊 Чуй</button></div>
+  <div id="s2-text">
+    <p>На север от тайгата е зоната на <button class="term" data-t="tundra">тундрата</button>. Тя обхваща <b>най-северните части на континента</b> — от <b>полуостров Аляска</b> до <b>полуостров Лабрадор</b>.</p>
+    <p>Климатът е <b>студен субарктичен</b>. Снежната покривка се задържа <b>8–10 месеца</b>. Почвите са <button class="term" data-t="vechno">вечно замръзнали</button>. През краткото лято само повърхността им се размразява и тогава се образуват <b>обширни блата</b>.</p>
+    <p>На юг, към тайгата, растат <b>ниски храсти</b> и <b>дървета джуджета</b> (полярна бреза, полярна върба). На север преобладават <b>мъхове</b> и <b>лишеи</b>, на места с ниски треви и цветя (полярни макове, незабравки, глухарчета).</p>
+    <p>Животните са <b>издръжливи на ниски температури и силни ветрове</b>: <b>северен елен карибу</b>, <b>хермелин</b>, <b>полярна лисица</b>, <b>полярен заек</b>, <b>полярен вълк</b>. В тундрата има разнообразни <b>полезни изкопаеми</b> и около местата на добива им са изградени селища.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-caribou.jpg" alt="Северни елени карибу на тундра">
+      <figcaption>Северни елени карибу на тундрата в Аляска.<small>Автор: David Gustine Research Wildlife Biologist USGS · лиценз: Public domain · <a href="https://commons.wikimedia.org/wiki/File:Caribou_Dalton_Highway_Alaska_2011_Dave_Gustine(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:14px">🧊 Вечно замръзналата почва</h3>
+  <p style="font-size:.95rem;margin-top:0">Превключи сезона и виж какво става с почвата.</p>
+  <div class="sbtns two" id="pfTabs"><button data-s="w" class="act">❄ Зима</button><button data-s="s">☀ Лято</button></div>
+  <div class="scalebox"><svg id="svgPf" viewBox="0 0 360 210" role="img" aria-label="Схема на вечно замръзналата почва през зимата и през лятото"></svg></div>
+  <div class="infobox" id="pfInfo"><h3>Избери сезон</h3><p style="margin:0">Тук ще се появи обяснение.</p></div>
+  <button class="btn readbtn" data-done="s2" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 3 ===== -->
+<section class="card" id="s3">
+  <div class="dossier-tag">ДОСИЕ №3 · АРКТИКА</div>
+  <h2>Зона на ледените пустини</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s3-text">🔊 Чуй</button></div>
+  <div id="s3-text">
+    <p>Зоната обхваща <b>островите от Северноамериканския архипелаг</b> и <b>остров Гренландия</b>. Поради <b>арктичния климат</b> повърхността е покрита с <b>вечен лед</b>.</p>
+    <p>Най-голяма е ледената покривка в <b>Гренландия</b> — площта ѝ е <b>1,6 млн. кв. км</b>. Бреговете на острова са силно разчленени от <b>спускащите се ледници</b>. През лятото бреговете <b>позеленяват от свежи треви</b>, откъдето идва името на острова — <b>„зелена земя“</b>.</p>
+    <p>Типичен представител е <b>бялата мечка</b>, която ловува във водите на <b>Арктичния океан</b>. Друг характерен вид е <b>мускусният бик</b>, чиято <b>дебела козина</b> го предпазва от ледените ветрове. През лятото в зоната мигрират <b>прелетни птици и животни от тундрата</b>.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-polar.jpg" alt="Бяла мечка скача по леда">
+      <figcaption>Бяла мечка на леда в Арктика. (Снимката е от Свалбард, но видът е същият.)<small>Автор: Arturo de Frias Marques · лиценз: CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-muskox.jpg" alt="Мускусен бик в снега">
+      <figcaption>Мускусен бик в Аляска — дебелата козина го пази от студа.<small>Автор: U.S. Fish and Wildlife Service · лиценз: Public domain · <a href="https://commons.wikimedia.org/wiki/File:Muskox_in_the_snow_in_Alaska.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <button class="btn readbtn" data-done="s3" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 4 ===== -->
+<section class="card" id="s4">
+  <div class="dossier-tag">ДОСИЕ №4 · ПЛАНИНИТЕ</div>
+  <h2>Планинска област</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="s4-text">🔊 Чуй</button></div>
+  <div id="s4-text">
+    <p>Областта обхваща <b>Кордилерите</b> и <b>високите части на Апалачите</b>. Тъй като те се простират <b>от север на юг през няколко климатични пояса</b>, в тях са формирани различни <button class="term" data-t="visochin">височинни пояси</button>. Различното <b>изложение на склоновете</b> (към океана или към вътрешността) също създава разнообразие.</p>
+    <p>В <b>северната част</b> на Кордилерите отдолу нагоре се редуват <b>иглолистни гори</b>, <b>планинска тундра</b> и <b>планински ледници</b>, спускащи се до <b>1000 м</b> надморска височина.</p>
+    <p>На <b>юг</b>, в субтропичния пояс, във височина се редуват <b>вечнозелени твърдолистни гори и храсти</b>, <b>широколистни и смесени гори</b>, <b>планински ливади</b> на височина над <b>3000 м</b>.</p>
+    <p>Природното разнообразие се опазва в <b>резервати и национални паркове</b>. Най-известен от тях е <b>Йелоустоунският национален парк</b>, създаден още през <b>1872 г.</b></p>
+  </div>
+  <h3 style="margin-top:14px">⛰️ Разрез на Кордилерите</h3>
+  <p style="font-size:.95rem;margin-top:0">Превключи <b>север</b> и <b>юг</b> и докосни височинните пояси. Разгледай и шестте за значка.</p>
+  <div class="sbtns two" id="cdTabs"><button data-r="n" class="act">Север</button><button data-r="s">Юг (субтропичен пояс)</button></div>
+  <div class="scalebox"><svg id="svgCd" viewBox="0 0 360 250" role="img" aria-label="Разрез на планина с височинни пояси на север и на юг"></svg></div>
+  <div class="infobox" id="cdInfo"><h3>Докосни пояс</h3><p style="margin:0">Тук ще се появи обяснение.</p></div>
+  <p class="note">Схемата е опростена. По учебника са дадени само височините 1000 м (ледниците слизат до там) и над 3000 м (ливадите); границите между поясите са условни.</p>
+  <button class="btn readbtn" data-done="s4" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ЙЕЛОУСТОУН ===== -->
+<section class="card lib" id="yell">
+  <div class="dossier-tag">📚 ЗАДАЧА 5 ОТ УЧЕБНИКА · МИНИ-ДОСИЕ</div>
+  <h2>Национален парк „Йелоустоун“</h2>
+  <div class="row"><button class="btn ghost small listen" data-read="yell-text">🔊 Чуй</button></div>
+  <div id="yell-text">
+    <ol class="sum" style="margin-top:0">
+      <li><b>Година:</b> паркът е създаден през <b>1872 г.</b> (по учебника). Смята се за <b>първия национален парк</b> в света.</li>
+      <li><b>Къде е:</b> в Скалистите планини на САЩ — главно в щата <b>Уайоминг</b>, но и в <b>Монтана</b> и <b>Айдахо</b>.</li>
+      <li><b>Гейзери и горещи извори:</b> паркът е известен с <b>гейзерите</b> и цветните <b>горещи езера</b>, като на снимката.</li>
+      <li><b>Вулканичен произход:</b> парковете лежат върху огромна <b>вулканична калдера</b>. Затова земята отдолу е гореща и топли водите.</li>
+      <li><b>Животни:</b> <b>бизони</b> (най-голямото стадо на обществена земя в САЩ), мечки <b>гризли</b>, <b>вълци</b> и <b>елени вапити</b>.</li>
+    </ol>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/severna-amerika-zona-prismatic.jpg" alt="Горещо езеро с оранжеви, жълти и сини цветове">
+      <figcaption>Горещо езеро Гранд Призматик в Йелоустоун — цветовете идват от микроорганизми във водата.<small>Автор: Jim Peaco, National Park Service · лиценз: Public domain · <a href="https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:14px">🖼️ План за постер — 5 точки</h3>
+  <p style="font-size:.95rem;margin-top:0">Отбелязвай какво вече си подготвил.</p>
+  <div class="chips" id="posterChips"></div>
+  <button class="btn readbtn" data-done="yell" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ПЪТЕШЕСТВИЕ ===== -->
+<section class="card" id="trip">
+  <div class="dossier-tag">🧳 ЗАДАЧА 4 ОТ УЧЕБНИКА · ИГРА</div>
+  <h2>Мислено пътешествие</h2>
+  <p>Тръгваш от <b>ледените пустини</b> и стигаш на юг до <b>влажните тропични гори</b>. На всяка спирка има въпроси и кратко обобщение. В края получаваш <b>бордови дневник</b> за домашното.</p>
+  <div id="tripArea"></div>
+</section>
+
+<!-- ===== СРАВНЕНИЕ ===== -->
+<section class="card" id="cmp">
+  <div class="dossier-tag">⚖️ ЗАДАЧА 2 ОТ УЧЕБНИКА</div>
+  <h2>Северна и Южна Америка: прилика или разлика?</h2>
+  <p>Докосни ред. Отвори <b>всичките 5</b>, за да получиш значка.</p>
+  <div class="cmpl" id="cmpList"></div>
+</section>
+
+<!-- ===== РОЛЯ ===== -->
+<section class="card" id="role">
+  <div class="dossier-tag">🎭 РОЛЯ</div>
+  <h2>Избери роля</h2>
+  <div class="chips" id="roleChips"></div>
+  <p id="roleIntro"></p>
+  <textarea class="ans" id="rl1" rows="2" aria-label="Изречение 1"></textarea>
+  <textarea class="ans" id="rl2" rows="2" aria-label="Изречение 2"></textarea>
+  <textarea class="ans" id="rl3" rows="2" aria-label="Изречение 3"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn small" id="roleDone" disabled>Изпрати доклада</button></div>
+  <div class="fb" id="roleFb"></div>
+</section>
+
+<!-- ===== ТВОРЧЕСКА ЗАДАЧА ===== -->
+<section class="card" id="draw">
+  <div class="dossier-tag">🎨 ТВОРЧЕСКА ЗАДАЧА</div>
+  <h2>Направи на хартия</h2>
+  <p>Избери <b>едно</b>:</p>
+  <ul style="margin:.3em 0 .6em">
+    <li><b>постер за Йелоустоун</b> по плана с 5 точки;</li>
+    <li><b>рисунка на животно от тундрата</b> (например карибу, полярна лисица или хермелин) и надпис къде живее.</li>
+  </ul>
+  <button class="btn ghost readbtn" data-done="draw" data-xp="10">✓ Направих го · +10 XP</button>
+</section>
+
+<!-- ===== ЗНАЕШ ЛИ ===== -->
+<section class="card" id="dyk">
+  <div class="dossier-tag">💡 ЗНАЕШ ЛИ, ЧЕ…</div>
+  <h2>Тайни от архива</h2>
+  <div class="dyk" id="dyk-text">
+    <div data-i="🏝️">Гренландия значи „зелена земя“. Според староисландските саги името е дадено от викинга Ерик Червения, който искал да привлече заселници. Около 80% от острова е покрит с лед.</div>
+    <div data-i="🐻‍❄️">Бялата мечка е най-едрата от всички мечки и най-големият сухоземен хищник. Гризли е по-дребна, но е най-едрият хищник в горите на континента.</div>
+    <div data-i="🌱">През лятото тундрата е „подгизнала“: горният слой на вечната замръзналост се топи, а отдолу замръзналият слой не пропуска водата.</div>
+    <div data-i="🦬">В Йелоустоун живее най-голямото стадо бизони на обществена земя в САЩ. Паркът е в Уайоминг, Монтана и Айдахо.</div>
+    <div data-i="🦨">Скунксът е дребен хищник от смесените гори. Когато го заплашат, той отделя неприятна миризма.</div>
+  </div>
+  <button class="btn readbtn" data-done="dyk" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ENGLISH ===== -->
+<section class="card" id="eng">
+  <div class="dossier-tag">🇬🇧 ENGLISH CORNER</div>
+  <h2>Words of the day</h2>
+  <p style="font-size:.95rem">Докосни 🔊, за да чуеш думата и изречението.</p>
+  <div class="vocab" id="vocabEn"></div>
+  <div class="hola" style="margin-top:18px">
+    <h3 style="color:#B0452E">¡Hola! 🇪🇸 Бонус на испански</h3>
+    <p style="font-size:.95rem;margin-top:0">Няколко думи за природата.</p>
+    <div class="vocab" id="vocabEs"></div>
+  </div>
+</section>
+
+<!-- ===== SELF-CHECK ===== -->
+<section class="card" id="selfcheck">
+  <div class="dossier-tag">✍️ ПРОВЕРИ СЕ САМ</div>
+  <h2>Отговори с думи</h2>
+  <p style="font-size:.95rem">Напиши кратък отговор, после натисни „Готово“, за да видиш примерен отговор, и сам се оцени.</p>
+  <div id="scList"></div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="card" id="quiz">
+  <div class="dossier-tag">🎯 ПРОВЕРИ СЕ</div>
+  <h2>Изпитът на детектива</h2>
+  <p>3 нива по 3 въпроса. Всяко ниво отключва следващото. Грешните въпроси се връщат в края на нивото.</p>
+  <div class="pathwrap"><div class="path" id="path">
+    <button class="node" data-lvl="0">1<span>Новобранец</span></button>
+    <button class="node" data-lvl="1" disabled>2<span>Следовател</span></button>
+    <button class="node" data-lvl="2" disabled>3<span>Експерт</span></button>
+  </div></div>
+  <div id="qArea"></div>
+
+  <h3 style="margin-top:18px">🃏 Флашкарти</h3>
+  <p style="font-size:.95rem;margin-top:0">Докосни картата, за да я обърнеш.</p>
+  <div class="flash" id="flash"><div class="flash-in"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
+  <div class="row"><button class="btn ghost small" id="fPrev">← Назад</button><span id="fNum" style="flex:1;text-align:center;color:var(--muted)"></span><button class="btn ghost small" id="fNext">Напред →</button></div>
+</section>
+
+<!-- ===== REVEAL ===== -->
+<section class="card reveal" id="reveal">
+  <div class="dossier-tag">🔓 РАЗКРИВАНЕ</div>
+  <h2>Защо остров, покрит с лед, се казва „зелена земя“?</h2>
+  <p id="revealLock">Събери 4-те улики, за да отключиш разкриването.</p>
+  <div id="revealBody" style="display:none;text-align:left">
+    <p>Погледни уликите. Какво обяснява името?</p>
+    <div class="opts" id="suspects"></div>
+    <div class="fb" id="revealFb"></div>
+  </div>
+  <div class="stamp" id="stamp">РАЗКРИТО</div>
+  <h3 style="margin-top:14px">Твоите значки</h3>
+  <div class="badges" id="badges"></div>
+  <p id="finalXp" style="margin-top:12px;font-family:var(--head);font-weight:700;color:var(--teal)"></p>
+  <div class="partnav"><a class="btn amber" href="geografiya-6-urok-14-prirodni-zoni-1.html" style="text-decoration:none;display:inline-flex;align-items:center">← Към част 1</a><a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Всички уроци</a></div>
+</section>
+
+<!-- ===== ЗАПОМНИ ===== -->
+<section class="card" id="sum">
+  <div class="dossier-tag">📌 ЗАПОМНИ</div>
+  <h2>Най-важното от част 2</h2>
+  <div class="row" style="margin-bottom:8px"><button class="btn ghost small listen" data-read="sumList">🔊 Чуй</button></div>
+  <ol class="sum" id="sumList">
+    <li><b>Защо има много зони:</b> разнообразният климат. На север (равнинен релеф) зоните са ивици по паралелите; в средните и южните части се редуват от запад на изток.</li>
+    <li><b>Гори в умерения пояс:</b> около 1/3 от площта. Мразовита зима, горещо лято. На изток (по-топла зима) — широколистни и смесени гори около Големите езера, Апалачите и атлантическото крайбрежие; клен, кестен, бук, дъб, топола; кафяви горски почви. Елен, сива лисица, норка, енот, скункс.</li>
+    <li><b>Тайга:</b> иглолистни гори на север от Големите езера — почти непрекъснат пояс от Тихия до Атлантическия океан. Прохладно лято, студена снежна зима. Смърч, бор, дъгласка ела. По тихоокеанското крайбрежие — дъждовни иглолистни гори. Лос, елен, мечки, пума, бобър, видра, гризли (най-едрият хищник в горите). Дърводобив и дървообработване.</li>
+    <li><b>Тундра:</b> от п-ов Аляска до п-ов Лабрадор. Студен субарктичен климат, снежна покривка 8–10 месеца, вечно замръзнали почви, през лятото се размразява само повърхността — блата. Ниски храсти, мъхове и лишеи. Карибу, хермелин, полярна лисица, полярен заек, полярен вълк. Полезни изкопаеми.</li>
+    <li><b>Ледени пустини:</b> островите на Северноамериканския архипелаг и Гренландия. Арктичен климат, вечен лед; в Гренландия — 1,6 млн. кв. км. Името „зелена земя“ — през лятото бреговете позеленяват. Бяла мечка, мускусен бик.</li>
+    <li><b>Планинска област:</b> Кордилерите и високите части на Апалачите. Височинни пояси. Север: иглолистни гори → планинска тундра → ледници (до 1000 м). Юг: твърдолистни гори и храсти → широколистни и смесени гори → планински ливади над 3000 м.</li>
+    <li><b>Йелоустоун:</b> най-известният национален парк, създаден през 1872 г.</li>
+  </ol>
+  <details>
+    <summary>📄 Текст за копиране (Google Docs / печат)</summary>
+    <textarea class="plain" id="plain" readonly></textarea>
+    <button class="btn small" id="copyBtn" style="margin-top:8px">📋 Копирай текста</button>
+  </details>
+</section>
+
+<!-- ===== ЗА РОДИТЕЛЯ ===== -->
+<section class="card" id="parent">
+  <details>
+    <summary>👤 За родителя: какво е добавено, проверки и източници</summary>
+    <p style="font-size:.92rem"><b>Извън учебника</b> в тази част са добавени: разрезът на Кордилерите с превключване север/юг (границите между поясите са условни); схемата за вечно замръзналата почва; мисленото пътешествие (задача 4) с бордови дневник; таблицата за сравнение със Северна и Южна Америка (задача 2); мини-досието за „Йелоустоун“ и планът за постер (задача 5); ролите; творческата задача; „Знаеш ли, че…“; English corner и ¡Hola!; тестът и флашкартите; „Случаят на деня“.</p>
+    <p style="font-size:.88rem"><b>Числата от учебника остават водещи</b> (по тях се пита в клас). Проверка към днес:</p>
+    <ul class="src">
+      <li><b>Гризли — разминаване с учебника:</b> учебникът го нарича „най-големият хищник в континента“. Справките (Guinness, Discover Wildlife, HowStuffWorks) сочат <b>бялата мечка</b> като най-голям сухоземен хищник и най-едра мечка; Kodiak (подвид на кафявата мечка) се доближава до нея, а гризли е по-дребна. Затова в урока пише „най-едрият хищник <i>в горите</i> на континента“ и е добавена бележка за бялата мечка.</li>
+      <li><b>Гренландия — 1,6 млн. кв. км (учебник):</b> следвано. Справките дават по-голяма стойност за ледения щит: USGS — около 1,74 млн. кв. км, NASA — около 1,7 млн. кв. км, т.е. около 80% от острова. Разликата вероятно е от годината и метода на измерване.</li>
+      <li><b>„Зелена земя“:</b> по староисландските саги името е дадено от Ерик Червения, за да привлече заселници; Snopes и National Geographic потвърждават, че е „маркетингово“ име. Учебникът обяснява името със зеленеещите през лятото брегове. И двете обяснения са дадени, фактът за Ерик е извън учебника.</li>
+      <li><b>Вечно замръзнали почви и блата:</b> учебникът го твърди; допълнението, че замръзналият слой не пропуска водата, е общо познание (виж NOAA Climate.gov — активен слой на вечната замръзналост).</li>
+      <li><b>Височините 1000 м и 3000 м (учебник):</b> не проверих отделно. Други височини на разреза не са цитирани, а границите са условни.</li>
+      <li><b>Йелоустоун — 1872 г.:</b> официалната дата е 1 март 1872 г. („първият национален парк“ в света е твърдение, което понякога се оспорва). Паркът е в Уайоминг, Монтана и Айдахо; най-голямото стадо бизони на обществена земя в САЩ, гризли и вълци са по NPS. За калдерата източниците се различават по размери и по името „супервулкан“, затова урокът казва само „вулканична калдера“.</li>
+      <li><b>Горите в умерения пояс — „около 1/3 от площта“, снежна покривка 8–10 месеца:</b> следвано по учебника, не проверявано отделно.</li>
+      <li><b>Сравнението със Северна и Южна Америка:</b> обобщено по уроци 5–6 от този сайт и по учебника; текстовете са кратки и опростени.</li>
+      <li><b>Снимките:</b> авторът, лицензът и връзката са под всяка снимка. Лосът е в Британска Колумбия (Канада), гризлито и карибуто са от Аляска, мускусният бик е в Аляска. Бялата мечка е снимана на Свалбард (Норвегия), а не в Северна Америка — видът е същият; кленът е захарен клен (<i>Acer saccharum</i>); бобърът е в парк, не на свобода.</li>
+    </ul>
+    <ul class="src">
+      <li><a href="https://www.guinnessworldrecords.com/world-records/largest-carnivore-on-land" target="_blank" rel="noopener">Guinness: Largest carnivore on land</a> · <a href="https://www.discoverwildlife.com/animal-facts/mammals/worlds-biggest-bears" target="_blank" rel="noopener">Discover Wildlife: World's biggest bears</a> · <a href="https://animals.howstuffworks.com/mammals/polar-bear-vs-grizzly-bear.htm" target="_blank" rel="noopener">HowStuffWorks: Polar bear vs grizzly</a></li>
+      <li><a href="https://climate.nasa.gov/giv-about-greenland/" target="_blank" rel="noopener">NASA: About Greenland</a> · <a href="https://www.usgs.gov/publications/glaciers-greenland" target="_blank" rel="noopener">USGS: Glaciers of Greenland</a> · <a href="https://www.snopes.com/fact-check/greenland-called-green-land/" target="_blank" rel="noopener">Snopes: Greenland</a> · <a href="https://www.nationalgeographic.com/science/article/iceland-greenland-name-swap" target="_blank" rel="noopener">National Geographic: Iceland and Greenland names</a></li>
+      <li><a href="https://toolkit.climate.gov/permafrost-and-arctic-landscapes" target="_blank" rel="noopener">NOAA: Permafrost and Arctic Landscapes</a></li>
+      <li><a href="https://www.nps.gov/yell/learn/nature/mammals.htm" target="_blank" rel="noopener">NPS Yellowstone: Mammals</a> · <a href="https://www.nps.gov/yell/learn/nature/volcano.htm" target="_blank" rel="noopener">NPS Yellowstone: Volcano</a> · <a href="https://www.mentalfloss.com/article/66268/15-things-you-might-not-know-about-yellowstone-national-park" target="_blank" rel="noopener">Mental Floss: Yellowstone</a></li>
+      <li>Снимките са от <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Контурите на сушата са от <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (обществено достояние).</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+
+
+<div class="audiobar" id="audiobar">
+  <div class="audiobar-in">
+    <button class="btn small" id="aPause">⏸</button>
+    <button class="btn ghost small" id="aStop">⏹</button>
+    <span class="t" id="aText">Чета…</span>
+    <select id="aRate" aria-label="Скорост"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><h3 id="sheetT"></h3><p id="sheetD" style="margin:0 0 12px"></p><button class="btn ghost small" id="sheetClose">Разбрах</button></div>
+
+<script>
+(function(){
+"use strict";
+var CFG={};
+CFG.key='geo6-urok15-v1';
+CFG.reads=['s1','s2','s3','s4','yell','dyk','draw'];
+CFG.progBadges=['mapper','frost','cordillera','traveler','compare','poster','role'];
+CFG.clueFor={s3:1,dyk:4};
+CFG.active=['tem','tai','tun','ice','mnt'];
+CFG.levelNames=['Новобранец','Следовател','Експерт'];
+CFG.revealHint='Прочети досие №3 (Ледени пустини), докосни ледените пустини на картата, мини първата спирка на пътешествието и прочети „Знаеш ли, че…“.';
+CFG.badges=[
+  {id:'detective',ic:'🕵️',n:'Детектив',d:'Прочети всички досиета'},
+  {id:'mapper',ic:'🗺️',n:'Картограф',d:'Разгледай петте активни области на картата'},
+  {id:'frost',ic:'🧊',n:'Мерзлотовед',d:'Виж почвата през зимата и през лятото'},
+  {id:'cordillera',ic:'⛰️',n:'Алпинист',d:'Разгледай и шестте височинни пояса на Кордилерите'},
+  {id:'traveler',ic:'🧳',n:'Пътешественик',d:'Завърши мисленото пътешествие и вземи бордовия дневник'},
+  {id:'compare',ic:'⚖️',n:'Сравнител',d:'Отвори и петте реда на сравнението със Северна и Южна Америка'},
+  {id:'poster',ic:'🖼️',n:'Постерист',d:'Отбележи петте точки от плана за постер'},
+  {id:'role',ic:'🎭',n:'Експерт на терен',d:'Изпрати доклада си в избраната роля'},
+  {id:'polyglot',ic:'💬',n:'Полиглот',d:'Чуй 5 думи'},
+  {id:'chief',ic:'👑',n:'Главен детектив',d:'Поне 7 от 9 верни от първи опит'},
+  {id:'solved',ic:'🔓',n:'Случаят е разкрит',d:'Разреши случая на деня'}
+];
+CFG.clues={
+  1:'Гренландия е покрита с вечен лед. Ледената покривка там е най-голямата в континента — 1,6 млн. кв. км.',
+  2:'Бреговете на острова са силно разчленени от спускащите се ледници.',
+  3:'През лятото бреговете на Гренландия позеленяват от свежи треви.',
+  4:'Според преданията името е дадено, за да привлече заселници — „зелена земя“ звучи по-добре от „ледена земя“.'
+};
+CFG.glossary={
+  kafyavi:['Кафяви горски почви','Плодородни почви под широколистните и смесените гори в умерения пояс.'],
+  tayga:['Тайга','Обширни иглолистни гори (смърч, бор, дъгласка ела) в северната част на умерения пояс. Образуват почти непрекъснат пояс от Тихия до Атлантическия океан.'],
+  dyzhdovni:['Дъждовни иглолистни гори','Иглолистни гори по тихоокеанското крайбрежие. Растат при обилни валежи.'],
+  grizli:['Гризли','Голяма мечка от Северна Америка — подвид на кафявата мечка. Най-едрият хищник в горите на континента. Бялата мечка е още по-едра.'],
+  tundra:['Тундра','Безлесна зона на север от тайгата. Студен климат, вечно замръзнали почви, мъхове, лишеи и ниски храсти.'],
+  vechno:['Вечно замръзнали почви','Почви, които остават замръзнали през цялата година. През лятото се размразява само повърхността им.'],
+  visochin:['Височинни пояси','Редуване на растителни пояси по склона на планината — на всяка височина климатът е различен.']
+};
+CFG.EN=[['forest','Гора','The forest is cold and green.'],['taiga','Тайга','The taiga has many pine trees.'],['tundra','Тундра','The tundra is cold and windy.'],['ice','Лед','Greenland is covered with ice.'],['bear','Мечка','The polar bear hunts in the Arctic Ocean.'],['deer','Елен','A deer lives in the forest.'],['park','Парк','Yellowstone is a national park.'],['wood','Дървесина','Wood comes from the taiga.']];
+CFG.ES=[['el bosque','гора'],['el hielo','лед'],['el oso','мечка'],['el parque','парк'],['la montaña','планина']];
+CFG.SC=[
+  {q:'Сравни природните зони в Северна и Южна Америка. Какви сходства и различия откриваш? (задача 2)',a:'**Сходства:** **влажни тропични гори**, **пустини** край Тихия океан (студени течения) и **планини** с **височинни пояси**. **Разлики:** в Северна Америка има **прерии, тайга, тундра и ледени пустини**, а в Южна — големи **савани**, **пампа** и обширна **селва**.'},
+  {q:'Защо през лятото в тундрата се образуват блата?',a:'Почвите са **вечно замръзнали**. През краткото лято се размразява само **повърхността**, а отдолу остава замръзнал слой. Затова се образуват **обширни блата**.'},
+  {q:'Защо Гренландия се нарича „зелена земя“?',a:'Повърхността е покрита с **вечен лед**, но през лятото **бреговете позеленяват от свежи треви** — оттам идва името на острова.'}
+];
+CFG.LV=[
+ [{q:'Колко месеца се задържа снежната покривка в тундрата?',o:['8–10 месеца','1–2 месеца','12 месеца'],a:0,e:'В тундрата снежната покривка се задържа 8–10 месеца.'},
+  {q:'Как се наричат обширните иглолистни гори на север от Големите езера?',o:['Тайга','Прерии','Савана'],a:0,e:'Тайгата образува почти непрекъснат пояс от Тихия до Атлантическия океан.'},
+  {q:'Какво е характерно за почвите в тундрата?',o:['Вечно замръзнали са','Плодородни черноземи','Червени и жълтоземни'],a:0,e:'През краткото лято се размразява само повърхността им и се образуват блата.'}],
+ [{q:'Каква е площта на ледената покривка в Гренландия?',o:['1,6 млн. кв. км','16 хил. кв. км','160 млн. кв. км'],a:0,e:'Най-голяма е ледената покривка в Гренландия — 1,6 млн. кв. км.'},
+  {q:'Кое животно е типично за ледените пустини и ловува във водите на Арктичния океан?',o:['Бялата мечка','Бизонът','Койотът'],a:0,e:'Бялата мечка е типичният представител на ледените пустини. Мускусният бик е другият характерен вид.'},
+  {q:'Кое е вярно за мечката гризли?',o:['Най-едрият хищник в горите на континента; бялата мечка е по-едра','Най-голямата мечка на Земята — по-голяма от бялата','Живее на ледените пустини и ловува тюлени'],a:0,e:'Учебникът нарича гризли най-големия хищник в континента, но по-точно е: най-едрият хищник в горите. Най-едра е бялата мечка.'}],
+ [{q:'До каква надморска височина се спускат планинските ледници в северната част на Кордилерите?',o:['До 1000 м','До 3000 м','До 100 м'],a:0,e:'На север иглолистни гори, планинска тундра и планински ледници, спускащи се до 1000 м.'},
+  {q:'На каква височина на юг (в субтропичния пояс) са планинските ливади?',o:['Над 3000 м','Под 500 м','На около 1000 м'],a:0,e:'Планинските ливади на юг са на височина над 3000 м.'},
+  {q:'Кога е създаден националният парк „Йелоустоун“?',o:['През 1872 г.','През 1972 г.','През 1472 г.'],a:0,e:'Най-известният национален парк е създаден още през 1872 г.'}]
+];
+CFG.FC=[
+ ['Тайга','Обширни иглолистни гори на север от Големите езера — почти непрекъснат пояс от Тихия до Атлантическия океан.'],
+ ['Тундра','Зона от п-ов Аляска до п-ов Лабрадор. Студен субарктичен климат. Снежна покривка 8–10 месеца.'],
+ ['Вечно замръзнали почви','През лятото се размразява само повърхността — образуват се блата.'],
+ ['Дъждовни иглолистни гори','Иглолистни гори по тихоокеанското крайбрежие — растат при обилни валежи.'],
+ ['Гризли','Най-едрият хищник в горите на континента (бялата мечка е по-едра).'],
+ ['Карибу','Северен елен, типичен за тундрата.'],
+ ['Мускусен бик','Типичен за ледените пустини. Дебелата козина го пази от ледените ветрове.'],
+ ['1,6 млн. кв. км','Площта на ледената покривка в Гренландия.'],
+ ['Йелоустоун — 1872 г.','Най-известният национален парк в Северна Америка, създаден още през 1872 г.'],
+ ['Планинска област','Кордилерите и високите части на Апалачите. Различни височинни пояси.'],
+ ['Север на Кордилерите','Иглолистни гори → планинска тундра → планински ледници (до 1000 м).'],
+ ['Юг на Кордилерите','Твърдолистни гори и храсти → широколистни и смесени гори → планински ливади (над 3000 м).']
+];
+CFG.SUS=[
+ {t:'През лятото бреговете позеленяват от свежи треви — затова го наричат „зелена земя“, макар по-голямата част от острова да е покрита с вечен лед',ok:1,e:'Точно така! Гренландия е покрита с вечен лед, но през лятото бреговете позеленяват от свежи треви. Според преданията името е и примамливо за заселниците.'},
+ {t:'Целият остров е покрит с гъсти зелени гори',ok:0,e:'Не. Повърхността е покрита с вечен лед (1,6 млн. кв. км). Зелено има само по бреговете през лятото.'},
+ {t:'Името е грешка и няма връзка с острова',ok:0,e:'Не съвсем. Името има обяснение: през лятото бреговете позеленяват, а според преданията е и примамливо име за заселниците.'},
+ {t:'Ледът на острова е зелен на цвят',ok:0,e:'Не. Ледът не е зелен. Зелените са свежите треви по бреговете през лятото.'}
+];
+CFG.plainTitle='Урок 14–15, част 2. Природни зони на Северна Америка: тайга, тундра и ледени пустини';
+CFG.plainTerms='кафяви горски почви, тайга, дъждовни иглолистни гори, гризли, тундра, вечно замръзнали почви, височинни пояси';
+
+/* ================= ВЕЧНО ЗАМРЪЗНАЛА ПОЧВА ================= */
+var PF={
+ w:['❄ Зима','Снежната покривка се задържа <b>8–10 месеца</b>. Почвите са <b>вечно замръзнали</b> — замръзнала е цялата почва.'],
+ s:['☀ Лято','През краткото лято <b>само повърхността</b> се размразява. Замръзналият слой под нея не пропуска водата надолу и тогава се образуват <b>обширни блата</b>. <i>(Обяснението защо водата остава горе е извън учебника.)</i>']
+};
+function drawPf(sea){
+  var w=sea==='w',s='<rect width="360" height="210" fill="'+(w?'#DDE8F0':'#CFE6EE')+'"/>';
+  if(!w)s+='<circle cx="312" cy="34" r="18" fill="#F8D45A"/>';
+  if(w){
+    s+='<rect x="0" y="72" width="360" height="130" fill="#9FB4C4"/><path d="M0 72Q30 52 60 66T120 62T180 68T240 60T300 66T360 62V80H0Z" fill="#fff"/>';
+    [[40,110],[110,140],[190,115],[260,150],[320,120],[70,170],[220,180]].forEach(function(p){s+='<path d="M'+p[0]+' '+p[1]+'l8 0M'+(p[0]+4)+' '+(p[1]-5)+'l0 10" stroke="#fff" stroke-width="1.6"/>'});
+    s+='<text x="180" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#1F3A55">вечно замръзнала почва</text><text x="180" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#1F3A55">снежна покривка</text>';
+  }else{
+    s+='<rect x="0" y="72" width="360" height="130" fill="#9FB4C4"/><rect x="0" y="72" width="360" height="34" fill="#7A5C3E"/>';
+    [[50,72],[170,72],[270,72]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="34" ry="7" fill="#6FB1D8"/>'});
+    for(var x=10;x<350;x+=18)s+='<path d="M'+x+' 72l-2 -7M'+x+' 72l3 -8" stroke="#5E9E54" stroke-width="1.6"/>';
+    [50,170,270].forEach(function(x){s+='<path d="M'+x+' 80V102" stroke="#1F4E86" stroke-width="2.4"/><path d="M'+(x-6)+' 96L'+x+' 104L'+(x+6)+' 96" fill="none" stroke="#1F4E86" stroke-width="2.4"/><text x="'+x+'" y="62" text-anchor="middle" font-size="9" fill="#1F4E86" font-weight="800">блато</text>'});
+    s+='<line x1="0" x2="360" y1="106" y2="106" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    s+='<text x="180" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">размразена повърхност</text><text x="180" y="156" text-anchor="middle" font-size="15" font-weight="800" fill="#1F3A55">вечно замръзнала почва</text>';
+  }
+  $('#svgPf').innerHTML=s;
+}
+function setPf(sea){
+  $$('#pfTabs button').forEach(function(b){b.classList.toggle('act',b.getAttribute('data-s')===sea)});
+  drawPf(sea);var p=PF[sea];$('#pfInfo').innerHTML='<h3>'+p[0]+'</h3><p style="margin:0">'+p[1]+'</p>';
+  seenMark('pf',sea,3);markPf();
+  if(allSeen('pf',['w','s']))award('frost');
+}
+function markPf(){var s=S.x.pf||{};$$('#pfTabs button').forEach(function(b){b.classList.toggle('seen',!!s[b.getAttribute('data-s')])})}
+function initPf(){drawPf('w');$$('#pfTabs button').forEach(function(b){b.addEventListener('click',function(){setPf(b.getAttribute('data-s'))})})}
+
+/* ================= РАЗРЕЗ НА КОРДИЛЕРИТЕ ================= */
+var CDB={
+ n1:['Иглолистни гори','На север в подножието на Кордилерите растат <b>иглолистни гори</b>.','#2D6A5A',176,220],
+ n2:['Планинска тундра','Над горите е <b>планинска тундра</b> — като тундрата в далечния север: студено, ниска растителност.','#B7C6A4',140,176],
+ n3:['Планински ледници','Най-горе са <b>планинските ледници</b>. На север те <b>се спускат до 1000 м</b> надморска височина.','#F3F8FB',40,140],
+ s1:['Вечнозелени твърдолистни гори и храсти','На <b>юг</b>, в субтропичния пояс, най-отдолу са <b>вечнозелени твърдолистни гори и храсти</b>.','#A8B94B',172,220],
+ s2:['Широколистни и смесени гори','По-нагоре се редуват <b>широколистни и смесени гори</b>.','#78B65C',85,172],
+ s3:['Планински ливади','Най-горе са <b>планинските ливади</b> — на височина <b>над 3000 м</b>.','#8FD08A',40,85]
+};
+var cdReg='n',cdSel='';
+function drawCd(){
+  var north=cdReg==='n',ks=north?['n1','n2','n3']:['s1','s2','s3'];
+  var poly='M10 220L70 150L100 165L140 95L180 40L215 85L250 70L300 150L350 220Z';
+  var s='<defs><clipPath id="mtClip"><path d="'+poly+'"/></clipPath></defs><rect width="360" height="250" fill="#CFE6EE"/>';
+  s+='<g clip-path="url(#mtClip)">';
+  ks.forEach(function(k){var b=CDB[k];s+='<rect class="cb" data-b="'+k+'" x="0" y="'+b[3]+'" width="360" height="'+(b[4]-b[3])+'" fill="'+b[2]+'" style="cursor:pointer"'+(cdSel===k?' stroke="#F2A541" stroke-width="3"':'')+'/>'});
+  if(north)s+='<path class="cb" data-b="n3" d="M150 140L158 176L174 176L178 140Z" fill="#F3F8FB" stroke="#9FC3D6" stroke-width="1" style="cursor:pointer"/>';
+  s+='</g><path d="'+poly+'" fill="none" stroke="#3A2E1A" stroke-width="2" pointer-events="none"/>';
+  [0,1000,2000,3000,4000].forEach(function(h){var y=220-h*0.045,em=h===1000||h===3000;s+='<line x1="46" x2="350" y1="'+y+'" y2="'+y+'" stroke="'+(em?'#8F3B1B':'#3A2E1A')+'" stroke-width="'+(em?1.6:.6)+'" stroke-dasharray="'+(em?'6 4':'2 4')+'" opacity="'+(em?.9:.4)+'" pointer-events="none"/><text x="42" y="'+(y+4)+'" text-anchor="end" font-size="10" '+(em?'font-weight="800" fill="#8F3B1B"':'fill="#5B6870"')+'>'+h+'</text>'});
+  s+='<text x="6" y="14" font-size="10" fill="#5B6870">м н.в.</text>';
+  s+=north?'<text x="352" y="170" text-anchor="end" font-size="10" font-weight="800" fill="#8F3B1B" pointer-events="none">ледниците слизат до 1000 м</text>':'<text x="352" y="80" text-anchor="end" font-size="10" font-weight="800" fill="#8F3B1B" pointer-events="none">ливади над 3000 м</text>';
+  s+='<text x="50" y="244" font-size="10" fill="#1F4E86" font-weight="700">← към океана</text><text x="350" y="244" text-anchor="end" font-size="10" fill="#8A5300" font-weight="700">към вътрешността →</text>';
+  ks.forEach(function(k){var b=CDB[k],y=(b[3]+b[4])/2+4;s+='<text x="'+(k==='n2'?232:k==='n3'?180:180)+'" y="'+(k==='n3'?y-20:y)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+(k==='n1'?'#fff':'#1F2A30')+'" pointer-events="none" paint-order="stroke" stroke="'+(k==='n1'?'none':'rgba(255,255,255,.6)')+'" stroke-width="2">'+(k==='n1'?'иглолистни':k==='n2'?'тундра':k==='n3'?'планински ледници':k==='s1'?'твърдолистни':k==='s2'?'широколист. и смесени':'ливади')+'</text>'});
+  $('#svgCd').innerHTML=s;
+  $$('#svgCd .cb').forEach(function(r){r.addEventListener('click',function(){pickCd(r.getAttribute('data-b'))})});
+}
+function pickCd(k){
+  cdSel=k;var b=CDB[k];drawCd();
+  $('#cdInfo').innerHTML='<h3>'+b[0]+'</h3><p style="margin:0">'+b[1]+'</p>';
+  seenMark('cd',k,3);markCd();
+  if(allSeen('cd',Object.keys(CDB)))award('cordillera');
+}
+function markCd(){var s=S.x.cd||{};['n','s'].forEach(function(r){var all=Object.keys(CDB).filter(function(k){return k.charAt(0)===r}).every(function(k){return s[k]});$$('#cdTabs button[data-r="'+r+'"]').forEach(function(b){b.classList.toggle('seen',all)})})}
+function setCd(r){
+  cdReg=r;cdSel='';$$('#cdTabs button').forEach(function(b){b.classList.toggle('act',b.getAttribute('data-r')===r)});
+  drawCd();$('#cdInfo').innerHTML='<h3>'+(r==='n'?'Север':'Юг (субтропичен пояс)')+'</h3><p style="margin:0">Докосни пояс. Различното <b>изложение на склоновете</b> (към океана или към вътрешността) също създава разнообразие във височинните пояси.</p>';
+}
+function initCd(){drawCd();$$('#cdTabs button').forEach(function(b){b.addEventListener('click',function(){setCd(b.getAttribute('data-r'))})})}
+
+/* ================= ПЛАН ЗА ПОСТЕР ================= */
+var POSTER=['1 · Къде е и кога е създаден (1872 г.)','2 · Гейзери и горещи езера','3 · Вулканична калдера','4 · Животни: бизон, гризли, вълк','5 · Защо се пази'];
+function initPoster(){
+  $('#posterChips').innerHTML=POSTER.map(function(p,i){return '<button class="chip" data-p="'+i+'">'+p+'</button>'}).join('');
+  $$('#posterChips .chip').forEach(function(c){c.addEventListener('click',function(){
+    var i=c.getAttribute('data-p');S.x.poster=S.x.poster||{};
+    if(S.x.poster[i]){delete S.x.poster[i];save()}else{S.x.poster[i]=1;save();addXP(2)}
+    markPoster();
+    if(Object.keys(S.x.poster).length>=5)award('poster');
+  })});
+}
+function markPoster(){var s=S.x.poster||{};$$('#posterChips .chip').forEach(function(c){c.classList.toggle('active',!!s[c.getAttribute('data-p')])})}
+
+/* ================= МИСЛЕНО ПЪТЕШЕСТВИЕ ================= */
+var TRIP=[
+ {z:'Ледени пустини',ic:'🧊',sum:'Островите на Северноамериканския архипелаг и Гренландия. Арктичен климат, вечен лед; в Гренландия — 1,6 млн. кв. км. Бяла мечка и мускусен бик.',
+  q:[{q:'Какво покрива повърхността на Гренландия?',o:['Вечен лед','Гъсти гори','Прерии'],e:'Поради арктичния климат повърхността е покрита с вечен лед.'},
+     {q:'Каква е площта на ледената покривка в Гренландия?',o:['1,6 млн. кв. км','16 хил. кв. км','160 млн. кв. км'],e:'Площта ѝ е 1,6 млн. кв. км.'}]},
+ {z:'Тундра',ic:'🦌',sum:'От п-ов Аляска до п-ов Лабрадор. Студен субарктичен климат, снежна покривка 8–10 месеца, вечно замръзнали почви, през лятото — блата. Мъхове, лишеи, карибу, полярна лисица.',
+  q:[{q:'Какво преобладава на север в тундрата?',o:['Мъхове и лишеи','Дъбове и буки','Палми'],e:'На север преобладават мъхове и лишеи.'},
+     {q:'Как е почвата в тундрата?',o:['Вечно замръзнала','Плодородна черноземна','Червена и жълтоземна'],e:'Почвите са вечно замръзнали; през лятото се размразява само повърхността.'}]},
+ {z:'Тайга',ic:'🌲',sum:'Иглолистни гори на север от Големите езера — пояс от Тихия до Атлантическия океан. Смърч, бор, дъгласка ела. Лос, мечки, бобър, гризли. Дърводобив.',
+  q:[{q:'Кои са типични дървета на тайгата?',o:['Смърч, бор, дъгласка ела','Клен, бук, дъб','Палми и махагон'],e:'В тайгата растат смърч, бор и дъгласка ела.'},
+     {q:'Защо дърветата в тайгата не страдат от недостиг на вода?',o:['Изпарението е малко','Постоянно вали проливен дъжд','Растат във вода'],e:'Изпарението е малко, а лятото е прохладно.'}]},
+ {z:'Гори в умерения пояс',ic:'🍁',sum:'Около 1/3 от площта. На изток — широколистни и смесени гори (клен, бук, дъб). Кафяви горски почви. Елен, енот, скункс.',
+  q:[{q:'Кое дърво е характерно за горите в умерения пояс?',o:['Кленът','Юката','Кактусът'],e:'Характерен дървесен вид е кленът.'},
+     {q:'Кой дребен хищник отделя неприятна миризма при заплаха?',o:['Скунксът','Койотът','Бизонът'],e:'Скунксът отделя неприятна миризма при заплаха.'}]},
+ {z:'Прерии',ic:'🦬',part1:1,sum:'Равнини със степна растителност между Кордилерите и Апалачите. Сух континентален климат. Черноземи, земеделие. Бизон, койот. (Част 1)',
+  q:[{q:'Какви са почвите в прериите?',o:['Плодородни черноземи','Вечно замръзнали','Червени и жълтоземни'],e:'Плодородните черноземи в миналото са били под висока трева; днес са земеделски земи.'}]},
+ {z:'Пустини и полупустини',ic:'🌵',part1:1,sum:'В три климатични пояса. Юка, агава, кактуси съхраняват влага. Най-добре — на п-ов Калифорния. Гризачи, гущери, кротали. (Част 1)',
+  q:[{q:'Къде са най-добре представени пустините?',o:['На полуостров Калифорния','В Гренландия','На п-ов Аляска'],e:'На полуостров Калифорния, където студеното Калифорнийско течение прави лятото прохладно и сухо.'}]},
+ {z:'Вечнозелени твърдолистни гори',ic:'🦅',part1:1,sum:'Малка част от западното крайбрежие, субтропичен климат, канелени почви. Секвоя, пума, калифорнийски кондор. (Част 1)',
+  q:[{q:'Коя е най-голямата птица на континента?',o:['Калифорнийският кондор','Колибрито','Папагалът'],e:'Най-голямата птица на континента е калифорнийският кондор.'}]},
+ {z:'Влажни тропични гори',ic:'🐆',part1:1,sum:'Най-южната и най-тясна част. Влажен тропичен климат, червени и жълтоземни почви. Палми, махагон, каучук. Ягуар, пекари, колибри. Банани, захарна тръстика, какао, кафе. (Част 1)',
+  q:[{q:'Какво се отглежда в зоната на влажните тропични гори?',o:['Банани, захарна тръстика, какао, кафе','Пшеница и слънчоглед','Картофи и ечемик'],e:'Отглеждат се банани, захарна тръстика, какаово дърво и кафе.'}]}
+];
+function tripInit(){S.x.jr=S.x.jr||{i:0,q:0,log:[],ok:0}}
+function tripText(){return 'Бордови дневник — мислено пътешествие през природните зони на Северна Америка\n\n'+S.x.jr.log.join('\n')}
+function renderTrip(){
+  var j=S.x.jr,a=$('#tripArea'),N=TRIP.length;
+  if(j.i>=N){
+    a.innerHTML='<div class="stage"><div style="text-align:center;font-size:2.4rem">🧳</div><p class="qtext" style="text-align:center">Пътешествието е завършено!</p><p>Ето твоят <b>бордови дневник</b>. Можеш да го копираш за домашното.</p><textarea class="plain" id="tripLog" readonly></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="tripCopy">📋 Копирай дневника</button><button class="btn ghost small" id="tripAgain">↺ Ново пътешествие</button></div></div>';
+    $('#tripLog').value=tripText();
+    $('#tripCopy').addEventListener('click',function(){copyText($('#tripLog'),tripText())});
+    $('#tripAgain').addEventListener('click',function(){S.x.jr={i:0,q:0,log:[],ok:0};save();renderTrip()});
+    return;
+  }
+  var T=TRIP[j.i],Q=T.q[j.q],order=shuffle([0,1,2]),used={};
+  a.innerHTML='<div class="stage"><div class="qhead"><span>Спирка '+(j.i+1)+' от '+N+'</span><span>Верни: '+j.ok+'</span></div><div class="qprog"><i style="width:'+Math.round(j.i/N*100)+'%"></i></div>'+
+   '<div class="gcard"><span style="font-size:2.2rem">'+T.ic+'</span><br>'+T.z+(T.part1?'<small>Зона от част 1 · <a href="geografiya-6-urok-14-prirodni-zoni-1.html">↗ виж пак част 1</a></small>':'<small>Въпрос '+(j.q+1)+' от '+T.q.length+'</small>')+'</div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="tFb"></div></div>';
+  $$('#tripArea .opt').forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#tFb');
+    if(i===0){
+      $$('#tripArea .opt').forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===0)x.classList.add('right')});
+      var first=!Object.keys(used).length;if(first){j.ok++;addXP(5)}else addXP(1);
+      var last=j.q>=T.q.length-1;
+      fb.className='fb ok';fb.innerHTML='<b>Вярно!</b> '+Q.e+(last?'<div class="model show" style="margin-top:10px"><div class="lbl">ОБОБЩЕНИЕ</div><p>'+T.sum+'</p></div>':'')+'<div style="margin-top:10px"><button class="btn small done" id="tNext">'+(last?(j.i>=N-1?'Получи дневника →':'Следваща спирка →'):'Следващ въпрос →')+'</button></div>';
+      $('#tNext').addEventListener('click',function(){
+        if(!last){j.q++;save();renderTrip();return}
+        j.log.push((j.i+1)+'. '+T.z+': '+T.sum);j.i++;j.q=0;save();
+        if(j.i===1)giveClue(3);
+        if(j.i>=N){award('traveler');addXP(20,'Бордовият дневник е готов!')}
+        renderTrip();$('#trip').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }else{b.classList.add('wrong');b.disabled=true;used[i]=1;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> Опитай пак.'}
+  })});
+}
+
+/* ================= СРАВНЕНИЕ: СЕВЕРНА И ЮЖНА АМЕРИКА ================= */
+var CMP=[
+ {k:'Влажни тропични гори',t:'sim',n:'Най-южната и най-тясна част; влажни гъсти гори по източното крайбрежие. Ягуар, пекари, колибри.',s:'Екваториални гори (селва) в Амазонската низина. Ягуар, пекари, колибри.',w:'И в двата континента горите са влажни и гъсти, а животните — общи. В Южна Америка са много по-обширни.'},
+ {k:'Савани и прерии',t:'dif',n:'Саваната има ограничено разпространение. Преобладават прериите — сух континентален климат, студена зима.',s:'Обширни савани в тропичния пояс и пампа.',w:'В Северна Америка големите тревни равнини са прерии в умерения пояс, а саваната е ограничена; в Южна Америка има големи савани.'},
+ {k:'Пустини',t:'sim',n:'В три климатични пояса; юка, агава, кактуси. Най-добре — на п-ов Калифорния (студено Калифорнийско течение).',s:'Атакама — единствената пустиня в континента, на тихоокеанския бряг (студено течение).',w:'Край Тихия океан студено течение прави въздуха сух. Но в Северна Америка пустините са по-разнообразни.'},
+ {k:'Планинска област',t:'sim',n:'Кордилерите и високите части на Апалачите; височинни пояси.',s:'Андите; височинни пояси.',w:'И в двата континента планините образуват височинни пояси, а западните вериги преграждат пътя на океанските въздушни маси.'},
+ {k:'Тундра и ледени пустини',t:'dif',n:'Обширни тундра и ледени пустини — Аляска, Канада, Гренландия.',s:'Няма такива обширни зони.',w:'Северна Америка стига до полярните ширини, а Южна Америка — не.'}
+];
+function initCmp(){
+  $('#cmpList').innerHTML=CMP.map(function(r,i){return '<div class="crow" data-c="'+i+'"><button class="crow-h"><b>'+r.k+'</b><span class="vtag" style="visibility:hidden">?</span><span class="chev">▾</span></button><div class="crow-b"><div class="two"><div><small>Северна Америка</small>'+r.n+'</div><div><small>Южна Америка</small>'+r.s+'</div></div><p class="why"><span class="vtag '+r.t+'">'+(r.t==='sim'?'≈ Прилика':'≠ Разлика')+'</span> '+r.w+'</p></div></div>'}).join('');
+  $$('#cmpList .crow').forEach(function(c){$('.crow-h',c).addEventListener('click',function(){
+    c.classList.toggle('open');var i=c.getAttribute('data-c'),r=CMP[i];
+    var tg=$('.vtag',$('.crow-h',c));tg.style.visibility='visible';tg.className='vtag '+r.t;tg.textContent=r.t==='sim'?'Прилика':'Разлика';
+    seenMark('cmp',i,3);
+    if(allSeen('cmp',CMP.map(function(_,k){return String(k)})))award('compare');
+  })});
+}
+function markCmp(){var s=S.x.cmp||{};$$('#cmpList .crow').forEach(function(c){var i=c.getAttribute('data-c');if(s[i]){var tg=$('.vtag',$('.crow-h',c));tg.style.visibility='visible';tg.className='vtag '+CMP[i].t;tg.textContent=CMP[i].t==='sim'?'Прилика':'Разлика'}})}
+
+/* ================= РОЛИ ================= */
+var ROLES={
+ bio:{n:'🔬 Биолог в Аляска',intro:'Ти си <b>биолог в Аляска</b>. Изучаваш тундрата. Напиши по <b>едно изречение</b> за три неща от наблюденията си.',ph:['Тундрата е…','Животните оцеляват, защото…','През лятото почвата…'],ex:'Тундрата е <b>безлесна зона</b> с <b>мъхове и лишеи</b> и студен субарктичен климат. Карибу и полярната лисица са <b>издръжливи на ниски температури и силни ветрове</b>. През лятото се размразява само <b>повърхността</b> на вечно замръзналата почва и се образуват <b>блата</b>.'},
+ guide:{n:'🧭 Водач в Йелоустоун',intro:'Ти си <b>водач в Йелоустоун</b>. Напиши по <b>едно изречение</b> за три неща, които ще разкажеш на туристите.',ph:['Паркът е създаден…','Тук ще видите…','Паркът се пази, защото…'],ex:'Паркът е създаден през <b>1872 г.</b> и е най-известният <b>национален парк</b> в Северна Америка. Тук ще видите <b>гейзери</b>, <b>горещи езера</b> и <b>бизони</b>. Паркът се пази, за да се <b>опази природното разнообразие</b>.'}
+};
+var roleSel='bio';
+function setRole(id){
+  roleSel=id;var r=ROLES[id];$('#roleIntro').innerHTML=r.intro;
+  ['rl1','rl2','rl3'].forEach(function(t,i){$('#'+t).placeholder=r.ph[i]});
+  $$('#roleChips .chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-r')===id)});
+}
+function lockRole(){
+  var r=S.x.role;if(!r)return;
+  setRole(r.id);
+  ['rl1','rl2','rl3'].forEach(function(id,i){var t=$('#'+id);t.value=r.t[i]||'';t.readOnly=true});
+  $$('#roleChips .chip').forEach(function(c){c.disabled=true});
+  $('#roleDone').disabled=true;$('#roleDone').textContent='✓ Изпратено';$('#roleDone').classList.add('done');
+  var fb=$('#roleFb');fb.className='fb ok';fb.innerHTML='<b>Браво!</b> Прочети доклада на глас.<div class="model show" style="margin-top:10px"><div class="lbl">ПРИМЕР</div><p>'+ROLES[r.id].ex+'</p></div>';
+}
+function initRole(){
+  $('#roleChips').innerHTML=Object.keys(ROLES).map(function(k){return '<button class="chip" data-r="'+k+'">'+ROLES[k].n+'</button>'}).join('');
+  $$('#roleChips .chip').forEach(function(c){c.addEventListener('click',function(){setRole(c.getAttribute('data-r'))})});
+  setRole('bio');
+  function chk(){$('#roleDone').disabled=!['rl1','rl2','rl3'].every(function(id){return $('#'+id).value.trim().length>2})}
+  ['rl1','rl2','rl3'].forEach(function(id){$('#'+id).addEventListener('input',chk)});
+  $('#roleDone').addEventListener('click',function(){S.x.role={id:roleSel,t:['rl1','rl2','rl3'].map(function(id){return $('#'+id).value})};save();lockRole();addXP(15,'Докладът е изпратен!');award('role')});
+}
+
+/* ================= CFG.init / CFG.render ================= */
+CFG.onZone=function(id){if(id==='ice')giveClue(2)};
+CFG.init=function(){initZ();initPf();initCd();initPoster();initCmp();initRole();setCd('n')};
+CFG.render=function(){tripInit();renderTrip();markZ();markPoster();markCmp();markPf();markCd();lockRole()};
+
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* ================= STATE ================= */
+var S={xp:0,done:{},badges:{},clues:{},quizDone:[false,false,false],quizFirst:0,solved:false,sc:{},x:{}};
+var heard={};
+var LSKEY=CFG.key;
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify({xp:S.xp,done:S.done,badges:S.badges,clues:S.clues,quizDone:S.quizDone,quizFirst:S.quizFirst,solved:S.solved,sc:S.sc,heard:heard,x:S.x}))}catch(e){}}
+function load(){try{var r=localStorage.getItem(LSKEY);return r?JSON.parse(r):null}catch(e){return null}}
+function resetAll(){try{localStorage.removeItem(LSKEY)}catch(e){}location.reload()}
+
+function progress(){
+  var n=0;CFG.reads.forEach(function(k){if(S.done[k])n++});
+  CFG.progBadges.forEach(function(k){if(S.badges[k])n++});
+  S.quizDone.forEach(function(d){if(d)n++}); if(S.solved)n++;
+  var tot=CFG.reads.length+CFG.progBadges.length+3+1;
+  $('#progBar').style.width=Math.min(100,Math.round(n/tot*100))+'%';
+}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function addXP(n,msg){S.xp+=n;$('#xp').textContent=S.xp;save();var b=$('#xpBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');if(msg)toast('+'+n+' XP · '+msg);else toast('+'+n+' XP');progress()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ================= BADGES ================= */
+var BADGES=CFG.badges;
+function renderBadges(){
+  $('#badges').innerHTML=BADGES.map(function(b){return '<div class="badge'+(S.badges[b.id]?' on':'')+'"><span class="ic">'+b.ic+'</span><b>'+b.n+'</b>'+b.d+'</div>'}).join('');
+  $('#bCount').textContent=Object.keys(S.badges).length;
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;save();var b=BADGES.filter(function(x){return x.id===id})[0];renderBadges();setTimeout(function(){toast('🏅 Нова значка: '+b.n)},900);progress()}
+
+/* ================= CLUES ================= */
+var CLUES=CFG.clues;
+function markClue(n){var el=$('.clue[data-clue="'+n+'"]');el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n]}
+function giveClue(n){if(S.clues[n])return;S.clues[n]=true;save();markClue(n);toast('🔎 Нова улика!');checkReveal()}
+
+/* ================= READ BUTTONS ================= */
+$$('[data-done]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-done'); if(S.done[k])return;
+    S.done[k]=true; b.classList.add('done'); b.disabled=true; b.textContent='✓ Готово'; save();
+    addXP(+b.getAttribute('data-xp'));
+    if(CFG.clueFor[k])setTimeout(function(){giveClue(CFG.clueFor[k])},700);
+    if(CFG.reads.every(function(r){return S.done[r]}))award('detective');
+  });
+});
+
+/* ================= GLOSSARY ================= */
+var G=CFG.glossary;
+var sheet=$('#sheet'),sbg=$('#sheetBg');
+function openSheet(k){$('#sheetT').textContent=G[k][0];$('#sheetD').textContent=G[k][1];sbg.style.display='block';requestAnimationFrame(function(){sheet.classList.add('open')})}
+function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sbg.style.display='none'},250)}
+$$('.term[data-t]').forEach(function(t){t.addEventListener('click',function(){openSheet(t.getAttribute('data-t'))})});
+sbg.addEventListener('click',closeSheet);$('#sheetClose').addEventListener('click',closeSheet);
+
+/* ================= SPEECH ================= */
+var synth=window.speechSynthesis, voices=[], queue=[], qi=0, speaking=false, paused=false, curLang='bg-BG', gen=0;
+function loadVoices(){if(!synth)return;voices=synth.getVoices()||[];
+  if(voices.length&&!pickVoice('bg'))$('#voiceWarn').style.display='block'; else $('#voiceWarn').style.display='none';}
+function pickVoice(lang){var l=lang.toLowerCase();var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(l)===0});
+  var g=v.filter(function(x){return /google/i.test(x.name)});return g[0]||v[0]||null}
+if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices;}
+function splitText(t){t=t.replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?…]+[.!?…]*/g)||[t];var out=[];
+  parts.forEach(function(p){p=p.trim();if(!p)return;while(p.length>180){var i=p.lastIndexOf(',',180);if(i<60)i=180;out.push(p.slice(0,i+1));p=p.slice(i+1).trim()}if(p)out.push(p)});return out}
+function speakNext(){
+  if(qi>=queue.length){stopSpeech();return}
+  var my=gen;var u=new SpeechSynthesisUtterance(queue[qi]);var v=pickVoice(curLang.slice(0,2));if(v)u.voice=v;u.lang=curLang;u.rate=+$('#aRate').value;
+  u.onend=u.onerror=function(){if(my!==gen||!speaking||paused)return;qi++;speakNext()};
+  $('#aText').textContent=queue[qi];synth.speak(u);
+}
+function speak(text,lang,showBar){
+  if(!synth){toast('Този браузър не може да чете на глас');return}
+  gen++;synth.cancel();queue=splitText(text);qi=0;speaking=true;paused=false;curLang=lang||'bg-BG';
+  $('#aPause').textContent='⏸';if(showBar!==false)$('#audiobar').classList.add('show');
+  var g0=gen;setTimeout(function(){if(g0===gen)speakNext()},60);
+}
+function stopSpeech(){gen++;speaking=false;paused=false;if(synth)synth.cancel();$('#audiobar').classList.remove('show')}
+$('#aPause').addEventListener('click',function(){
+  if(!speaking)return;
+  if(!paused){paused=true;gen++;synth.cancel();this.textContent='▶'}
+  else{paused=false;gen++;this.textContent='⏸';speakNext()}
+});
+$('#aStop').addEventListener('click',stopSpeech);
+$('#aRate').addEventListener('change',function(){if(speaking&&!paused){gen++;synth.cancel();setTimeout(speakNext,60)}});
+$$('[data-read]').forEach(function(b){b.addEventListener('click',function(){speak($('#'+b.getAttribute('data-read')).innerText,'bg-BG')})});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var GEO={"land":"M56.3,132.3L57.1,135.9L55.1,135.6L54.7,134.9ZM104.9,51.8L107.0,52.1L106.8,53.6L106.7,53.2ZM121.3,59.8L118.8,60.0L119.4,59.8L119.3,59.1L118.8,59.4L119.3,58.3L120.4,58.3L120.1,59.3L120.9,58.2L121.1,58.7L121.5,58.9L121.9,58.6L122.0,60.2ZM104.0,5.7L105.2,5.9L105.7,6.9L104.8,7.1ZM116.5,42.5L115.7,40.6L116.0,40.0L117.3,41.6ZM122.1,30.9L122.3,34.5L121.3,33.9L121.9,32.1L121.3,31.4ZM133.9,0.8L131.0,0.8L131.0,1.0L131.9,1.4L133.2,1.3L133.8,2.1L133.1,5.9L133.7,6.8L131.2,8.6L131.9,9.8L133.5,8.8L134.8,8.9L134.2,11.4L134.6,13.6L133.7,16.4L132.2,17.9L132.9,17.7L130.7,23.0L128.1,24.5L127.4,25.7L129.4,24.3L129.8,25.0L129.2,25.7L129.8,26.3L129.9,25.7L130.0,27.0L128.8,29.7L127.2,29.6L127.4,28.6L126.8,29.3L126.5,27.5L125.2,28.8L124.3,28.2L123.6,29.3L123.6,28.7L122.9,28.6L123.5,28.3L122.9,28.1L123.4,25.9L124.9,24.0L124.3,22.2L125.5,21.2L126.5,21.3L125.9,21.1L126.3,20.7L125.2,20.4L124.1,21.3L122.0,20.7L121.2,19.9L122.1,17.8L122.0,17.4L121.4,18.3L121.6,17.1L120.7,15.7L121.5,17.1L120.7,17.4L121.4,18.6L120.2,19.3L120.5,19.8L118.5,20.7L116.8,22.7L115.5,22.6L116.2,19.8L115.6,20.2L112.0,16.0L109.0,14.0L107.8,13.9L109.4,12.2L108.8,9.8L107.3,8.8L109.0,8.6L107.3,7.2L107.9,5.6L102.7,3.9L103.0,1.2L106.2,0.9L109.2,3.3L110.3,5.2L113.9,5.3L114.2,6.7L115.0,5.5L114.7,4.2L112.1,4.2L112.4,3.4L109.9,0.9L134.4,0.0ZM137.5,15.3L139.5,15.6L139.9,16.4L139.2,17.9ZM139.4,15.8L138.4,16.1L138.6,16.0ZM146.2,102.1L146.5,104.0L145.9,104.2L143.8,102.2L144.5,101.7L144.7,101.2L143.4,101.5L143.2,100.1L142.3,99.7L143.1,99.3L141.9,97.5L140.9,97.1L141.2,96.3L142.0,96.2L141.0,96.1L140.9,95.3L144.7,98.0L145.0,100.5ZM138.3,85.5L140.0,85.0L138.6,86.7L137.7,86.6L138.2,84.0L139.1,84.7ZM140.7,81.0L140.9,82.2L140.2,83.3L139.5,79.7L140.2,79.7L139.6,79.3L140.3,78.5L141.0,81.5ZM141.7,77.4L140.9,78.5L140.4,78.2L140.7,76.6ZM138.8,78.0L139.2,75.1L138.5,75.4L139.6,74.5L139.8,75.8ZM141.5,74.5L141.2,76.0L140.1,76.3L141.3,73.0L141.4,73.6L141.8,73.9L141.6,75.4ZM140.1,74.0L140.2,75.0L139.7,74.1L139.0,74.4L139.2,72.5L140.2,72.6L140.0,73.3L140.8,73.6ZM174.8,42.8L176.0,45.4L171.5,47.3L170.5,48.9L168.2,49.1L168.1,47.5L167.1,46.2L170.5,42.6L170.5,41.0L172.8,41.4L173.9,43.2ZM178.9,35.9L176.9,38.1L176.9,36.8L175.1,38.6L174.8,37.6L173.6,37.8L176.9,35.3L178.5,35.2ZM208.8,232.9L207.7,231.4L209.2,232.6L209.5,233.8L207.8,233.8ZM192.5,51.3L194.7,55.1L194.0,55.0L194.3,55.5L193.6,56.5L195.9,56.8L195.2,57.3L196.5,59.9L197.0,57.2L198.1,57.9L198.4,60.4L199.7,62.2L200.4,61.3L200.6,58.1L201.3,57.8L200.3,55.2L202.8,55.1L203.4,56.1L204.3,56.0L203.9,56.9L204.7,57.3L203.7,58.1L205.6,60.6L204.1,63.5L202.6,62.2L202.1,62.4L203.7,64.0L200.6,63.8L201.6,64.7L200.6,66.8L197.7,65.7L196.0,65.9L198.7,67.1L200.9,67.2L199.6,70.5L198.0,70.4L198.0,71.5L197.3,71.9L193.8,70.7L194.1,71.4L195.6,71.7L195.4,72.1L196.2,71.8L197.5,73.1L195.7,74.0L196.2,74.5L195.5,74.7L195.6,75.7L194.7,75.2L195.1,75.6L193.1,80.2L193.0,83.9L194.0,84.7L194.0,85.8L194.2,84.7L195.5,84.6L196.7,88.2L196.3,89.2L199.3,88.2L201.9,89.0L204.1,90.7L206.9,91.4L207.6,92.6L209.6,91.6L211.9,91.8L213.2,96.9L214.6,98.2L214.4,98.8L216.5,99.6L217.0,100.4L216.5,101.3L217.6,100.6L219.1,101.6L218.2,100.2L218.7,99.4L219.6,100.3L219.0,98.9L219.5,97.4L217.5,93.3L216.0,91.9L218.3,89.6L219.2,86.4L217.7,83.1L214.9,81.5L215.1,78.6L215.7,78.7L214.4,75.7L213.7,75.9L213.9,73.9L212.6,72.1L213.3,71.3L216.8,71.4L217.5,70.2L220.0,71.7L220.6,71.3L221.4,72.3L223.3,72.4L223.7,71.7L224.5,74.1L223.4,74.7L224.6,74.5L225.7,75.8L226.0,76.9L225.3,77.5L227.5,76.6L228.2,78.0L227.6,79.0L228.2,78.3L228.2,77.0L229.2,78.0L229.9,75.3L230.7,76.0L230.1,73.2L230.7,73.2L229.8,72.5L230.2,70.8L230.2,71.5L230.7,71.1L232.8,72.6L232.3,73.3L233.2,72.8L234.1,73.5L233.8,74.7L234.7,73.7L234.5,75.2L235.2,74.4L236.2,74.6L236.1,75.9L238.1,76.2L238.5,77.0L237.0,77.5L238.8,77.8L239.3,78.6L240.9,78.3L241.5,80.2L242.3,79.0L242.9,79.0L242.9,80.1L243.0,78.8L244.1,79.3L245.1,78.5L246.2,78.7L243.7,83.2L244.3,84.0L246.2,80.3L245.6,80.3L246.8,79.7L247.9,81.2L248.5,79.8L249.9,80.2L251.0,81.7L250.4,82.4L251.3,82.0L251.8,82.7L251.1,85.4L249.3,87.1L248.5,90.7L246.4,92.4L239.3,95.8L238.9,98.4L237.7,99.4L236.5,102.8L234.1,103.0L236.2,103.0L236.4,104.1L235.2,107.2L234.3,107.9L232.9,109.7L232.4,111.2L231.2,112.2L231.9,112.4L230.9,113.7L232.6,112.0L232.8,110.3L234.1,108.3L235.3,107.3L236.2,106.2L238.3,100.8L241.8,97.3L244.1,97.2L244.5,98.4L243.6,100.1L242.4,100.2L241.3,101.2L243.4,101.2L244.8,100.4L244.5,102.3L245.3,102.1L246.7,103.8L250.2,103.7L251.1,102.5L253.3,103.1L249.9,106.7L250.1,107.2L248.9,107.6L248.0,111.0L246.6,110.8L246.0,109.1L247.8,105.9L248.6,106.3L249.5,104.9L247.1,106.2L247.5,104.6L246.8,104.5L245.6,107.3L245.1,106.9L244.8,108.0L243.6,108.3L244.0,109.6L242.8,110.9L242.0,110.9L242.1,111.6L241.5,111.0L241.2,112.7L239.8,113.9L239.5,116.7L240.0,117.0L239.5,118.0L241.1,119.0L241.8,118.6L241.4,118.0L241.7,118.2L242.0,118.9L240.0,120.2L239.8,119.6L239.3,119.6L239.4,120.7L237.0,121.9L235.4,123.9L235.4,123.0L235.1,122.6L235.1,124.6L235.7,124.7L236.0,126.3L235.8,125.8L235.2,128.7L233.4,127.9L233.9,126.4L233.2,127.6L233.9,128.8L234.7,129.5L235.1,130.3L234.2,134.0L234.2,131.8L232.4,130.4L232.7,128.1L231.6,129.1L232.5,131.2L231.8,131.0L232.8,131.9L231.3,131.4L230.8,131.6L231.0,130.6L230.9,130.3L230.7,131.7L233.1,132.4L232.7,133.0L231.6,132.2L231.2,132.2L232.6,133.1L233.2,133.2L233.1,134.0L232.3,133.6L233.6,134.5L233.4,134.7L232.8,134.2L231.5,134.3L233.3,135.0L234.2,134.7L235.9,137.1L234.5,135.3L235.1,136.5L234.3,136.3L233.7,137.2L233.2,136.8L233.4,137.5L234.7,137.0L234.8,137.8L235.4,137.2L234.9,138.6L233.0,138.7L234.2,139.1L233.4,139.9L234.6,140.1L232.7,140.9L232.1,143.2L231.9,142.6L231.9,143.3L230.3,144.2L228.5,147.5L227.1,148.2L227.3,148.8L226.8,148.5L225.9,152.8L227.0,155.3L229.2,158.3L229.7,159.7L228.4,157.7L228.8,158.6L231.1,162.2L231.0,166.1L229.4,166.9L229.7,166.5L227.6,165.1L226.5,162.8L225.9,163.2L224.7,161.8L225.2,160.8L224.2,161.0L224.2,158.3L220.6,155.8L217.9,157.4L217.1,155.9L215.1,155.9L215.5,155.6L213.5,156.3L213.8,155.7L213.3,156.4L211.7,156.9L212.1,156.6L211.5,155.7L211.3,156.6L208.1,157.4L206.6,157.1L206.5,157.9L208.6,157.7L207.9,158.9L209.6,159.7L208.9,160.4L206.9,159.2L206.9,160.3L204.4,160.0L204.4,159.3L202.9,158.8L202.1,159.5L198.5,159.3L198.5,158.7L198.4,159.4L196.4,160.3L196.9,159.9L195.8,159.5L196.1,160.4L195.3,161.4L193.1,162.7L193.6,162.3L192.1,162.1L192.6,162.8L190.3,164.4L190.3,165.7L189.5,165.3L190.2,165.9L190.3,167.8L191.0,168.9L189.3,177.5L190.7,180.2L190.4,180.9L189.6,179.0L191.0,182.3L194.3,186.9L196.2,187.2L198.1,188.4L203.2,186.9L205.5,187.3L206.2,186.8L205.7,186.2L207.4,184.9L208.1,180.7L212.7,178.8L216.2,178.3L216.9,179.6L215.1,183.3L215.8,183.6L215.0,186.8L214.4,185.4L213.7,186.7L214.4,186.9L214.1,190.9L212.8,192.9L214.8,193.2L222.9,191.3L224.8,191.4L226.3,192.7L227.3,192.5L228.0,194.6L227.3,197.3L227.7,199.4L227.4,198.7L227.0,199.3L227.2,202.7L232.5,207.1L233.3,206.9L232.9,206.6L235.3,206.9L239.0,204.2L240.3,204.0L243.9,204.4L246.8,206.5L246.5,204.8L249.5,202.0L249.5,200.1L249.1,200.4L249.6,199.0L250.9,197.4L252.3,197.3L252.2,197.9L252.7,196.4L254.8,195.8L258.4,191.8L259.6,191.6L260.1,192.2L258.2,194.0L259.6,195.9L258.6,198.4L260.3,199.8L261.2,199.2L261.4,197.7L259.7,195.1L263.8,192.4L262.3,191.8L262.9,190.9L264.2,192.2L267.5,191.9L268.5,193.2L273.2,191.0L276.4,191.2L279.6,188.7L278.1,189.0L284.0,186.1L281.6,187.7L282.3,188.7L282.7,188.1L283.5,188.8L284.0,188.1L285.1,188.5L285.3,187.7L287.6,188.1L287.2,188.8L287.0,190.4L286.0,190.9L286.9,190.9L289.6,189.1L293.5,189.5L294.6,190.1L294.8,192.5L295.1,191.1L296.2,190.7L298.5,191.2L299.0,192.6L299.2,191.3L302.1,190.5L302.1,189.8L305.7,187.9L306.5,187.7L306.5,188.9L307.0,187.5L309.5,187.0L312.0,187.4L312.4,188.2L312.7,187.3L313.5,188.4L313.6,187.6L314.5,187.6L317.1,191.5L317.9,191.8L319.2,191.4L319.7,192.5L317.1,197.5L316.2,201.6L315.6,202.0L314.8,202.8L314.6,203.0L316.4,202.1L317.0,201.2L317.8,200.2L318.6,199.0L318.7,199.4L319.6,200.3L319.6,200.4L319.6,200.6L320.5,200.8L322.1,199.5L322.4,199.1L323.0,198.4L322.9,199.1L322.9,199.7L322.8,200.0L322.9,200.6L322.7,201.1L323.1,200.4L323.1,200.0L323.3,198.7L325.2,196.3L324.7,195.7L325.3,194.2L327.2,192.6L332.0,191.3L332.6,191.9L333.0,190.9L334.2,190.8L334.3,192.2L335.2,191.8L334.9,193.8L241.4,234.1L241.4,231.9L241.2,233.1L240.9,232.6L240.2,233.6L238.2,232.9L238.7,232.1L238.1,230.2L239.8,228.8L239.2,228.3L240.3,226.8L240.0,225.4L243.3,223.7L243.3,223.1L242.8,222.8L244.0,222.2L243.8,220.8L245.3,220.1L245.9,219.5L247.6,216.2L246.3,215.7L246.8,214.4L245.8,212.6L246.5,211.8L245.9,210.0L242.6,207.2L243.3,206.2L244.4,206.6L243.3,205.9L242.5,206.4L240.9,205.4L239.6,205.5L237.1,208.0L238.5,209.5L236.3,210.6L235.5,209.1L235.0,209.9L232.2,208.7L230.5,209.6L229.3,208.4L228.8,208.4L229.3,209.0L228.5,209.0L228.3,207.7L224.2,205.7L223.6,205.4L224.7,206.3L224.1,207.0L222.5,206.3L222.0,205.6L222.4,204.4L221.7,204.1L222.1,203.6L216.6,199.9L217.4,199.7L217.0,198.7L213.8,199.3L214.3,199.5L206.5,198.2L199.6,193.6L197.2,192.8L196.7,193.2L197.3,193.3L193.7,194.7L189.6,194.1L181.6,190.9L178.9,188.9L175.0,187.8L171.3,185.0L170.0,183.3L169.6,182.2L170.7,181.8L170.1,181.2L171.0,179.6L169.7,176.6L165.3,171.4L165.9,171.5L164.9,171.0L164.2,169.8L164.8,169.9L162.6,168.5L163.0,167.9L161.8,167.8L162.6,166.5L162.3,165.8L159.9,163.6L159.8,162.0L158.4,161.5L156.4,158.5L155.0,154.0L155.3,152.6L151.5,150.0L151.5,154.9L154.6,159.6L156.3,164.5L156.6,164.8L156.5,164.0L157.0,164.5L158.3,170.8L159.0,171.5L159.3,170.9L161.1,173.4L159.5,174.6L158.8,172.7L155.1,169.0L155.4,167.1L154.9,165.4L153.4,163.2L152.2,163.6L149.4,160.4L151.1,160.4L151.0,160.6L151.5,161.0L151.8,158.6L148.8,155.0L146.7,145.2L145.0,142.8L140.9,140.1L141.2,138.7L139.6,134.9L140.1,133.7L139.2,131.5L139.5,130.9L140.0,132.0L139.9,130.5L141.5,130.9L139.9,130.1L139.4,130.8L138.6,130.1L137.9,127.3L138.4,125.1L137.9,123.3L139.3,120.8L139.6,117.1L141.0,115.2L143.4,109.1L144.6,109.7L143.3,108.9L144.3,107.4L143.8,107.2L144.1,103.4L147.0,105.1L145.8,106.8L147.2,105.7L146.7,107.3L146.3,107.0L145.8,107.4L146.3,107.7L147.1,107.2L147.8,105.7L147.9,103.7L147.2,102.4L147.3,102.1L147.7,102.1L147.9,101.9L147.3,101.8L147.7,101.1L146.9,101.6L146.3,100.8L146.5,100.5L146.6,100.9L147.1,100.8L147.1,99.4L146.3,100.2L145.5,99.3L146.2,97.2L145.6,97.9L144.0,97.3L143.5,96.9L144.5,96.9L143.5,96.6L143.9,95.7L142.9,95.8L142.2,94.7L143.1,93.8L144.3,94.0L143.3,93.6L142.6,94.0L142.6,93.4L143.9,92.0L144.6,93.2L144.3,91.9L144.8,91.5L145.0,91.2L142.3,92.9L143.6,90.3L143.0,90.3L143.2,89.4L142.7,88.1L143.3,87.9L143.1,88.2L144.1,89.5L143.4,88.3L143.9,87.7L143.3,87.5L141.8,88.5L141.3,86.8L142.8,86.1L142.0,85.1L144.3,83.2L143.2,83.9L143.7,83.2L143.9,82.3L144.2,81.9L142.2,84.3L142.0,83.0L142.6,82.8L143.2,80.8L141.9,80.8L141.2,81.3L142.6,80.2L141.5,76.7L141.9,75.5L142.4,76.0L142.3,75.1L142.7,75.2L142.0,74.2L142.8,73.3L142.0,73.8L141.6,72.9L142.3,70.3L141.0,73.1L140.3,72.2L140.9,70.6L140.4,71.2L140.0,70.0L140.2,72.0L139.3,72.1L137.7,67.0L138.6,66.2L138.3,67.1L139.0,66.9L138.8,66.2L137.3,66.1L136.9,64.5L134.0,62.6L133.8,61.3L134.6,60.8L133.6,60.9L133.1,60.2L133.6,60.0L132.9,59.1L133.9,58.6L132.0,57.7L132.7,57.2L131.3,57.3L130.6,57.9L131.2,58.5L129.9,59.1L129.3,58.0L126.3,58.3L125.5,57.7L127.2,57.2L126.5,56.4L128.7,55.1L130.0,55.3L131.0,56.8L130.6,55.4L131.6,55.1L126.5,54.4L126.2,55.3L123.3,55.4L123.1,56.9L116.9,56.9L114.3,56.0L113.9,56.5L111.6,56.0L111.9,55.5L109.6,54.5L110.0,53.9L108.6,54.0L108.3,53.2L106.9,53.0L110.5,53.2L111.4,55.0L112.4,54.1L114.8,55.1L116.1,54.6L117.2,55.1L119.0,53.4L121.1,52.9L118.9,52.4L119.1,51.7L119.7,51.9L119.2,51.1L117.9,52.0L118.1,49.4L116.0,48.2L117.3,48.0L119.3,45.2L120.5,45.1L119.1,45.0L118.6,45.6L117.4,44.7L118.0,41.8L119.1,41.8L118.7,42.7L119.7,43.5L120.0,42.8L119.0,41.5L119.7,40.8L119.2,40.7L120.4,39.2L122.8,39.5L124.6,38.8L124.9,40.1L126.6,40.3L127.3,41.4L128.1,41.2L129.0,39.6L130.1,39.7L129.7,38.8L128.1,38.5L128.5,37.8L128.1,38.2L126.8,35.2L127.8,33.6L128.4,34.2L128.4,31.9L132.3,33.8L132.7,34.4L132.7,34.5L131.5,35.2L133.2,37.3L133.2,36.2L134.2,35.1L133.5,36.4L134.2,37.6L133.9,35.9L134.7,35.5L133.9,33.9L134.8,32.7L135.4,29.5L136.9,29.2L138.2,30.9L142.1,30.5L141.6,30.6L143.5,31.3L142.9,32.0L144.1,31.3L145.1,32.4L147.0,32.5L146.8,33.5L146.0,33.7L147.0,33.8L146.9,34.9L148.0,35.8L147.4,36.9L149.0,38.5L150.6,41.8L152.1,42.7L155.6,49.8L156.2,48.2L157.7,48.0L157.2,49.1L162.0,48.9L158.2,49.8L157.2,50.3L157.8,50.7L159.3,49.8L159.7,50.6L161.0,49.8L162.3,49.8L162.1,50.3L163.6,49.5L163.8,48.7L164.3,52.4L166.0,50.9L165.4,52.8L167.7,52.5L171.1,56.1L172.8,56.5L173.7,58.1L172.5,58.5L172.3,59.3L174.7,60.3L177.2,59.9L178.9,62.1L178.3,62.5L179.3,64.4L179.2,60.7L181.6,59.0L179.5,59.8L178.6,59.4L181.3,58.1L182.6,60.5L183.6,60.4L184.7,61.5L188.1,61.6L188.3,60.8L189.5,61.9L189.7,61.3L188.8,61.1L188.3,60.0L189.5,59.7L190.5,60.1L190.2,60.8L190.9,60.3L190.6,62.2L191.6,63.4L190.6,63.4L191.3,64.5L191.0,63.6L191.6,63.6L191.7,62.8L191.4,60.8L193.3,59.2L192.9,58.3L192.2,58.8L193.1,57.0L190.8,56.3L190.2,55.3L190.8,54.4L190.3,52.6L191.0,52.4L191.2,50.9ZM191.5,58.8L190.3,59.8L187.5,58.3L188.5,56.9L188.9,57.2L189.2,56.2ZM178.6,48.0L178.1,48.9L179.4,48.2L179.3,47.2L180.0,47.7L180.9,51.1L181.4,46.7L183.0,47.8L183.4,52.8L186.3,55.7L186.2,56.6L185.2,56.1L184.7,56.8L184.0,56.5L184.2,57.7L185.2,57.1L185.2,58.3L182.3,58.2L181.0,56.8L180.1,57.8L178.1,58.3L174.8,58.2L174.5,56.2L172.2,55.0L172.1,53.2L177.0,53.8L175.4,52.5L172.2,51.8L172.0,50.6L174.7,50.2L172.4,49.7L172.9,49.2L172.0,48.7L173.2,47.0L176.6,45.7L176.1,47.6L177.5,46.9ZM189.5,46.0L188.6,48.3L190.1,48.9L190.1,51.1L189.3,51.7L188.7,51.1L188.4,52.5L185.3,48.6L185.7,47.9L186.4,48.8L187.3,48.4L187.0,47.6L187.6,47.6L186.3,46.9L187.1,47.0L186.8,46.2L187.4,45.8L188.1,46.3ZM194.3,45.5L193.5,48.7L191.9,48.7L192.5,49.3L192.2,50.5L191.2,50.6L191.1,45.5ZM184.0,46.3L184.0,47.0L183.3,48.1L182.3,46.4ZM190.3,43.2L190.3,41.9L191.3,41.5L192.1,43.8ZM182.5,40.6L183.5,40.1L184.1,40.4L183.5,42.5L181.6,42.3L178.8,43.5L177.7,42.4L179.7,42.1L180.2,41.6L178.4,41.7L178.4,40.7L177.0,41.6L176.0,40.6L177.9,39.9L176.6,39.7L178.1,39.4L177.2,39.0L178.5,38.8L177.9,38.4L178.6,38.0L180.4,40.9L181.7,41.2L181.3,38.9L182.4,37.9ZM189.4,41.7L189.0,43.0L187.4,43.0L187.2,42.0L188.2,41.3L185.8,41.4L186.3,40.8L186.8,41.1L187.0,41.0L186.6,39.4L187.8,40.7L187.2,39.2L188.6,38.9ZM181.7,36.2L180.7,36.2L180.6,34.8L182.6,34.7ZM190.6,35.5L189.2,35.4L188.9,33.5L190.6,34.5ZM187.3,33.0L188.4,35.3L187.9,36.0L187.3,35.0L185.3,34.4L186.2,33.5L185.8,32.8L185.4,33.3L185.3,32.0L186.4,32.1L186.6,33.2ZM190.5,27.0L193.4,29.8L193.6,29.2L194.1,31.1L194.9,30.9L195.3,31.6L194.4,33.4L194.0,32.6L194.0,34.7L193.1,33.7L193.6,34.8L193.0,34.9L190.9,33.0L192.2,31.9L190.4,32.2L190.7,31.1L190.0,31.3L189.5,30.1L190.5,30.3L190.7,29.9L189.7,29.7L189.9,28.6L190.7,29.0L190.0,28.3L190.9,27.6ZM231.3,171.7L234.9,172.7L236.3,172.5L239.1,173.2L239.4,173.0L240.4,173.3L240.2,173.8L244.1,173.7L244.2,174.7L246.3,174.2L248.3,174.9L246.1,176.2L239.8,178.1L241.1,176.3L240.6,175.8L238.4,176.1L236.6,174.4L228.7,174.6L228.1,174.2L229.0,173.8L228.6,173.4L226.4,173.8L223.5,176.2L221.5,176.8L222.8,176.0L223.3,174.4L227.2,172.5ZM206.2,74.2L206.1,72.3L207.8,71.8L207.0,73.9ZM206.4,67.5L207.2,69.1L208.3,68.6L209.1,69.2L208.5,70.2L206.8,70.0L205.8,69.0L203.9,72.1L203.0,70.8L201.4,71.3L202.2,69.8L202.1,65.1L203.1,66.6L203.5,66.1ZM192.8,38.7L194.4,39.4L193.1,39.8L195.0,41.5L195.1,41.0L196.9,41.4L198.0,40.1L200.4,40.0L201.2,40.7L200.8,41.4L201.6,41.5L200.9,41.7L201.2,42.5L199.6,43.1L198.8,42.3L198.5,43.4L195.7,43.9L195.5,43.0L194.9,43.8L193.9,43.3L193.5,43.7L192.0,39.5L190.7,39.8L189.6,38.6L190.4,37.8L191.9,38.5L191.7,39.3ZM244.4,181.9L240.6,183.0L239.0,182.1L242.3,181.2ZM256.1,173.0L260.4,173.0L259.8,173.8L262.2,173.5L263.2,174.1L262.6,175.1L261.1,175.1L256.9,177.0L256.3,178.9L254.5,178.0L250.1,179.9L248.5,179.4L248.9,178.6L253.5,177.4L252.2,176.5L252.2,175.6L250.4,175.6L250.5,175.0L254.2,174.2ZM236.1,166.3L236.2,165.1L237.6,166.7L236.9,167.3ZM209.8,59.6L209.2,57.2L210.6,56.7L211.3,58.8ZM199.8,50.5L198.7,49.9L199.1,49.2L200.0,49.5L198.5,47.9L199.6,47.6L198.5,47.0L199.7,45.4L201.0,44.9L202.6,47.0L202.2,48.3L202.6,47.8L202.7,49.2L203.2,47.7L204.6,48.8L204.1,47.6L205.2,47.8L204.2,47.3L204.5,46.5L206.2,46.4L207.0,47.1L206.8,47.7L206.8,48.5L207.2,47.3L207.8,47.4L207.4,48.3L208.0,49.5L208.4,47.8L208.4,48.8L208.6,48.2L209.3,48.8L209.1,47.8L210.8,48.0L210.2,49.7L211.5,48.5L211.2,50.4L211.7,50.0L211.9,51.0L212.3,48.8L214.0,49.0L213.1,50.7L214.0,49.8L214.3,50.4L214.4,49.3L215.3,49.7L215.8,50.3L215.1,50.6L214.4,51.6L216.1,51.0L216.9,51.4L215.4,52.0L215.1,52.5L216.1,52.1L216.4,52.8L215.1,53.2L217.8,53.1L218.1,54.0L218.4,53.2L218.8,54.4L218.9,53.6L219.9,54.3L219.9,53.2L220.1,53.8L221.4,53.8L220.9,54.7L222.5,54.1L222.5,55.4L223.6,54.1L224.9,54.6L224.1,55.0L224.8,55.6L224.1,55.8L225.1,56.3L224.6,56.7L225.1,57.5L224.0,57.5L225.1,59.6L222.4,58.6L222.5,56.9L221.7,58.3L221.6,57.7L219.8,57.4L220.0,58.2L219.2,58.2L220.3,59.2L218.9,58.9L218.7,59.2L222.3,61.4L222.1,61.0L223.6,61.0L224.4,61.5L224.0,62.1L226.0,62.8L226.3,64.0L225.1,63.1L226.7,64.8L226.2,65.0L226.6,65.7L222.4,64.5L222.9,65.2L221.4,65.1L226.2,67.1L226.4,67.9L223.4,68.3L219.5,67.7L218.4,67.2L218.9,66.5L217.5,66.4L215.9,64.9L215.3,65.6L214.2,64.8L214.5,65.6L212.6,67.0L211.1,66.8L211.0,64.2L212.7,64.2L213.4,65.1L212.7,64.1L214.8,62.8L213.3,61.5L214.3,58.0L210.3,54.6L208.9,56.0L209.1,54.3L205.2,52.0L205.9,53.5L203.4,53.8L204.3,54.6L199.8,54.8L199.1,53.8L197.9,54.5L197.0,54.0L196.2,52.7L198.2,52.5L195.8,51.7L195.4,49.3L195.9,46.7L197.2,45.4L198.5,45.4L197.8,48.0L198.5,50.1L199.8,51.3L198.7,52.5L200.1,52.2ZM205.4,46.0L203.2,46.8L201.5,44.7L204.2,44.5ZM198.7,21.6L199.9,20.5L201.4,21.4L200.4,24.6L201.4,23.5L201.2,26.8L200.5,26.7L201.2,28.6L199.8,28.8L200.6,29.5L199.0,30.1L200.5,30.8L198.6,31.4L200.9,31.5L200.2,32.4L200.9,32.6L200.9,33.5L199.9,34.0L200.0,35.5L198.2,35.5L198.2,36.2L200.5,36.3L200.9,37.3L199.7,38.7L198.3,37.6L198.6,38.2L197.3,38.0L197.0,39.0L196.0,38.5L196.0,39.0L195.4,38.6L194.9,39.1L194.7,38.2L194.8,39.1L194.2,39.0L194.5,37.4L195.5,37.0L194.5,35.6L195.2,35.3L196.6,36.3L197.1,36.1L197.4,34.9L197.0,35.8L196.2,35.9L195.9,33.5L195.7,34.6L195.4,34.0L194.6,34.6L194.7,33.0L196.5,32.7L197.1,32.0L195.8,32.3L194.1,29.4L195.4,29.2L196.7,30.3L197.3,30.3L195.6,28.9L197.8,26.9L196.9,26.9L197.2,25.5L196.2,27.9L194.1,28.6L195.0,26.9L193.3,28.4L192.7,27.8L193.7,27.4L194.2,26.7L192.4,27.6L193.0,26.3L192.0,26.7L192.1,26.2L191.4,26.1L192.6,24.9L193.8,25.0L193.1,24.5L193.5,23.9L195.9,24.8L194.4,23.8L194.6,22.8L195.4,22.8L194.9,22.3L196.5,22.8L195.7,21.8L197.3,22.0L197.1,21.0L198.9,20.7ZM286.2,185.1L286.5,186.5L284.4,187.7L285.3,186.7L284.6,185.9ZM269.2,173.1L266.3,174.3L266.1,173.0L269.8,171.8ZM252.7,102.1L253.2,100.0L254.3,100.4L253.5,102.1L252.2,102.5L251.6,101.3L252.2,98.5L252.9,100.3ZM250.3,101.2L249.7,103.0L249.0,102.3L248.2,103.1L246.4,102.6L246.6,101.4L247.6,102.7ZM252.6,84.8L253.9,89.4L254.1,87.7L255.2,87.3L254.8,88.7L256.2,88.1L256.7,89.2L257.2,87.4L257.5,87.8L258.7,87.0L259.4,89.5L260.5,87.9L260.2,90.1L261.0,90.7L261.5,88.9L261.9,90.5L262.1,89.6L262.6,89.9L263.3,92.4L262.6,92.9L261.9,91.8L261.4,92.9L261.1,91.4L260.0,90.8L260.3,92.1L259.1,94.6L259.5,91.8L258.6,93.0L257.8,93.5L257.7,92.5L256.8,93.9L253.1,96.1L252.6,95.5L253.3,93.2L252.0,93.9L252.6,93.4L252.4,92.0L253.1,91.8L252.3,91.1L252.7,90.5L251.7,86.4L252.9,83.8ZM242.7,95.1L247.6,94.8L245.6,95.5ZM226.1,44.9L226.4,44.5L225.1,44.6L224.4,43.1L227.3,43.2L226.8,44.8ZM335.9,192.4L337.6,190.1L340.5,189.1L346.4,185.0L335.4,193.5L336.0,191.6ZM317.8,198.7L317.7,199.7L316.3,201.7L316.8,199.3ZM324.3,193.6L323.1,198.0L319.8,200.3L318.7,198.2L319.2,196.5ZM390.0,94.4L383.9,97.3L382.5,98.7L382.0,97.9L381.3,98.8L380.0,98.6L380.2,98.2L380.0,97.2L379.8,98.1L379.5,97.1L377.7,97.5L377.1,96.7L375.7,97.9L374.7,97.3L374.1,98.3L373.5,97.7L373.0,98.4L372.7,96.8L371.9,97.5L372.1,96.1L371.4,98.6L371.2,98.3L370.5,99.1L370.3,98.5L369.5,99.4L369.4,98.2L369.0,99.0L367.7,97.4L368.4,96.8L369.2,94.0L368.2,96.7L366.9,96.4L366.9,95.8L364.6,96.6L364.0,92.3L360.9,86.9L358.6,85.2L357.7,85.3L357.6,84.5L356.4,82.9L354.1,82.9L354.3,83.8L352.6,81.5L349.9,75.6L349.1,71.8L346.6,68.4L346.2,65.4L344.2,62.0L344.4,58.2L343.0,53.5L341.8,51.2L338.8,49.6L336.5,46.7L335.1,42.7L392.0,92.4ZM326.5,40.2L323.4,37.8L323.1,38.9L322.6,38.7L322.5,38.1L321.8,37.3L322.4,39.1L317.3,34.7L314.3,33.3L312.3,33.5L311.1,30.4L327.0,38.2ZM290.8,22.4L291.3,25.6L290.9,25.0L290.9,26.0L290.4,24.9L290.4,26.1L289.7,25.1L289.5,25.9L288.6,22.9L288.6,24.7L287.2,22.6L286.4,24.2L285.5,23.1L284.4,23.5L284.6,21.2L283.7,20.2L283.5,21.1L282.3,19.6ZM252.7,19.2L254.2,19.1L254.5,18.2L255.8,18.6L257.1,20.1L258.1,22.8L258.7,25.4L257.8,26.9L256.4,27.4L256.2,29.1L254.6,27.1L253.1,29.2L253.4,26.9L252.9,27.4L252.5,26.4L251.3,28.9L251.2,27.5L250.7,27.9L250.1,27.1L251.1,26.5L249.6,26.4L251.2,25.4L253.2,25.9L251.4,24.3L252.4,23.8L251.6,22.8L252.9,22.6L251.8,22.3L252.5,21.8L251.4,20.0L252.3,19.6L252.1,18.5ZM237.9,25.9L237.0,25.1L237.6,23.4L238.6,24.5L238.2,24.7ZM206.4,13.1L206.7,11.1L208.5,10.5L209.1,11.2L209.0,13.5L209.7,12.1L210.6,12.1L210.0,10.8L213.1,12.4L211.3,10.5L212.1,9.9L211.2,8.6L212.3,7.7L214.3,10.1L215.2,10.2L214.9,11.4L215.5,11.9L217.8,12.0L218.9,13.3L221.3,14.4L220.9,13.8L221.6,13.3L221.7,14.0L223.0,13.1L224.2,13.5L223.5,14.4L223.8,15.7L225.7,14.7L227.7,15.0L228.3,15.4L227.7,15.8L227.9,17.0L228.3,16.3L229.4,16.6L228.7,15.7L230.6,15.9L230.7,17.2L229.4,17.3L230.6,18.0L231.5,16.9L232.5,17.5L232.6,18.8L230.4,20.3L231.4,20.2L231.7,21.3L230.9,21.8L231.6,21.6L231.6,22.4L231.8,22.3L231.8,19.8L233.6,18.9L235.6,19.9L234.1,20.7L232.6,20.5L232.9,22.3L232.9,20.8L234.2,21.6L236.6,20.0L237.4,20.7L237.3,20.1L239.8,20.9L239.7,21.6L238.7,21.2L239.7,21.9L239.5,22.3L237.2,22.4L235.9,23.0L235.4,23.8L236.2,23.1L236.9,23.3L236.5,25.5L237.3,25.6L237.6,26.7L238.4,24.8L239.3,26.0L239.1,24.1L240.8,22.0L242.8,26.9L242.5,31.3L241.0,31.9L242.1,32.4L244.1,36.0L244.5,37.4L243.7,37.7L244.5,37.9L244.7,39.1L244.2,38.9L244.2,40.7L243.2,39.0L242.5,39.6L243.9,40.8L243.0,42.6L243.8,42.5L244.0,43.1L243.3,44.1L245.2,44.5L245.3,45.4L244.6,45.9L245.6,45.4L246.5,46.1L247.2,48.0L246.4,48.4L247.2,48.3L247.5,49.0L246.8,49.9L247.7,49.5L249.1,50.8L251.0,54.0L250.1,54.7L251.8,55.0L251.1,55.8L251.6,56.1L250.9,56.4L250.4,55.6L250.6,56.4L249.6,56.7L249.2,55.3L249.1,56.3L248.2,56.5L247.3,55.2L247.1,56.9L246.0,58.0L246.0,57.2L245.4,57.7L243.6,57.3L243.1,56.0L242.6,56.8L241.1,56.3L240.6,54.8L240.5,55.7L237.4,54.2L238.1,52.8L236.9,53.9L237.0,52.2L237.9,52.2L237.4,51.7L235.8,51.3L236.7,52.0L236.7,54.0L234.3,52.1L234.7,50.3L234.1,51.9L232.4,51.2L232.6,48.2L232.1,51.1L231.4,50.0L231.8,48.9L230.2,49.3L230.0,47.3L231.9,46.5L231.2,46.2L230.1,47.0L229.6,48.4L228.9,46.7L230.3,45.9L229.9,45.1L228.6,46.7L228.4,45.4L229.6,44.4L227.6,41.5L226.3,42.5L223.7,42.4L224.7,41.4L226.6,41.1L224.9,40.4L225.4,40.0L223.8,40.7L223.7,39.1L222.8,40.1L222.6,39.5L221.3,38.7L222.7,40.6L221.5,41.2L219.8,38.2L219.0,38.3L216.8,36.3L216.3,36.7L216.1,35.5L213.0,34.0L209.5,34.2L207.7,35.6L208.2,36.0L207.2,36.2L206.1,35.8L206.5,34.9L204.4,34.8L205.6,33.3L206.6,33.0L205.9,32.2L204.9,33.4L202.3,32.4L202.4,31.2L204.3,28.7L203.7,26.3L202.7,27.0L202.2,26.3L202.2,24.5L202.9,24.4L202.5,23.7L203.1,23.5L202.2,21.9L204.3,22.0L202.4,21.3L203.1,19.6L204.7,20.7L203.6,19.4L205.3,19.3L204.0,18.4L206.7,18.2L205.6,17.2L204.5,16.9L205.3,15.9L204.1,16.8L203.7,16.5L203.9,15.5L204.6,15.3L204.2,14.8L205.4,14.7L204.3,13.9L205.0,12.1L206.4,11.1L206.1,13.0Z","greenland":"M206.4,13.1L206.7,11.1L208.5,10.5L209.1,11.2L209.0,13.5L209.7,12.1L210.6,12.1L210.0,10.8L213.1,12.4L211.3,10.5L212.1,9.9L211.2,8.6L212.3,7.7L214.3,10.1L215.2,10.2L214.9,11.4L215.5,11.9L217.8,12.0L218.9,13.3L221.3,14.4L220.9,13.8L221.6,13.3L221.7,14.0L223.0,13.1L224.2,13.5L223.5,14.4L223.8,15.7L225.7,14.7L227.7,15.0L228.3,15.4L227.7,15.8L227.9,17.0L228.3,16.3L229.4,16.6L228.7,15.7L230.6,15.9L230.7,17.2L229.4,17.3L230.6,18.0L231.5,16.9L232.5,17.5L232.6,18.8L230.4,20.3L231.4,20.2L231.7,21.3L230.9,21.8L231.6,21.6L231.6,22.4L231.8,22.3L231.8,19.8L233.6,18.9L235.6,19.9L234.1,20.7L232.6,20.5L232.9,22.3L232.9,20.8L234.2,21.6L236.6,20.0L237.4,20.7L237.3,20.1L239.8,20.9L239.7,21.6L238.7,21.2L239.7,21.9L239.5,22.3L237.2,22.4L235.9,23.0L235.4,23.8L236.2,23.1L236.9,23.3L236.5,25.5L237.3,25.6L237.6,26.7L238.4,24.8L239.3,26.0L239.1,24.1L240.8,22.0L242.8,26.9L242.5,31.3L241.0,31.9L242.1,32.4L244.1,36.0L244.5,37.4L243.7,37.7L244.5,37.9L244.7,39.1L244.2,38.9L244.2,40.7L243.2,39.0L242.5,39.6L243.9,40.8L243.0,42.6L243.8,42.5L244.0,43.1L243.3,44.1L245.2,44.5L245.3,45.4L244.6,45.9L245.6,45.4L246.5,46.1L247.2,48.0L246.4,48.4L247.2,48.3L247.5,49.0L246.8,49.9L247.7,49.5L249.1,50.8L251.0,54.0L250.1,54.7L251.8,55.0L251.1,55.8L251.6,56.1L250.9,56.4L250.4,55.6L250.6,56.4L249.6,56.7L249.2,55.3L249.1,56.3L248.2,56.5L247.3,55.2L247.1,56.9L246.0,58.0L246.0,57.2L245.4,57.7L243.6,57.3L243.1,56.0L242.6,56.8L241.1,56.3L240.6,54.8L240.5,55.7L237.4,54.2L238.1,52.8L236.9,53.9L237.0,52.2L237.9,52.2L237.4,51.7L235.8,51.3L236.7,52.0L236.7,54.0L234.3,52.1L234.7,50.3L234.1,51.9L232.4,51.2L232.6,48.2L232.1,51.1L231.4,50.0L231.8,48.9L230.2,49.3L230.0,47.3L231.9,46.5L231.2,46.2L230.1,47.0L229.6,48.4L228.9,46.7L230.3,45.9L229.9,45.1L228.6,46.7L228.4,45.4L229.6,44.4L227.6,41.5L226.3,42.5L223.7,42.4L224.7,41.4L226.6,41.1L224.9,40.4L225.4,40.0L223.8,40.7L223.7,39.1L222.8,40.1L222.6,39.5L221.3,38.7L222.7,40.6L221.5,41.2L219.8,38.2L219.0,38.3L216.8,36.3L216.3,36.7L216.1,35.5L213.0,34.0L209.5,34.2L207.7,35.6L208.2,36.0L207.2,36.2L206.1,35.8L206.5,34.9L204.4,34.8L205.6,33.3L206.6,33.0L205.9,32.2L204.9,33.4L202.3,32.4L202.4,31.2L204.3,28.7L203.7,26.3L202.7,27.0L202.2,26.3L202.2,24.5L202.9,24.4L202.5,23.7L203.1,23.5L202.2,21.9L204.3,22.0L202.4,21.3L203.1,19.6L204.7,20.7L203.6,19.4L205.3,19.3L204.0,18.4L206.7,18.2L205.6,17.2L204.5,16.9L205.3,15.9L204.1,16.8L203.7,16.5L203.9,15.5L204.6,15.3L204.2,14.8L205.4,14.7L204.3,13.9L205.0,12.1L206.4,11.1L206.1,13.0Z"};
+/* ================= ПРОЕКЦИЯ (Ламберт, като на картите от урок 11) ================= */
+var LCC={n:0.77658524,l0:-97.88227457,s:263.32576172,tx:191.15589958,ty:-12.16470409};
+function P(lat,lon){var ph=Math.min(lat,89.9)*Math.PI/180,th=LCC.n*(lon-LCC.l0)*Math.PI/180,rho=1/Math.pow(Math.tan(Math.PI/4+ph/2),LCC.n);return [LCC.tx+LCC.s*rho*Math.sin(th),LCC.ty+LCC.s*rho*Math.cos(th)]}
+function dens(pts,closed){var o=[],n=pts.length;for(var i=0;i<(closed?n:n-1);i++){var a=pts[i],b=pts[(i+1)%n],k=Math.max(1,Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))/2));for(var j=0;j<k;j++)o.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k])}if(!closed)o.push(pts[n-1]);return o}
+function pth(pts,closed){return 'M'+dens(pts,closed).map(function(p){var q=P(p[0],p[1]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+(closed?'Z':'')}
+function strip(c){var l=c.map(function(p){return [p[0],p[1]-p[2]]}),r=c.map(function(p){return [p[0],p[1]+p[2]]}).reverse();return l.concat(r)}
+var VB='72 0 226 232';
+function numfmt(v,d){return String(v.toFixed(d===undefined?1:d)).replace('.',',').replace('-','−')}
+function ftemp(v){return (v<0?'−':(v>0?'+':''))+Math.abs(v).toFixed(1).replace('.',',')+' °C'}
+function seenMark(key,id,xp){S.x[key]=S.x[key]||{};if(S.x[key][id])return false;S.x[key][id]=1;save();if(xp)addXP(xp);return true}
+function allSeen(key,ids){var s=S.x[key]||{};return ids.every(function(i){return s[i]})}
+/* ================= ОБЩИ ПОМОЩНИЦИ ЗА КАРТИ ================= */
+var NS='http://www.w3.org/2000/svg';
+function pp(lat,lon){var q=P(lat,lon);return q[0].toFixed(1)+','+q[1].toFixed(1)}
+function lineD(pts){return pth(pts,false)}
+function polyD(pts){return pth(pts,true)}
+var MASKS='<g pointer-events="none" fill="#CFE6EE"><path d="'+polyD([[75,-195],[75,-168.8],[60,-168.8],[60,-195]])+'"/><path d="'+polyD([[12.5,-77.1],[12.5,-60],[0,-60],[0,-77.1]])+'"/><path d="'+polyD([[7.0,-95],[7.0,-77.1],[0,-77.1],[0,-95]])+'"/></g>';
+function reduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+/* ================= КАРТА НА ПРИРОДНИТЕ ЗОНИ (обща за двете страници) ================= */
+var ZN={
+ rain:{n:'Влажни тропични гори',s:'Тропични гори',c:'#0B7A4B',t:'<b>Най-южната и най-тясна част</b> на континента. Климатът е <b>субекваториален и влажен тропичен</b>. Разстоянието между Карибско море и Тихия океан е малко, затова зоната е под влиянието на <b>топли и влажни океански въздушни маси</b>. Типичната <b>савана</b> има ограничено разпространение. Почвите са <b>червени и жълтоземни</b>. По източното крайбрежие растат <b>влажни гъсти гори</b>.'},
+ med:{n:'Вечнозелени твърдолистни гори и храсти',s:'Твърдолистни гори',c:'#A8B94B',t:'Заема <b>малка част от западното крайбрежие</b>, където преобладава <b>субтропичен климат</b>. Почвите са <b>канелени</b>. Характерно дърво е <b>секвоята</b>. От животните се срещат <b>пумата</b> и <b>калифорнийският кондор</b>.'},
+ des:{n:'Пустини и полупустини',s:'Пустини',c:'#E7B563',t:'Разпространени са в <b>три климатични пояса</b> (тропичния, субтропичния и умерения). Растат <b>юка, агава и кактуси</b>. Най-добре е представена на <b>полуостров Калифорния</b>, където студеното <b>Калифорнийско течение</b> прави лятото прохладно, а валежите — много малко.'},
+ pra:{n:'Прерии',s:'Прерии',c:'#E3D77A',t:'Обширни <b>равнини със степна растителност</b> между <b>Кордилерите</b> на запад и <b>Апалачите</b> на изток. Климатът е <b>сух континентален</b>. Почвите са плодородни <b>черноземни</b>. Днес по-голямата част са <b>обработваеми земи</b> (пшеница, царевица, слънчоглед). Характерни са <b>бизонът</b> и <b>койотът</b>.'},
+ tem:{n:'Гори в умерения пояс',s:'Умерени гори',c:'#78B65C',t:'Заема около <b>1/3 от площта</b> на континента. В по-топлия изток растат <b>широколистни и смесени гори</b> около <b>Големите езера</b>, <b>Апалачите</b> и атлантическото крайбрежие: клен, кестен, бук, дъб, топола. Почвите са плодородни <b>кафяви горски</b>.'},
+ tai:{n:'Тайга',s:'Тайга',c:'#2D6A5A',t:'<b>Иглолистни гори</b> на север от Големите езера. Образуват почти непрекъснат пояс от <b>Тихия до Атлантическия океан</b>. Лятото е прохладно, зимата — студена и снежна. Растат <b>смърч, бор, дъгласка ела</b>. По тихоокеанското крайбрежие има <b>дъждовни иглолистни гори</b>.'},
+ tun:{n:'Тундра',s:'Тундра',c:'#B7C6A4',t:'На север от тайгата — от <b>полуостров Аляска</b> до <b>полуостров Лабрадор</b>. Климатът е <b>студен субарктичен</b>. Почвите са <b>вечно замръзнали</b>. Растат <b>мъхове и лишеи</b>, ниски храсти и дървета джуджета.'},
+ ice:{n:'Ледени пустини',s:'Ледени пустини',c:'#DCEAF2',t:'<b>Северноамериканският архипелаг</b> и остров <b>Гренландия</b>. Арктичен климат, повърхността е покрита с <b>вечен лед</b>. Най-голяма е ледената покривка в <b>Гренландия</b> — <b>1,6 млн. кв. км</b>. Типични са <b>бялата мечка</b> и <b>мускусният бик</b>.'},
+ mnt:{n:'Планинска област',s:'Планини',c:'#8A6A4A',t:'<b>Кордилерите</b> и високите части на <b>Апалачите</b>. Простират се през няколко климатични пояса, затова в тях се образуват <b>височинни пояси</b>. Природното разнообразие се опазва в <b>резервати и национални паркове</b> (най-известен е <b>Йелоустоун</b>).'}
+};
+var ZP={
+ tem:[[48.7,-93],[48.5,-88],[47,-84.5],[46.5,-80],[47,-76],[47.5,-70.5],[47.2,-65],[46.3,-61],[44,-59],[25,-70],[24.8,-81],[25,-90],[29,-95],[31,-94.5],[34,-94.5],[37,-91.5],[39.5,-89.5],[42,-91],[44.5,-93],[47,-96.5],[49,-95.5]],
+ tun:[[90,-190],[90,-40],[54.5,-40],[54.5,-58],[56,-62],[57.5,-68.5],[58,-74],[57,-77],[57,-84],[57.5,-90],[58.7,-93.5],[60.5,-100],[63,-109],[64.5,-113],[66.5,-122],[68.5,-132],[68.5,-141],[67,-150],[66,-158],[63.5,-163],[61,-165.5],[58.5,-162],[56,-158],[55,-163],[53,-170],[53,-190]],
+ arc:[[90,-130],[90,-40],[62,-40],[61.5,-65],[62,-72],[63.5,-77],[66,-79],[68,-82],[69.5,-86.5],[72.5,-91],[72.7,-96],[71,-100],[70,-108],[70.2,-118],[69.5,-126.5],[71,-130]],
+ pra:[[54,-114],[54,-100],[50,-96],[47,-96.5],[44.5,-93],[42,-91],[39.5,-89.5],[37,-91],[34,-94],[31,-95],[28,-98],[29,-102],[32,-104],[36,-104.5],[40,-105],[44,-106],[47,-109.5],[49,-113],[51,-114.5]],
+ des:[[44,-121],[44,-113],[41.5,-109.5],[38,-108],[36,-106],[32,-104.5],[29,-102],[27,-101],[24.5,-100.5],[22.5,-101.5],[23.5,-105],[26,-108.5],[23,-110],[22,-118]],
+ med:[[41,-125],[40,-123.5],[38.5,-122.5],[37.5,-121.5],[36,-120],[34.5,-118.5],[33,-116.7],[32.2,-116.8],[32.2,-120],[38,-126]],
+ rain:[[24,-97.8],[22.5,-99],[22.5,-102],[23.5,-105],[24.5,-107.5],[22,-108],[3,-95],[3,-60],[24,-60]]
+};
+var ZMNT=[strip([[68.5,-155,7],[64,-150,6],[61,-142,5],[58,-134,4.5],[55,-128,5],[52,-122,6],[49,-117,6],[45,-112,7],[41,-110,7],[37,-108,7],[33,-107,6],[29,-106,5],[25,-104,4.5],[21,-102,5],[18,-99,5],[16.5,-95,3],[15,-91,2.5],[12,-86,2],[9,-83,2],[8.7,-80.5,1.5]]),
+ strip([[47.5,-68,2.5],[44,-72,2.5],[41,-76,3],[38,-80,3],[35.5,-83,3],[33.5,-85.5,2]])];
+var ZLAB=[['ТАЙГА',57,-108,'tai'],['ТУНДРА',67,-110,'tun'],['ПРЕРИИ',44,-101,'pra'],['ПУСТИНИ',35,-111,'des'],['ТРОПИЧНИ',16,-85,'rain'],['ГОРИ',13.5,-85,'rain']];
+function mixc(a,b,k){var pa=[1,3,5].map(function(i){return parseInt(a.substr(i,2),16)}),pb=[1,3,5].map(function(i){return parseInt(b.substr(i,2),16)});return '#'+pa.map(function(v,i){var x=Math.round(v*(1-k)+pb[i]*k);return (x<16?'0':'')+x.toString(16)}).join('')}
+function zon(id){return CFG.active.indexOf(id)>=0}
+function zfill(id){return zon(id)?ZN[id].c:mixc(ZN[id].c,'#ECE7DA',.7)}
+function zg(id,inner){return '<g class="zg'+(zon(id)?'':' off')+'" data-z="'+id+'"'+(zon(id)?' style="cursor:pointer"':' pointer-events="none"')+'>'+inner+'</g>'}
+function zlab(t,la,lo,sz,id){var q=P(la,lo);return '<text class="zl" x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" font-size="'+sz+'" font-weight="800" text-anchor="middle" fill="'+(zon(id)?'#1F2A30':'#8A8578')+'" pointer-events="none">'+t+'</text>'}
+function drawZ(){
+  var svg=$('#svgZ'),h='<defs><clipPath id="zClip"><path d="'+GEO.land+'"/></clipPath><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="rgba(138,106,74,.22)"/><line x1="0" y1="0" x2="0" y2="4" stroke="#6E5032" stroke-width="1.3"/></pattern></defs>';
+  h+='<g clip-path="url(#zClip)">';
+  h+=zg('tai','<path d="'+GEO.land+'" fill="'+zfill('tai')+'"/>');
+  h+=zg('tem','<path d="'+polyD(ZP.tem)+'" fill="'+zfill('tem')+'"/>');
+  h+=zg('tun','<path d="'+polyD(ZP.tun)+'" fill="'+zfill('tun')+'"/>');
+  h+=zg('ice','<path d="'+polyD(ZP.arc)+'" fill="'+zfill('ice')+'"/>');
+  h+=zg('pra','<path d="'+polyD(ZP.pra)+'" fill="'+zfill('pra')+'"/>');
+  h+=zg('des','<path d="'+polyD(ZP.des)+'" fill="'+zfill('des')+'"/>');
+  h+=zg('med','<path d="'+polyD(ZP.med)+'" fill="'+zfill('med')+'"/>');
+  h+=zg('rain','<path d="'+polyD(ZP.rain)+'" fill="'+zfill('rain')+'"/>');
+  if(zon('mnt'))h+=zg('mnt',ZMNT.map(function(m){return '<path d="'+polyD(m)+'" fill="url(#hatch)"/>'}).join(''));
+  h+='</g>';
+  h+=MASKS;
+  h+=zg('ice','<path d="'+GEO.greenland+'" fill="'+zfill('ice')+'" stroke="#3A2E1A" stroke-width=".5"/>');
+  h+='<path d="'+GEO.land+'" fill="none" stroke="#3A2E1A" stroke-width=".5" stroke-linejoin="round" pointer-events="none"/>';
+  ZLAB.forEach(function(l){h+=zlab(l[0],l[1],l[2],5.6,l[3])});
+  h+=zlab('ЛЕДЕНИ',72,-42,5,'ice')+zlab('ПУСТИНИ',70,-42,5,'ice')+zlab('УМЕРЕНИ',41,-83,4.6,'tem')+zlab('ГОРИ',39,-83,4.6,'tem');
+  svg.innerHTML=h;
+  $$('#svgZ .zg:not(.off)').forEach(function(g){g.addEventListener('click',function(){pickZ(g.getAttribute('data-z'))})});
+}
+function pickZ(id){
+  var z=ZN[id];$('#zInfo').innerHTML='<h3>'+z.n+'</h3><p style="margin:0">'+z.t+'</p>';
+  $$('#zChips .chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-z')===id)});
+  $$('#svgZ .zg').forEach(function(g){g.classList.toggle('sel',g.getAttribute('data-z')===id)});
+  seenMark('z',id,3);markZ();
+  if(CFG.onZone)CFG.onZone(id);
+  if(allSeen('z',CFG.active))award('mapper');
+}
+function markZ(){var s=S.x.z||{};$$('#zChips .chip').forEach(function(c){c.classList.toggle('seen',!!s[c.getAttribute('data-z')])})}
+function initZ(){
+  drawZ();
+  $('#zChips').innerHTML=CFG.active.map(function(k){return '<button class="chip" data-z="'+k+'"><i style="background:'+ZN[k].c+'"></i>'+ZN[k].s+'</button>'}).join('');
+  $$('#zChips .chip').forEach(function(c){c.addEventListener('click',function(){pickZ(c.getAttribute('data-z'))})});
+}
+
+/* ================= COPY ================= */
+function copyText(ta,text){
+  function ok(){toast('Текстът е копиран ✓')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,function(){ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')})}
+  else{ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')}
+}
+
+/* ================= VOCAB ================= */
+var EN=CFG.EN, ES=CFG.ES;
+$('#vocabEn').innerHTML=EN.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1].replace(/\.$/,'')+'<br><i>'+w[2]+'</i></span><button data-en="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+$('#vocabEs').innerHTML=ES.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'</span><button data-es="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+function heardOne(k){if(heard[k])return;heard[k]=1;save();addXP(1);if(Object.keys(heard).length>=5)award('polyglot')}
+$$('[data-en]').forEach(function(b){b.addEventListener('click',function(){var w=EN[+b.getAttribute('data-en')];speak(w[0]+'. '+w[2],'en-US',false);heardOne('en'+b.getAttribute('data-en'))})});
+$$('[data-es]').forEach(function(b){b.addEventListener('click',function(){var w=ES[+b.getAttribute('data-es')];speak(w[0],'es-ES',false);heardOne('es'+b.getAttribute('data-es'))})});
+
+/* ================= SELF-CHECK (open questions) ================= */
+var SC=CFG.SC;
+function marks(s){return s.replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>')}
+var GR={'1':{c:'g1',t:'✓ Вярно'},'0.5':{c:'g05',t:'≈ Частично'},'0':{c:'g0',t:'✗ Грешно'}};
+$('#scList').innerHTML=SC.map(function(q,i){return '<div class="q'+(i===0?' sc-first':'')+'" data-sc="'+i+'"><div class="qnum">Въпрос '+(i+1)+'</div><p class="qtext">'+q.q+'</p>'+
+  '<textarea class="ans" rows="2" placeholder="Напиши отговора си тук…" aria-label="Отговор"></textarea>'+
+  '<div class="row" style="margin-top:8px"><button class="btn small scdone" disabled>Готово</button></div>'+
+  '<div class="model"><div class="lbl">ПРИМЕРЕН ОТГОВОР</div><p>'+marks(q.a)+'</p>'+
+  '<div class="lbl">Как се справи? Сравни ключовите думи.</div>'+
+  '<div class="self"><button data-g="1">✓ Вярно<small>1 т.</small></button><button data-g="0.5">≈ Частично<small>0,5 т.</small></button><button data-g="0">✗ Грешно<small>0 т.</small></button></div>'+
+  '<p class="selfhint"></p></div></div>'}).join('');
+$$('[data-sc]').forEach(function(box){
+  var idx=box.getAttribute('data-sc'),ta=$('textarea',box),db=$('.scdone',box);
+  ta.addEventListener('input',function(){db.disabled=!ta.value.trim()});
+  db.addEventListener('click',function(){
+    if(!ta.value.trim())return;
+    ta.readOnly=true;db.disabled=true;db.textContent='✓ Изпратено';db.classList.add('done');
+    $('.model',box).classList.add('show');
+    S.sc[idx]={a:ta.value};save();
+    $('.model',box).scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  $$('.self button',box).forEach(function(b){b.addEventListener('click',function(){
+    var g=+b.getAttribute('data-g');
+    $$('.self button',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-g')===g)x.classList.add('pick',GR[String(g)].c)});
+    $('.selfhint',box).textContent='Оценката е записана: '+GR[String(g)].t+'.';
+    if(S.sc[idx])S.sc[idx].g=g;save();
+    if(g===1)addXP(10);else if(g===0.5)addXP(5);
+  })});
+});
+
+/* ================= QUIZ ================= */
+var LV=CFG.LV;
+var FB_OK=['Браво!','Точно!','Отлично, детективе!','Вярно!'],FB_BAD=['Почти…','Не съвсем.','Опа!'];
+var qState=null;
+function startLevel(l){
+  qState={l:l,queue:[0,1,2],pos:0,firstOk:0,missed:{},total:3};
+  $('#qArea').scrollIntoView({behavior:'smooth',block:'start'});renderQ();
+}
+function renderQ(){
+  var st=qState,area=$('#qArea');
+  if(!st.queue.length){finishLevel();return}
+  var qi=st.queue[0],Q=LV[st.l][qi],order=shuffle([0,1,2]);
+  area.innerHTML='<div class="stage"><div class="qhead"><span>Ниво '+(st.l+1)+'</span><button class="btn ghost small" id="qQuit" aria-label="Затвори">✕</button></div>'+
+   '<div class="qprog"><i style="width:'+Math.round((3-st.queue.length)/3*100)+'%"></i></div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="qfb"></div></div>';
+  $('#qQuit').addEventListener('click',function(){qState=null;area.innerHTML=''});
+  $$('.opt',area).forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#qfb');$$('.opt',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>'+FB_OK[Math.floor(Math.random()*FB_OK.length)]+'</b> '+Q.e;
+      if(!st.missed[qi]){st.firstOk++;addXP(10)}st.queue.shift();}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>'+FB_BAD[Math.floor(Math.random()*FB_BAD.length)]+'</b> '+Q.e+' <i>Въпросът ще се върне по-късно.</i>';
+      st.missed[qi]=true;st.queue.push(st.queue.shift());}
+    fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small '+(i===Q.a?'done':'')+'" id="qNext">Продължи →</button></div>');
+    $('#qNext').addEventListener('click',renderQ);
+  })});
+}
+function finishLevel(){
+  var st=qState,l=st.l,area=$('#qArea');
+  if(!S.quizDone[l]){S.quizDone[l]=true;S.quizFirst+=st.firstOk;save();}
+  var nodes=$$('.node');nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false;
+  area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.4rem">⭐</div><p class="qtext">Ниво „'+CFG.levelNames[l]+'“ е преминато!</p><p>От първи опит: <b>'+st.firstOk+' от 3</b></p>'+
+   (l<2?'<button class="btn amber" id="qNextLvl">Към ниво '+(l+2)+' →</button>':'<p>Всички нива са готови! Сега отиди към <b>Разкриването</b> ↓</p>')+'</div>';
+  if(l<2)$('#qNextLvl').addEventListener('click',function(){startLevel(l+1)});
+  progress();
+  if(S.quizDone.every(Boolean)){if(S.quizFirst>=8)award('chief');checkReveal();}
+  qState=null;
+}
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(!n.disabled)startLevel(+n.getAttribute('data-lvl'))})});
+
+/* flashcards */
+var FC=CFG.FC;
+var fI=0,flash=$('#flash');
+function renderFC(){flash.classList.remove('flip');setTimeout(function(){$('#fFront').textContent=FC[fI][0];$('#fBack').textContent=FC[fI][1];$('#fNum').textContent=(fI+1)+' / '+FC.length},150)}
+flash.addEventListener('click',function(){flash.classList.toggle('flip')});
+$('#fPrev').addEventListener('click',function(){fI=(fI-1+FC.length)%FC.length;renderFC()});
+$('#fNext').addEventListener('click',function(){fI=(fI+1)%FC.length;renderFC()});
+renderFC();
+
+/* ================= REVEAL ================= */
+/* ================= REVEAL ================= */
+function checkReveal(){
+  var n=Object.keys(S.clues).length;
+  if(n===4){$('#revealLock').textContent=S.quizDone.every(Boolean)?'Уликите са събрани, изпитът е издържан. Време е да разкриеш тайната!':'Всички 4 улики са събрани! Можеш да разкриеш случая (а после да минеш и изпита).';$('#revealBody').style.display='block';}
+  else $('#revealLock').textContent='Събрани улики: '+n+' от 4. '+CFG.revealHint;
+}
+var SUS=CFG.SUS;
+$('#suspects').innerHTML=shuffle(SUS.map(function(_,i){return i})).map(function(i){return '<button class="opt" data-sus="'+i+'">'+SUS[i].t+'</button>'}).join('');
+function finalLine(){$('#finalXp').textContent='Общо събра '+S.xp+' XP и '+Object.keys(S.badges).length+' от '+BADGES.length+' значки.'}
+$$('[data-sus]').forEach(function(b){b.addEventListener('click',function(){
+  var s=SUS[+b.getAttribute('data-sus')],fb=$('#revealFb');
+  if(s.ok){b.classList.add('right');$$('[data-sus]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+s.e;
+    $('#stamp').classList.add('show');if(!S.solved){S.solved=true;save();addXP(20,'Случаят е разкрит!');award('solved');progress()}
+    finalLine();}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e;}
+})});
+
+/* ================= SUMMARY TEXT ================= */
+var plain=CFG.plainTitle+'\n\nЗАПОМНИ:\n'+
+ $$('#sumList li').map(function(li,i){return (i+1)+'. '+li.innerText}).join('\n')+
+ '\n\nПонятия: '+CFG.plainTerms+'.';
+$('#plain').value=plain;
+$('#copyBtn').addEventListener('click',function(){copyText($('#plain'),plain)});
+
+/* ================= IMAGES ================= */
+$$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.getAttribute('data-full')||img.src,'_blank','noopener')});
+  var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
+  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката не се зареди.';img.replaceWith(d)})});
+
+/* ================= PAGE-SPECIFIC ================= */
+CFG.init();
+
+/* ================= RESTORE ================= */
+$('#resetBtn').addEventListener('click',function(){
+  if(confirm('Всичко в този урок ще започне отначало: XP, значките и решените нива. Продължаваме ли?'))resetAll();
+});
+(function restore(){
+  var d=load();if(!d){CFG.render();return}
+  S.xp=d.xp||0;S.done=d.done||{};S.badges=d.badges||{};S.clues=d.clues||{};
+  S.quizDone=d.quizDone||[false,false,false];S.quizFirst=d.quizFirst||0;S.solved=!!d.solved;S.sc=d.sc||{};S.x=d.x||{};
+  heard=d.heard||{};
+  $('#xp').textContent=S.xp;
+  $$('[data-done]').forEach(function(b){if(S.done[b.getAttribute('data-done')]){b.classList.add('done');b.disabled=true;b.textContent='✓ Готово'}});
+  Object.keys(S.clues).forEach(function(n){markClue(n)});
+  var nodes=$$('.node');S.quizDone.forEach(function(done,l){if(done){nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false}});
+  Object.keys(S.sc).forEach(function(idx){
+    var rec=S.sc[idx],box=$('[data-sc="'+idx+'"]');if(!box)return;
+    var ta=$('textarea',box),db=$('.scdone',box);
+    ta.value=rec.a||'';ta.readOnly=true;db.disabled=true;db.textContent='✓ Изпратено';db.classList.add('done');
+    $('.model',box).classList.add('show');
+    if(rec.g!==undefined){
+      $$('.self button',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-g')===rec.g)x.classList.add('pick',GR[String(rec.g)].c)});
+      $('.selfhint',box).textContent='Оценката е записана: '+GR[String(rec.g)].t+'.';
+    }
+  });
+  CFG.render();
+  if(S.solved){
+    $$('[data-sus]').forEach(function(x){x.disabled=true;if(SUS[+x.getAttribute('data-sus')].ok)x.classList.add('right')});
+    var fb=$('#revealFb');fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+SUS.filter(function(x){return x.ok})[0].e;
+    $('#stamp').classList.add('show');finalLine();
+  }
+  checkReveal();
+  toast('Напредъкът ти е запазен: '+S.xp+' XP');
+})();
+renderBadges();progress();
+
+$('#bTot').textContent=BADGES.length;
+})();
+</script>
+
+</body>
+</html>
